@@ -576,6 +576,23 @@
         .cs-v2-attr-name { color: var(--nh-ink); font-weight: 800; font-size: 1rem; }
         .cs-v2-attr-title { color: var(--nh-ink-soft); font-size: 0.88rem; margin-top: 2px; }
 
+        /* Service cross-links — send warm case-study traffic to money pages */
+        .cs-v2-services { padding: 60px 0 80px; background: var(--nh-bg); }
+        .cs-v2-services-header { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+        .cs-v2-services-header .section-label { color: var(--pink); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; display: block; }
+        .cs-v2-services-header h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--nh-ink); font-weight: 800; margin-bottom: 14px; letter-spacing: -0.015em; line-height: 1.2; }
+        .cs-v2-services-header p { color: var(--nh-ink-soft); font-size: 1rem; line-height: 1.55; }
+        .cs-v2-services-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+        @media (min-width: 720px) { .cs-v2-services-grid { grid-template-columns: repeat(3, 1fr); } }
+        .cs-v2-service-card { background: var(--nh-surface); border: 1px solid var(--nh-border); border-radius: 18px; padding: 28px 26px; text-decoration: none; display: block; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; box-shadow: 0 8px 20px -14px rgba(23,19,27,0.06); }
+        .cs-v2-service-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -20px rgba(217,70,239,0.20); border-color: rgba(217,70,239,0.35); }
+        .cs-v2-service-icon { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, rgba(217,70,239,0.14), rgba(6,182,212,0.10)); border: 1px solid rgba(217,70,239,0.22); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; }
+        .cs-v2-service-icon svg { width: 24px; height: 24px; stroke: var(--pink); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        .cs-v2-service-card h4 { color: var(--nh-ink); font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.01em; }
+        .cs-v2-service-card p { color: var(--nh-ink-soft); font-size: 0.92rem; line-height: 1.55; margin-bottom: 18px; }
+        .cs-v2-service-link { color: var(--pink); font-weight: 700; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 6px; transition: gap 0.25s ease; }
+        .cs-v2-service-card:hover .cs-v2-service-link { gap: 10px; }
+
         /* Related v2 (with images) */
         .cs-v2-related { padding: 80px 0; background: var(--nh-surface); border-top: 1px solid var(--nh-border); }
         .cs-v2-related-header { text-align: center; margin-bottom: 44px; }
@@ -1004,6 +1021,36 @@
                     <div class="cs-v2-attr-title">Owner &middot; Fab Clinic</div>
                 </div>
             </div>
+        </div>
+    </div>
+</section>
+
+<section class="cs-v2-services">
+    <div class="container">
+        <div class="cs-v2-services-header">
+            <span class="section-label">Explore the system</span>
+            <h2>The three UpScale services powering Fab Clinic.</h2>
+            <p>Not just Meta ads. A complete acquisition and retention system with three distinct pillars, all working together.</p>
+        </div>
+        <div class="cs-v2-services-grid">
+            <a href="/" class="cs-v2-service-card">
+                <div class="cs-v2-service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+                <h4>B2C Lead Generation</h4>
+                <p>The Meta and Google paid social engine behind this case study. Bring new customers to your door, predictably and profitably.</p>
+                <span class="cs-v2-service-link">Explore B2C Lead Generation →</span>
+            </a>
+            <a href="/crm" class="cs-v2-service-card">
+                <div class="cs-v2-service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                <h4>UpScale CRM</h4>
+                <p>Unified inbox, AI chatbots, instant booking and reactivation automation. Turn every lead into a paying customer.</p>
+                <span class="cs-v2-service-link">Explore the CRM →</span>
+            </a>
+            <a href="/lead-generation-uk" class="cs-v2-service-card">
+                <div class="cs-v2-service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <h4>Lead Generation for UK Business</h4>
+                <p>See how this system adapts to your sector. UK trades, clinics, healthcare and professional services.</p>
+                <span class="cs-v2-service-link">Explore UK Lead Generation →</span>
+            </a>
         </div>
     </div>
 </section>
