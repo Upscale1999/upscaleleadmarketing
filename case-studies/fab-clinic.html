@@ -491,6 +491,25 @@
         .cs-v2-tactic-card h4 { color: var(--nh-ink); font-size: 1.05rem; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.01em; }
         .cs-v2-tactic-card p { color: var(--nh-ink-soft); font-size: 0.9rem; line-height: 1.6; }
 
+        /* Funnel diagram — the system in one picture */
+        .cs-v2-funnel { padding: 60px 0 80px; background: var(--nh-bg); }
+        .cs-v2-funnel-header { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+        .cs-v2-funnel-header .section-label { color: var(--pink); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; display: block; }
+        .cs-v2-funnel-header h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--nh-ink); font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; margin-bottom: 14px; }
+        .cs-v2-funnel-header p { color: var(--nh-ink-soft); font-size: 1rem; line-height: 1.6; }
+        .cs-v2-funnel-flow { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: stretch; }
+        @media (min-width: 900px) { .cs-v2-funnel-flow { grid-template-columns: 1fr 32px 1fr 32px 1fr 32px 1fr 32px 1fr; gap: 8px; align-items: stretch; } }
+        .cs-v2-funnel-stage { position: relative; background: var(--nh-surface); border: 1px solid var(--nh-border); border-radius: 16px; padding: 24px 20px 22px; box-shadow: 0 10px 24px -14px rgba(23,19,27,0.08), 0 14px 30px -18px rgba(217,70,239,0.10); text-align: center; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+        .cs-v2-funnel-stage:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -14px rgba(23,19,27,0.12), 0 22px 40px -18px rgba(217,70,239,0.20); border-color: rgba(217,70,239,0.3); }
+        .cs-v2-funnel-num { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); padding: 3px 12px; background: var(--gradient); color: #ffffff; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; border-radius: 999px; box-shadow: 0 4px 12px -4px rgba(217,70,239,0.5); }
+        .cs-v2-funnel-icon { width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, rgba(217,70,239,0.14), rgba(6,182,212,0.10)); border: 1px solid rgba(217,70,239,0.22); margin: 8px auto 14px; display: flex; align-items: center; justify-content: center; }
+        .cs-v2-funnel-icon svg { width: 26px; height: 26px; stroke: var(--pink); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        .cs-v2-funnel-stage h4 { color: var(--nh-ink); font-size: 1rem; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.01em; }
+        .cs-v2-funnel-stage p { color: var(--nh-ink-soft); font-size: 0.86rem; line-height: 1.5; margin: 0; }
+        .cs-v2-funnel-arrow { display: flex; align-items: center; justify-content: center; color: var(--pink); opacity: 0.55; }
+        .cs-v2-funnel-arrow svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        @media (max-width: 899px) { .cs-v2-funnel-arrow svg { transform: rotate(90deg); width: 20px; height: 20px; } }
+
         /* Journey timeline */
         .cs-v2-journey { padding: 80px 0; background: var(--nh-surface); border-top: 1px solid var(--nh-border); border-bottom: 1px solid var(--nh-border); }
         .cs-v2-journey-header { text-align: center; max-width: 720px; margin: 0 auto 50px; }
@@ -872,6 +891,52 @@
                 <div class="cs-v2-tactic-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
                 <h4>Reactivation sequences to past patients</h4>
                 <p>New treatment promotions, seasonal offers and loyalty programmes, turning the existing patient base into recurring revenue.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cs-v2-funnel">
+    <div class="container">
+        <div class="cs-v2-funnel-header">
+            <span class="section-label">The system</span>
+            <h2>The exact funnel in one picture.</h2>
+            <p>Five moving parts. One system. Every new patient flows through it, every past patient gets pulled back in.</p>
+        </div>
+        <div class="cs-v2-funnel-flow">
+            <div class="cs-v2-funnel-stage">
+                <span class="cs-v2-funnel-num">Stage 01</span>
+                <div class="cs-v2-funnel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 8h20"/><circle cx="7" cy="6" r="0.5" fill="currentColor"/></svg></div>
+                <h4>Meta Ad</h4>
+                <p>Treatment specific creative served to lookalikes and cold audiences.</p>
+            </div>
+            <div class="cs-v2-funnel-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+            <div class="cs-v2-funnel-stage">
+                <span class="cs-v2-funnel-num">Stage 02</span>
+                <div class="cs-v2-funnel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
+                <h4>Landing page</h4>
+                <p>Transparent pricing, credentials, one click booking CTA.</p>
+            </div>
+            <div class="cs-v2-funnel-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+            <div class="cs-v2-funnel-stage">
+                <span class="cs-v2-funnel-num">Stage 03</span>
+                <div class="cs-v2-funnel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                <h4>Booking</h4>
+                <p>Deposit taken, calendar synced, qualifying questions asked.</p>
+            </div>
+            <div class="cs-v2-funnel-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+            <div class="cs-v2-funnel-stage">
+                <span class="cs-v2-funnel-num">Stage 04</span>
+                <div class="cs-v2-funnel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+                <h4>Reminders</h4>
+                <p>SMS and email at 24 hour and 1 hour, cutting no shows.</p>
+            </div>
+            <div class="cs-v2-funnel-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+            <div class="cs-v2-funnel-stage">
+                <span class="cs-v2-funnel-num">Stage 05</span>
+                <div class="cs-v2-funnel-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9"/><polyline points="21 3 21 12 12 12"/></svg></div>
+                <h4>Reactivation</h4>
+                <p>Past patients pulled back with new offers and loyalty prompts.</p>
             </div>
         </div>
     </div>
