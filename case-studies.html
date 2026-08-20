@@ -1289,53 +1289,6 @@
         .coming-card .soon-label { color: var(--nh-ink-soft) !important; }
 
 
-        /* Aggregate stats band — sits between hero and cards */
-        .cs-aggregate-band { padding: 40px 0 20px; background: var(--nh-bg); }
-        .cs-aggregate {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0;
-            padding: 28px 24px;
-            background: var(--nh-surface);
-            border: 1px solid var(--nh-border);
-            border-radius: 22px;
-            box-shadow: 0 14px 40px -22px rgba(23,19,27,0.12), 0 20px 40px -22px rgba(217,70,239,0.10);
-            max-width: 960px;
-            margin: 0 auto;
-        }
-        @media (max-width: 760px) {
-            .cs-aggregate { grid-template-columns: repeat(2, 1fr); gap: 22px 0; padding: 26px 18px; }
-        }
-        .cs-aggregate-item {
-            text-align: center;
-            padding: 4px 12px;
-            border-right: 1px solid var(--nh-border);
-        }
-        .cs-aggregate-item:last-child { border-right: none; }
-        @media (max-width: 760px) {
-            .cs-aggregate-item { border-right: none; padding: 0 8px; }
-            .cs-aggregate-item:nth-child(odd) { border-right: 1px solid var(--nh-border); }
-        }
-        .cs-aggregate-num {
-            display: block;
-            font-size: clamp(1.55rem, 3.2vw, 2rem);
-            font-weight: 900;
-            line-height: 1.1;
-            letter-spacing: -0.02em;
-            background: var(--gradient-h);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 6px;
-        }
-        .cs-aggregate-label {
-            display: block;
-            color: var(--nh-ink-soft);
-            font-size: 0.82rem;
-            line-height: 1.4;
-            font-weight: 500;
-        }
-
         /* Sticky mobile CTA bar */
         .cs-mobile-cta-bar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(15, 10, 20, 0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid rgba(217, 70, 239, 0.3); padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 90; display: none; box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.35); }
         @media (max-width: 720px) { .cs-mobile-cta-bar { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; } body { padding-bottom: 84px; } }
@@ -1409,32 +1362,8 @@
     </div>
 </section>
 
-<!-- Aggregate stats — verified numbers across all clients -->
-<section class="cs-aggregate-band">
-    <div class="container">
-        <div class="cs-aggregate fade-up">
-            <div class="cs-aggregate-item">
-                <span class="cs-aggregate-num">5</span>
-                <span class="cs-aggregate-label">UK clients working with UpScale</span>
-            </div>
-            <div class="cs-aggregate-item">
-                <span class="cs-aggregate-num">£290k+</span>
-                <span class="cs-aggregate-label">Verified client revenue generated</span>
-            </div>
-            <div class="cs-aggregate-item">
-                <span class="cs-aggregate-num">685+</span>
-                <span class="cs-aggregate-label">Qualified leads delivered</span>
-            </div>
-            <div class="cs-aggregate-item">
-                <span class="cs-aggregate-num">204x</span>
-                <span class="cs-aggregate-label">Best client ROAS achieved</span>
-            </div>
-        </div>
-    </div>
-</section>
-
 <!-- Case Study Summary Cards -->
-<section style="padding: 20px 0 80px;">
+<section style="padding: 40px 0 80px;">
     <div class="container">
         <div class="cs-summary-grid fade-up">
             <a href="/case-studies/fab-clinic" class="cs-summary-card">
