@@ -25,6 +25,7 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://upscaleleadmarketing.co.uk/case-studies/rental-claims"},"headline":"Rental Deposit Claims: 20% Conversion Rate","description":"How UpScale delivered a 20% lead to client conversion rate for Rental Deposit Claims, four times the legal sector average, through aggressive Meta pre qualification, credibility landing pages and instant multi channel follow up.","image":"https://upscaleleadmarketing.co.uk/assets/case-studies/rental-claims.webp","author":{"@type":"Organization","name":"UpScale Lead Marketing Ltd","url":"https://upscaleleadmarketing.co.uk"},"publisher":{"@type":"Organization","name":"UpScale Lead Marketing Ltd","logo":{"@type":"ImageObject","url":"https://upscaleleadmarketing.co.uk/assets/og-image.png"}},"datePublished":"2026-05-28","dateModified":"2026-06-10"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Review","itemReviewed":{"@type":"ProfessionalService","name":"UpScale Lead Marketing Ltd","@id":"https://upscaleleadmarketing.co.uk/#organization","url":"https://upscaleleadmarketing.co.uk"},"author":{"@type":"Person","name":"Ben"},"reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"reviewBody":"A 20% conversion rate on inbound leads is unheard of in this sector, most agencies would kill for 5%. UpScale don't just send us leads, they send us the right leads. The eligibility filter on the landing page does half the qualification work for us before anyone in the team even picks up the phone."}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://upscaleleadmarketing.co.uk/"},{"@type":"ListItem","position":2,"name":"Case Studies","item":"https://upscaleleadmarketing.co.uk/case-studies"},{"@type":"ListItem","position":3,"name":"Rental Deposit Claims","item":"https://upscaleleadmarketing.co.uk/case-studies/rental-claims"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long does it take to see enquiries?","acceptedAnswer":{"@type":"Answer","text":"First eligible tenant enquiries typically arrive within 3 to 5 days of the campaigns going live. The pre qualified pipeline settles into a predictable weekly flow across the first month."}},{"@type":"Question","name":"What does something like this cost?","acceptedAnswer":{"@type":"Answer","text":"Rental Deposit Claims runs on around £3,300 in lifetime Meta ad spend at £8.77 per lead. Legal sector average CPL is £50 to £150. On a discovery call we'll scope spend and management fee for your practice area."}},{"@type":"Question","name":"Are Meta ads compliant with SRA marketing rules?","acceptedAnswer":{"@type":"Answer","text":"Yes. Creative and landing pages follow the SRA Code of Conduct, including transparency on fees, no misleading claims of success, and correct handling of case examples. We keep everything defensible."}},{"@type":"Question","name":"How does the pre qualification actually work?","acceptedAnswer":{"@type":"Answer","text":"The landing page form asks eligibility questions upfront: amount disputed, tenancy length, deposit protection scheme status and evidence held. People who don't qualify don't submit. Your team only ever speaks to viable claims."}},{"@type":"Question","name":"Can this work for other practice areas besides deposit claims?","acceptedAnswer":{"@type":"Answer","text":"Yes. The same pre qualification model works for personal injury, employment law, family law, immigration and other high volume consumer legal specialisms. The eligibility filter changes to match the practice area."}},{"@type":"Question","name":"What if leads don't convert to signed clients?","acceptedAnswer":{"@type":"Answer","text":"Rolling monthly agreement, no long lock in. If the 20% conversion rate we deliver for Rental Deposit Claims doesn't translate to your firm, you're free to leave. Most firms stay because the client acquisition cost makes the maths bulletproof."}}]}</script>
 
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -633,6 +634,25 @@
         .cs-v2-breadcrumb li[aria-current] { color: #ffffff; }
         .cs-v2-breadcrumb li + li::before { color: rgba(255,255,255,0.25); }
 
+        /* FAQ section */
+        .cs-v2-faq { padding: 80px 0; background: var(--nh-bg); }
+        .cs-v2-faq-header { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+        .cs-v2-faq-header .section-label { color: var(--pink); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; display: block; }
+        .cs-v2-faq-header h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--nh-ink); font-weight: 800; margin-bottom: 14px; letter-spacing: -0.015em; line-height: 1.2; }
+        .cs-v2-faq-header p { color: var(--nh-ink-soft); font-size: 1rem; line-height: 1.55; }
+        .cs-v2-faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+        .cs-v2-faq-item { background: var(--nh-surface); border: 1px solid var(--nh-border); border-radius: 16px; overflow: hidden; transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+        .cs-v2-faq-item[open] { border-color: rgba(217, 70, 239, 0.35); box-shadow: 0 10px 28px -16px rgba(217,70,239,0.18); }
+        .cs-v2-faq-item summary { list-style: none; cursor: pointer; padding: 22px 26px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-weight: 700; color: var(--nh-ink); font-size: 1rem; line-height: 1.35; }
+        .cs-v2-faq-item summary::-webkit-details-marker { display: none; }
+        .cs-v2-faq-item summary::marker { content: ''; }
+        .cs-v2-faq-item summary:hover { color: var(--pink); }
+        .cs-v2-faq-plus { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: rgba(217, 70, 239, 0.1); border: 1px solid rgba(217, 70, 239, 0.25); display: flex; align-items: center; justify-content: center; transition: transform 0.25s ease, background 0.25s ease; }
+        .cs-v2-faq-plus svg { width: 14px; height: 14px; stroke: var(--pink); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        .cs-v2-faq-item[open] .cs-v2-faq-plus { transform: rotate(45deg); background: rgba(217, 70, 239, 0.18); }
+        .cs-v2-faq-item p { padding: 0 26px 24px; color: var(--nh-ink-soft); font-size: 0.95rem; line-height: 1.65; margin: 0; }
+        .cs-v2-faq-item p strong { color: var(--nh-ink); font-weight: 700; }
+
         /* Sticky mobile CTA bar */
         .cs-mobile-cta-bar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(15, 10, 20, 0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid rgba(217, 70, 239, 0.3); padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 90; display: none; box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.35); }
         @media (max-width: 720px) { .cs-mobile-cta-bar { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; } body { padding-bottom: 84px; } }
@@ -1058,6 +1078,42 @@
                     <span class="cs-v2-related-link">Read case study →</span>
                 </div>
             </a>
+        </div>
+    </div>
+</section>
+
+<section class="cs-v2-faq">
+    <div class="container">
+        <div class="cs-v2-faq-header">
+            <span class="section-label">Common questions</span>
+            <h2>Everything you might be wondering.</h2>
+            <p>The questions solicitors and legal practice managers most often ask before booking a discovery call with UpScale.</p>
+        </div>
+        <div class="cs-v2-faq-list">
+            <details class="cs-v2-faq-item">
+                <summary>How long does it take to see enquiries?<span class="cs-v2-faq-plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+                <p>First eligible tenant enquiries typically arrive within <strong>3 to 5 days</strong> of the campaigns going live. The pre qualified pipeline settles into a predictable weekly flow across the first month.</p>
+            </details>
+            <details class="cs-v2-faq-item">
+                <summary>What does something like this cost?<span class="cs-v2-faq-plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+                <p>Rental Deposit Claims runs on around <strong>£3,300 in lifetime Meta ad spend at £8.77 per lead</strong>. Legal sector average CPL is £50 to £150. On a discovery call we'll scope spend and management fee for your practice area.</p>
+            </details>
+            <details class="cs-v2-faq-item">
+                <summary>Are the Meta ads compliant with SRA marketing rules?<span class="cs-v2-faq-plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+                <p>Yes. Creative and landing pages follow the <strong>SRA Code of Conduct</strong>, including transparency on fees, no misleading claims of success, and correct handling of case examples. We keep everything defensible.</p>
+            </details>
+            <details class="cs-v2-faq-item">
+                <summary>How does the pre qualification actually work?<span class="cs-v2-faq-plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+                <p>The landing page form asks <strong>eligibility questions upfront</strong>: amount disputed, tenancy length, deposit protection scheme status and evidence held. People who don't qualify don't submit. Your team only ever speaks to viable claims.</p>
+            </details>
+            <details class="cs-v2-faq-item">
+                <summary>Can this work for other practice areas besides deposit claims?<span class="cs-v2-faq-plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+                <p>Yes. The same pre qualification model works for <strong>personal injury, employment law, family law, immigration</strong> and other high volume consumer legal specialisms. The eligibility filter changes to match the practice area.</p>
+            </details>
+            <details class="cs-v2-faq-item">
+                <summary>What if leads don't convert to signed clients?<span class="cs-v2-faq-plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+                <p><strong>Rolling monthly agreement</strong>, no long lock in. If the 20% conversion rate we deliver for Rental Deposit Claims doesn't translate to your firm, you're free to leave. Most firms stay because the client acquisition cost makes the maths bulletproof.</p>
+            </details>
         </div>
     </div>
 </section>

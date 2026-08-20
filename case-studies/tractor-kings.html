@@ -25,6 +25,7 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://upscaleleadmarketing.co.uk/case-studies/tractor-kings"},"headline":"Tractor Kings: Website Into a Real Sales Channel","description":"How UpScale turned the Tractor Kings website into a genuine online sales channel through Meta campaigns segmented by buyer vertical, conversion focused landing pages and end to end sales attribution.","image":"https://upscaleleadmarketing.co.uk/assets/case-studies/tractor-kings.webp","author":{"@type":"Organization","name":"UpScale Lead Marketing Ltd","url":"https://upscaleleadmarketing.co.uk"},"publisher":{"@type":"Organization","name":"UpScale Lead Marketing Ltd","logo":{"@type":"ImageObject","url":"https://upscaleleadmarketing.co.uk/assets/og-image.png"}},"datePublished":"2026-05-28","dateModified":"2026-06-10"}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Review","itemReviewed":{"@type":"ProfessionalService","name":"UpScale Lead Marketing Ltd","@id":"https://upscaleleadmarketing.co.uk/#organization","url":"https://upscaleleadmarketing.co.uk"},"author":{"@type":"Person","name":"Paul Doherty"},"reviewRating":{"@type":"Rating","ratingValue":"5","bestRating":"5"},"reviewBody":"Agriculture isn't an easy space to sell in online. UpScale get our market, they understand the buyer and how this industry actually works. Website sales have moved in the right direction every single month since we started working together."}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://upscaleleadmarketing.co.uk/"},{"@type":"ListItem","position":2,"name":"Case Studies","item":"https://upscaleleadmarketing.co.uk/case-studies"},{"@type":"ListItem","position":3,"name":"Tractor Kings","item":"https://upscaleleadmarketing.co.uk/case-studies/tractor-kings"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long does it take to see the first online sales?","acceptedAnswer":{"@type":"Answer","text":"Website enquiries start arriving within 7 to 14 days of the campaigns going live. Direct online sales build over the first 4 to 8 weeks as the retargeting funnel matures across the long agricultural consideration cycle."}},{"@type":"Question","name":"What does something like this cost?","acceptedAnswer":{"@type":"Answer","text":"Pricing depends on your product range, sales cycle length and how aggressive you want to be with retargeting. On a call we'll scope Meta spend, management fee and expected returns for your specific setup."}},{"@type":"Question","name":"Can this really work for high consideration purchases like tractors?","acceptedAnswer":{"@type":"Answer","text":"Yes. The trick is not to try to close on touch one. Multi touch retargeting across 14 to 21 days keeps you top of mind through the long consideration cycle, so when buyers are ready they come back to you."}},{"@type":"Question","name":"How do you handle different buyer types (farmer vs contractor vs dealer)?","acceptedAnswer":{"@type":"Answer","text":"Meta campaigns are vertically segmented per buyer type, with different creative, messaging and budget per vertical. Each vertical sees the ads and landing pages tuned to their specific needs."}},{"@type":"Question","name":"What about seasonality? Farming is not flat year round.","acceptedAnswer":{"@type":"Answer","text":"Budget and creative flex with the calendar. Heavy push pre harvest, parts focus post season, finance offers in Q4. We work with your existing seasonal calendar rather than fighting it."}},{"@type":"Question","name":"Do I need to redesign my website first?","acceptedAnswer":{"@type":"Answer","text":"No. We build dedicated conversion focused landing pages that sit alongside your existing site. Your ecommerce store stays as is; the landing pages carry the ad driven traffic."}}]}</script>
 
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -633,6 +634,25 @@
         .cs-v2-breadcrumb li[aria-current] { color: #ffffff; }
         .cs-v2-breadcrumb li + li::before { color: rgba(255,255,255,0.25); }
 
+        /* FAQ section */
+        .cs-v2-faq { padding: 80px 0; background: var(--nh-bg); }
+        .cs-v2-faq-header { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+        .cs-v2-faq-header .section-label { color: var(--pink); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; display: block; }
+        .cs-v2-faq-header h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--nh-ink); font-weight: 800; margin-bottom: 14px; letter-spacing: -0.015em; line-height: 1.2; }
+        .cs-v2-faq-header p { color: var(--nh-ink-soft); font-size: 1rem; line-height: 1.55; }
+        .cs-v2-faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+        .cs-v2-faq-item { background: var(--nh-surface); border: 1px solid var(--nh-border); border-radius: 16px; overflow: hidden; transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+        .cs-v2-faq-item[open] { border-color: rgba(217, 70, 239, 0.35); box-shadow: 0 10px 28px -16px rgba(217,70,239,0.18); }
+        .cs-v2-faq-item summary { list-style: none; cursor: pointer; padding: 22px 26px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-weight: 700; color: var(--nh-ink); font-size: 1rem; line-height: 1.35; }
+        .cs-v2-faq-item summary::-webkit-details-marker { display: none; }
+        .cs-v2-faq-item summary::marker { content: ''; }
+        .cs-v2-faq-item summary:hover { color: var(--pink); }
+        .cs-v2-faq-plus { flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: rgba(217, 70, 239, 0.1); border: 1px solid rgba(217, 70, 239, 0.25); display: flex; align-items: center; justify-content: center; transition: transform 0.25s ease, background 0.25s ease; }
+        .cs-v2-faq-plus svg { width: 14px; height: 14px; stroke: var(--pink); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        .cs-v2-faq-item[open] .cs-v2-faq-plus { transform: rotate(45deg); background: rgba(217, 70, 239, 0.18); }
+        .cs-v2-faq-item p { padding: 0 26px 24px; color: var(--nh-ink-soft); font-size: 0.95rem; line-height: 1.65; margin: 0; }
+        .cs-v2-faq-item p strong { color: var(--nh-ink); font-weight: 700; }
+
         /* Sticky mobile CTA bar */
         .cs-mobile-cta-bar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(15, 10, 20, 0.96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid rgba(217, 70, 239, 0.3); padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 90; display: none; box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.35); }
         @media (max-width: 720px) { .cs-mobile-cta-bar { display: flex !important; align-items: center; justify-content: space-between; gap: 12px; } body { padding-bottom: 84px; } }
@@ -1017,6 +1037,42 @@
                     <span class="cs-v2-related-link">Read case study →</span>
                 </div>
             </a>
+        </div>
+    </div>
+</section>
+
+<section class="cs-v2-faq">
+    <div class="container">
+        <div class="cs-v2-faq-header">
+            <span class="section-label">Common questions</span>
+            <h2>Everything you might be wondering.</h2>
+            <p>The questions e-commerce and machinery sellers most often ask before booking a discovery call with UpScale.</p>
+        </div>
+        <div class="cs-v2-faq-list">
+            <details class="cs-v2-faq-item">
+                <summary>How long does it take to see the first online sales?<span class="cs-v2-faq-plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+                <p>Website enquiries start arriving within <strong>7 to 14 days</strong> of the campaigns going live. Direct online sales build over the first 4 to 8 weeks as the retargeting funnel matures across the long agricultural consideration cycle.</p>
+            </details>
+            <details class="cs-v2-faq-item">
+                <summary>What does something like this cost?<span class="cs-v2-faq-plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+                <p>Pricing depends on your product range, sales cycle length and how aggressive you want to be with retargeting. On a call we'll scope <strong>Meta spend, management fee and expected returns</strong> for your specific setup.</p>
+            </details>
+            <details class="cs-v2-faq-item">
+                <summary>Can this really work for high consideration purchases like tractors?<span class="cs-v2-faq-plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+                <p>Yes. The trick is <strong>not to try to close on touch one</strong>. Multi touch retargeting across 14 to 21 days keeps you top of mind through the long consideration cycle, so when buyers are ready they come back to you.</p>
+            </details>
+            <details class="cs-v2-faq-item">
+                <summary>How do you handle different buyer types (farmer vs contractor vs dealer)?<span class="cs-v2-faq-plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+                <p>Meta campaigns are <strong>vertically segmented per buyer type</strong>, with different creative, messaging and budget per vertical. Each vertical sees the ads and landing pages tuned to their specific needs.</p>
+            </details>
+            <details class="cs-v2-faq-item">
+                <summary>What about seasonality? Farming isn't flat year round.<span class="cs-v2-faq-plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+                <p><strong>Budget and creative flex with the calendar.</strong> Heavy push pre harvest, parts focus post season, finance offers in Q4. We work with your existing seasonal calendar rather than fighting it.</p>
+            </details>
+            <details class="cs-v2-faq-item">
+                <summary>Do I need to redesign my website first?<span class="cs-v2-faq-plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+                <p>No. We build <strong>dedicated conversion focused landing pages</strong> that sit alongside your existing site. Your ecommerce store stays as is; the landing pages carry the ad driven traffic.</p>
+            </details>
         </div>
     </div>
 </section>
