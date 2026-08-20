@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Case Studies | UpScale Lead Marketing</title>
-    <meta name="description" content="Real UpScale results: record van sales, 20% legal conversion, fully booked clinic. Meta &amp; Google ad case studies across UK &amp; Ireland.">
+    <meta name="description" content="Real UpScale case studies with verified Meta Ads Manager data. £150k+ revenue, 204x ROAS, 20% legal conversion, £2.70 CPL. UK &amp; Ireland.">
     <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
@@ -16,7 +16,7 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:image" content="https://upscaleleadmarketing.co.uk/assets/og-image.png">
     <meta property="og:title" content="Case Studies | UpScale Lead Marketing">
-    <meta property="og:description" content="Real UpScale results: record van sales, 20% legal conversion, fully booked clinic. Meta &amp; Google ad case studies across UK &amp; Ireland.">
+    <meta property="og:description" content="Real UpScale case studies with verified Meta Ads Manager data. £150k+ revenue, 204x ROAS, 20% legal conversion, £2.70 CPL. UK &amp; Ireland.">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://upscaleleadmarketing.co.uk/case-studies">
     <link rel="stylesheet" href="/cookie-banner.css">
@@ -42,10 +42,10 @@
         "mainEntity": {
             "@type": "ItemList",
             "itemListElement": [
-                { "@type": "ListItem", "position": 1, "name": "Northern Motor Group: record monthly van sales", "url": "https://upscaleleadmarketing.co.uk/case-studies/northern-motor" },
-                { "@type": "ListItem", "position": 2, "name": "Tractor Kings: month-on-month website sales growth", "url": "https://upscaleleadmarketing.co.uk/case-studies/tractor-kings" },
-                { "@type": "ListItem", "position": 3, "name": "Rental Deposit Claim Specialists: 20% lead-to-client conversion", "url": "https://upscaleleadmarketing.co.uk/case-studies/rental-claims" },
-                { "@type": "ListItem", "position": 4, "name": "Fab Clinic: consistent monthly patient enquiries", "url": "https://upscaleleadmarketing.co.uk/case-studies/fab-clinic" }
+                { "@type": "ListItem", "position": 1, "name": "Fab Clinic: £150k+ revenue from £500/month ad spend (25x ROAS)", "url": "https://upscaleleadmarketing.co.uk/case-studies/fab-clinic" },
+                { "@type": "ListItem", "position": 2, "name": "Northern Motor Group: £144k+ van sales from £707 ad spend (204x ROAS)", "url": "https://upscaleleadmarketing.co.uk/case-studies/northern-motor" },
+                { "@type": "ListItem", "position": 3, "name": "Rental Deposit Claim Specialists: 20% conversion, £44 client acquisition cost", "url": "https://upscaleleadmarketing.co.uk/case-studies/rental-claims" },
+                { "@type": "ListItem", "position": 4, "name": "Tractor Kings: month-on-month website sales growth", "url": "https://upscaleleadmarketing.co.uk/case-studies/tractor-kings" }
             ]
         }
     }
@@ -420,6 +420,128 @@
         .cs-summary-body p { color: var(--nh-ink-soft); font-size: 0.95rem; margin-bottom: 16px; }
         .cs-summary-link { margin-top: auto; padding-top: 4px; color: var(--cyan); font-weight: 700; font-size: 0.92rem; }
         .cs-summary-card:hover .cs-summary-link { color: var(--nh-ink); }
+
+        /* v2 enhancements — bigger, more polished summary cards */
+        .cs-summary-card {
+            border-color: var(--nh-border) !important;
+            box-shadow: 0 10px 28px -14px rgba(23,19,27,0.10), 0 20px 40px -22px rgba(217,70,239,0.10) !important;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease !important;
+        }
+        .cs-summary-card:hover {
+            transform: translateY(-6px) !important;
+            border-color: rgba(217, 70, 239, 0.45) !important;
+            box-shadow: 0 22px 44px -18px rgba(23,19,27,0.14), 0 32px 60px -22px rgba(217,70,239,0.24) !important;
+        }
+        .cs-summary-image {
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+        }
+        .cs-summary-image img {
+            transition: transform 0.6s ease;
+        }
+        .cs-summary-card:hover .cs-summary-image img {
+            transform: scale(1.06);
+        }
+        .cs-summary-image .case-client-logo {
+            bottom: 20px;
+            left: 20px;
+            padding: 10px 14px;
+            border-radius: 12px;
+        }
+        .cs-summary-image .case-client-logo img { height: 34px; }
+        .cs-featured-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            padding: 5px 12px;
+            background: rgba(255,255,255,0.98);
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--pink);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 2;
+        }
+        .cs-featured-badge .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+        .cs-summary-body { padding: 32px 30px 30px; }
+        .cs-summary-body h2 {
+            font-size: 1.4rem !important;
+            line-height: 1.25 !important;
+            letter-spacing: -0.015em;
+            margin-bottom: 18px !important;
+        }
+
+        /* Multi-metric pill row */
+        .cs-metric-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .cs-metric-pill {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 6px;
+            padding: 7px 13px;
+            background: linear-gradient(135deg, rgba(217, 70, 239, 0.09), rgba(6, 182, 212, 0.06));
+            border: 1px solid rgba(217, 70, 239, 0.22);
+            border-radius: 999px;
+            font-size: 0.82rem;
+            color: var(--nh-ink-soft);
+        }
+        .cs-metric-pill strong {
+            font-weight: 800;
+            background: var(--gradient-h);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 0.88rem;
+        }
+        .cs-summary-body p { color: var(--nh-ink-soft); font-size: 0.95rem; line-height: 1.6; margin-bottom: 18px; }
+        .cs-summary-link {
+            color: var(--pink) !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap 0.3s ease, color 0.2s ease;
+        }
+        .cs-summary-card:hover .cs-summary-link { color: var(--pink) !important; gap: 10px; }
+
+        /* Hero trust bar (replaces removed stat tiles) */
+        .cs-hero-trust {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+            justify-content: center;
+        }
+        .cs-hero-trust-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.85);
+            backdrop-filter: blur(8px);
+        }
+        .cs-hero-trust-item svg {
+            width: 14px;
+            height: 14px;
+            stroke: #22c55e;
+            stroke-width: 2.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
 
         /* Case study block */
         .case-study {
@@ -1213,24 +1335,20 @@
         <div class="fade-up">
             <span class="section-label">CASE STUDIES</span>
             <h1 class="section-title">Real businesses. <span class="gradient-text">Real results.</span></h1>
-            <p class="section-subtitle">From local trades to national service providers, here's what UpScale has actually delivered for the businesses we work with. No vanity metrics. No fluff.</p>
-        </div>
-        <div class="headline-stats fade-up">
-            <div class="headline-stat">
-                <div class="num gradient-text">Record</div>
-                <div class="label">monthly van sales for Northern Motor Group</div>
-            </div>
-            <div class="headline-stat">
-                <div class="num gradient-text">20%</div>
-                <div class="label">lead-to-client conversion at Rental Deposit Claim Specialists</div>
-            </div>
-            <div class="headline-stat">
-                <div class="num gradient-text">↑</div>
-                <div class="label">website sales for Tractor Kings</div>
-            </div>
-            <div class="headline-stat">
-                <div class="num gradient-text">New</div>
-                <div class="label">monthly patient enquiries for Fab Clinic</div>
+            <p class="section-subtitle">From local trades to national service providers, here's what UpScale has actually delivered. Every number below is direct from the client's own Meta Ads Manager.</p>
+            <div class="cs-hero-trust fade-up">
+                <span class="cs-hero-trust-item">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    Verified Meta Ads Manager data
+                </span>
+                <span class="cs-hero-trust-item">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    Real revenue, real ROAS
+                </span>
+                <span class="cs-hero-trust-item">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    UK &amp; Ireland based clients
+                </span>
             </div>
         </div>
     </div>
@@ -1240,18 +1358,61 @@
 <section style="padding: 40px 0 80px;">
     <div class="container">
         <div class="cs-summary-grid fade-up">
+            <a href="/case-studies/fab-clinic" class="cs-summary-card">
+                <div class="cs-summary-image">
+                    <img src="/assets/case-studies/fab-clinic.webp" alt="Fab Clinic treatment room" loading="lazy">
+                    <div class="case-image-overlay"></div>
+                    <span class="cs-featured-badge"><span class="badge-dot"></span>Featured</span>
+                    <div class="case-client-logo"><img src="/assets/clients/fab-clinic.webp" alt="Fab Clinic"></div>
+                </div>
+                <div class="cs-summary-body">
+                    <span class="case-tag">Healthcare &middot; B2C</span>
+                    <h2>£150k+ annual revenue from £500/month of ad spend at <em>Fab Clinic</em>.</h2>
+                    <div class="cs-metric-pills">
+                        <span class="cs-metric-pill"><strong>£150k+</strong> revenue</span>
+                        <span class="cs-metric-pill"><strong>25x</strong> ROAS</span>
+                        <span class="cs-metric-pill"><strong>£11.34</strong> CPL</span>
+                    </div>
+                    <p>A Meta led acquisition engine plus retention automation. Consistent monthly patient enquiries at less than half the aesthetics sector CPL, converting into repeat treatment packages.</p>
+                    <span class="cs-summary-link">Read full case study →</span>
+                </div>
+            </a>
             <a href="/case-studies/northern-motor" class="cs-summary-card">
                 <div class="cs-summary-image">
                     <img src="/assets/case-studies/northern-motor.webp" alt="Northern Motor Group dealership" loading="lazy">
                     <div class="case-image-overlay"></div>
+                    <span class="cs-featured-badge"><span class="badge-dot"></span>Featured</span>
                     <div class="case-client-logo"><img src="/assets/clients/northern-motor-sales.webp" alt="Northern Motor Group"></div>
                 </div>
                 <div class="cs-summary-body">
                     <span class="case-tag">Automotive &middot; B2C &middot; Northern Ireland</span>
-                    <h2>We helped Northern Motor Group break their <em>record</em> for monthly van sales.</h2>
-                    <div class="cs-summary-metric"><span class="num">Record</span><span class="lbl">monthly sales</span></div>
-                    <p>Meta-led acquisition turned anonymous traffic into ready-to-buy van customers, delivering one of the strongest sales months the area has ever seen.</p>
-                    <span class="cs-summary-link">Read full case study &rarr;</span>
+                    <h2>£144k+ in van sales from £707 of ad spend at <em>Northern Motor Group</em>.</h2>
+                    <div class="cs-metric-pills">
+                        <span class="cs-metric-pill"><strong>£144k+</strong> revenue</span>
+                        <span class="cs-metric-pill"><strong>204x</strong> ROAS</span>
+                        <span class="cs-metric-pill"><strong>£2.70</strong> CPL</span>
+                    </div>
+                    <p>262 van enquiries at a fraction of the automotive sector CPL. Even at ultra conservative conversion, £707 in ads put roughly 8 signed van deals at £18k each through the showroom.</p>
+                    <span class="cs-summary-link">Read full case study →</span>
+                </div>
+            </a>
+            <a href="/case-studies/rental-claims" class="cs-summary-card">
+                <div class="cs-summary-image">
+                    <img src="/assets/case-studies/rental-claims.webp" alt="Rental Deposit Claim Specialists" loading="lazy">
+                    <div class="case-image-overlay"></div>
+                    <span class="cs-featured-badge"><span class="badge-dot"></span>Featured</span>
+                    <div class="case-client-logo"><img src="/assets/clients/rental-deposit-claim.webp" alt="Rental Deposit Claim Specialists"></div>
+                </div>
+                <div class="cs-summary-body">
+                    <span class="case-tag">Legal Services &middot; B2C &middot; UK</span>
+                    <h2>376 leads. 75 paying clients. £44 client acquisition cost at <em>Rental Deposit Claims</em>.</h2>
+                    <div class="cs-metric-pills">
+                        <span class="cs-metric-pill"><strong>376</strong> leads</span>
+                        <span class="cs-metric-pill"><strong>20%</strong> conversion</span>
+                        <span class="cs-metric-pill"><strong>£44</strong> per client</span>
+                    </div>
+                    <p>A high intent Meta funnel that pre qualifies tenants on the landing page. 4x the legal sector conversion rate, with client acquisition cost at a fraction of the sector benchmark.</p>
+                    <span class="cs-summary-link">Read full case study →</span>
                 </div>
             </a>
             <a href="/case-studies/tractor-kings" class="cs-summary-card">
@@ -1263,37 +1424,13 @@
                 <div class="cs-summary-body">
                     <span class="case-tag">E-commerce &middot; B2C &middot; UK &amp; Ireland</span>
                     <h2>How Tractor Kings turned their website into a <em>real sales channel</em>.</h2>
-                    <div class="cs-summary-metric"><span class="num">&uarr; MoM</span><span class="lbl">website sales growth</span></div>
-                    <p>Sustained month-on-month growth in qualified buyer enquiries and direct sales, built on Meta campaigns segmented by buyer vertical.</p>
-                    <span class="cs-summary-link">Read full case study &rarr;</span>
-                </div>
-            </a>
-            <a href="/case-studies/rental-claims" class="cs-summary-card">
-                <div class="cs-summary-image">
-                    <img src="/assets/case-studies/rental-claims.webp" alt="Rental Deposit Claim Specialists" loading="lazy">
-                    <div class="case-image-overlay"></div>
-                    <div class="case-client-logo"><img src="/assets/clients/rental-deposit-claim.webp" alt="Rental Deposit Claim Specialists"></div>
-                </div>
-                <div class="cs-summary-body">
-                    <span class="case-tag">Legal Services &middot; B2C &middot; UK</span>
-                    <h2>A <em>20% conversion rate.</em> Four times the legal-sector average.</h2>
-                    <div class="cs-summary-metric"><span class="num">20%</span><span class="lbl">lead-to-client conversion</span></div>
-                    <p>A high-intent Meta funnel that pre-qualifies tenants on the landing page, so the team only ever speaks to people with viable claims.</p>
-                    <span class="cs-summary-link">Read full case study &rarr;</span>
-                </div>
-            </a>
-            <a href="/case-studies/fab-clinic" class="cs-summary-card">
-                <div class="cs-summary-image">
-                    <img src="/assets/case-studies/fab-clinic.webp" alt="Fab Clinic" loading="lazy">
-                    <div class="case-image-overlay"></div>
-                    <div class="case-client-logo"><img src="/assets/clients/fab-clinic.webp" alt="Fab Clinic"></div>
-                </div>
-                <div class="cs-summary-body">
-                    <span class="case-tag">Healthcare &middot; B2C</span>
-                    <h2>From an empty diary to a <em>fully booked diary</em>, every month.</h2>
-                    <div class="cs-summary-metric"><span class="num">Consistent</span><span class="lbl">monthly enquiries</span></div>
-                    <p>Consistent monthly patient enquiries through Meta-led paid social, turning Lisa's clinic from inconsistent demand into a predictable, plannable business.</p>
-                    <span class="cs-summary-link">Read full case study &rarr;</span>
+                    <div class="cs-metric-pills">
+                        <span class="cs-metric-pill"><strong>&uarr; MoM</strong> growth</span>
+                        <span class="cs-metric-pill"><strong>4</strong> buyer verticals</span>
+                        <span class="cs-metric-pill"><strong>21 days</strong> retargeting</span>
+                    </div>
+                    <p>Sustained month on month growth in qualified enquiries and direct online sales. Meta campaigns segmented by buyer vertical, flexed with the agricultural calendar.</p>
+                    <span class="cs-summary-link">Read full case study →</span>
                 </div>
             </a>
         </div>
