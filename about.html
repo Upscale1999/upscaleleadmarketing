@@ -818,6 +818,124 @@
             margin-left: auto;
             margin-right: auto;
         }
+        /* ================================================== */
+        /* ABOUT PAGE FACELIFT (v2)                            */
+        /* ================================================== */
+
+        /* Enhanced hero — dark, 2 col with founders composite */
+        .about-v2-hero { padding: 140px 0 90px !important; background: var(--nh-hero-bg) !important; position: relative; overflow: hidden; text-align: left !important; }
+        .about-v2-hero::before { content: ''; position: absolute; top: -20%; right: -10%; width: 60%; height: 140%; background: radial-gradient(ellipse at center, rgba(217, 70, 239, 0.16), transparent 60%); pointer-events: none; }
+        .about-v2-hero::after { content: ''; position: absolute; bottom: -30%; left: -15%; width: 55%; height: 100%; background: radial-gradient(ellipse at center, rgba(6, 182, 212, 0.12), transparent 60%); pointer-events: none; }
+        .about-v2-hero .container { position: relative; z-index: 1; }
+        .about-v2-hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 60px; align-items: center; }
+        @media (max-width: 960px) { .about-v2-hero-grid { grid-template-columns: 1fr; gap: 48px; text-align: center; } }
+        .about-v2-hero-left .section-label { color: #f5b8ff !important; background: rgba(217, 70, 239, 0.15) !important; border-color: rgba(217, 70, 239, 0.4) !important; margin-bottom: 20px !important; display: inline-block; }
+        .about-v2-hero-left .section-title { color: #ffffff !important; text-align: left; margin: 0 0 20px !important; max-width: 620px; font-size: clamp(2.1rem, 4.5vw, 3.2rem) !important; }
+        .about-v2-hero-left .section-subtitle { color: rgba(255, 255, 255, 0.75) !important; text-align: left; max-width: 560px; margin: 0 0 28px; font-size: 1.05rem; line-height: 1.65; }
+        @media (max-width: 960px) {
+            .about-v2-hero-left .section-title, .about-v2-hero-left .section-subtitle { text-align: center; margin-left: auto; margin-right: auto; }
+        }
+        .about-v2-hero-tag-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+        @media (max-width: 960px) { .about-v2-hero-tag-row { justify-content: center; } }
+        .about-v2-hero-tag { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 999px; font-size: 0.85rem; font-weight: 600; color: rgba(255, 255, 255, 0.9); }
+        .about-v2-hero-tag .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gradient); }
+
+        /* Founders visual — 2 photos with rotated overlap */
+        .about-v2-founders { position: relative; display: flex; justify-content: center; align-items: center; padding: 30px 20px; min-height: 380px; }
+        @media (max-width: 960px) { .about-v2-founders { min-height: 360px; padding: 20px; max-width: 400px; margin: 0 auto; } }
+        .about-v2-founders-wrap { position: relative; width: 100%; max-width: 380px; height: 340px; }
+        .about-v2-founder { position: absolute; width: 60%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 5px solid var(--nh-hero-bg); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(217, 70, 239, 0.4); transition: transform 0.5s ease; }
+        .about-v2-founder:hover { transform: scale(1.05) rotate(0deg) !important; z-index: 10; }
+        .about-v2-founder img { width: 100%; height: 100%; object-fit: cover; }
+        .about-v2-founder-1 { top: 0; left: 0; z-index: 2; transform: rotate(-5deg); }
+        .about-v2-founder-2 { bottom: 0; right: 0; z-index: 3; transform: rotate(5deg); }
+        .about-v2-founder-label { position: absolute; padding: 6px 12px; background: rgba(15, 10, 20, 0.92); backdrop-filter: blur(8px); border: 1px solid rgba(217, 70, 239, 0.4); color: #ffffff; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 999px; }
+        .about-v2-founder-1 + .about-v2-founder-label { top: 8px; left: 0; transform: rotate(-5deg) translateX(-8px); }
+        .about-v2-founder-2 + .about-v2-founder-label { bottom: 8px; right: 0; transform: rotate(5deg) translateX(8px); }
+
+        /* Trust bar under hero */
+        .about-v2-trust { background: var(--nh-hero-bg); padding: 0 0 70px; }
+        .about-v2-trust .container { position: relative; }
+        .about-v2-trust-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 22px 24px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; backdrop-filter: blur(20px); }
+        @media (max-width: 760px) { .about-v2-trust-strip { grid-template-columns: repeat(2, 1fr); gap: 20px 0; padding: 20px; } }
+        .about-v2-trust-item { text-align: center; padding: 4px 14px; border-right: 1px solid rgba(255, 255, 255, 0.10); }
+        .about-v2-trust-item:last-child { border-right: none; }
+        @media (max-width: 760px) {
+            .about-v2-trust-item { border-right: none; padding: 4px; }
+            .about-v2-trust-item:nth-child(odd) { border-right: 1px solid rgba(255, 255, 255, 0.10); }
+        }
+        .about-v2-trust-num { display: block; font-size: clamp(1.35rem, 2.8vw, 1.7rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; background: var(--gradient-h); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 4px; }
+        .about-v2-trust-label { display: block; color: rgba(255, 255, 255, 0.65); font-size: 0.76rem; font-weight: 500; line-height: 1.35; }
+
+        /* Story — better hierarchy with milestones */
+        .about-v2-story { padding: 90px 0 60px !important; background: var(--nh-bg); }
+        .about-v2-story-head { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+        .about-v2-story-body { max-width: 760px; margin: 0 auto; }
+        .about-v2-story-body p.story-para { color: var(--nh-ink); font-size: 1.08rem; line-height: 1.85; margin-bottom: 22px; }
+        .about-v2-story-body p.story-para strong { color: var(--nh-ink); font-weight: 700; }
+        .about-v2-milestones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 44px auto; max-width: 720px; }
+        @media (max-width: 760px) { .about-v2-milestones { grid-template-columns: 1fr; gap: 12px; } }
+        .about-v2-milestone { background: var(--nh-surface); border: 1px solid var(--nh-border); border-radius: 16px; padding: 20px 22px; text-align: center; box-shadow: 0 8px 24px -18px rgba(23, 19, 27, 0.10); transition: transform 0.25s ease, border-color 0.25s ease; }
+        .about-v2-milestone:hover { transform: translateY(-3px); border-color: rgba(217, 70, 239, 0.35); }
+        .about-v2-milestone-year { display: block; font-size: 1.4rem; font-weight: 900; letter-spacing: -0.02em; background: var(--gradient-h); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 6px; }
+        .about-v2-milestone-label { display: block; color: var(--nh-ink); font-size: 0.9rem; font-weight: 700; line-height: 1.35; }
+        .about-v2-milestone-note { display: block; color: var(--nh-ink-soft); font-size: 0.8rem; margin-top: 4px; line-height: 1.4; }
+        .about-v2-story-quote { max-width: 720px; margin: 44px auto; padding: 32px 40px; background: linear-gradient(135deg, rgba(217, 70, 239, 0.06), rgba(6, 182, 212, 0.04)); border: 1px solid rgba(217, 70, 239, 0.20); border-left: 4px solid var(--pink); border-radius: 18px; }
+        .about-v2-story-quote-mark { display: block; font-size: 3rem; line-height: 0.6; color: var(--pink); font-family: Georgia, serif; margin-bottom: 8px; }
+        .about-v2-story-quote p { color: var(--nh-ink); font-size: 1.2rem; font-style: italic; font-weight: 500; line-height: 1.55; margin: 0; }
+        @media (max-width: 640px) { .about-v2-story-quote { padding: 26px 22px; } .about-v2-story-quote p { font-size: 1.05rem; } }
+
+        /* Principles — enhanced with icons */
+        .about-v2-principles { padding: 90px 0 !important; background: var(--nh-surface); border-top: 1px solid var(--nh-border); border-bottom: 1px solid var(--nh-border); }
+        .about-v2-principles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 50px; max-width: 1050px; margin-left: auto; margin-right: auto; }
+        @media (max-width: 760px) { .about-v2-principles-grid { grid-template-columns: 1fr; } }
+        .about-v2-principle { background: var(--nh-bg); border: 1px solid var(--nh-border); border-radius: 18px; padding: 30px 28px; text-align: left; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; position: relative; overflow: hidden; }
+        .about-v2-principle:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -20px rgba(217, 70, 239, 0.20); border-color: rgba(217, 70, 239, 0.35); }
+        .about-v2-principle::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--gradient); opacity: 0; transition: opacity 0.25s ease; }
+        .about-v2-principle:hover::before { opacity: 1; }
+        .about-v2-principle-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+        .about-v2-principle-num { flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: var(--gradient); color: #ffffff; font-weight: 900; font-size: 1.05rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px -6px rgba(217, 70, 239, 0.45); }
+        .about-v2-principle-icon { width: 40px; height: 40px; border-radius: 12px; background: rgba(217, 70, 239, 0.08); border: 1px solid rgba(217, 70, 239, 0.20); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .about-v2-principle-icon svg { width: 20px; height: 20px; stroke: var(--pink); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        .about-v2-principle h3 { color: var(--nh-ink); font-size: 1.15rem; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.01em; }
+        .about-v2-principle p { color: var(--nh-ink-soft); font-size: 0.95rem; line-height: 1.65; margin: 0; }
+
+        /* Team enhancement */
+        .about-v2-team { padding: 90px 0 !important; background: var(--nh-bg); }
+        .about-v2-team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 50px; }
+        @media (max-width: 960px) { .about-v2-team-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 480px) { .about-v2-team-grid { grid-template-columns: 1fr; } }
+        .about-v2-team-member { background: var(--nh-surface); border: 1px solid var(--nh-border); border-radius: 20px; padding: 28px 22px 24px; text-align: center; box-shadow: 0 10px 26px -18px rgba(23, 19, 27, 0.10); transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+        .about-v2-team-member:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -20px rgba(217, 70, 239, 0.20); border-color: rgba(217, 70, 239, 0.30); }
+        .about-v2-team-photo-wrap { position: relative; width: 130px; aspect-ratio: 1; margin: 0 auto 18px; border-radius: 50%; padding: 3px; background: var(--gradient); }
+        .about-v2-team-photo { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 3px solid var(--nh-surface); }
+        .about-v2-team-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .about-v2-team-name { color: var(--nh-ink); font-size: 1.1rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 4px; }
+        .about-v2-team-role { color: var(--pink); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 12px; }
+        .about-v2-team-bio { color: var(--nh-ink-soft); font-size: 0.88rem; line-height: 1.55; }
+
+        /* Location — better card wrap */
+        .about-v2-location { padding: 90px 0 !important; background: var(--nh-surface); border-top: 1px solid var(--nh-border); border-bottom: 1px solid var(--nh-border); }
+        .about-v2-location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; margin-top: 44px; align-items: center; }
+        @media (max-width: 900px) { .about-v2-location-grid { grid-template-columns: 1fr; gap: 32px; } }
+        .about-v2-location-content h3 { color: var(--nh-ink); font-size: 1.35rem; font-weight: 800; letter-spacing: -0.015em; margin-bottom: 16px; }
+        .about-v2-location-content p { color: var(--nh-ink-soft); font-size: 1rem; line-height: 1.65; margin-bottom: 16px; }
+        .about-v2-office-block { background: linear-gradient(135deg, rgba(217, 70, 239, 0.05), rgba(6, 182, 212, 0.03)); border: 1px solid rgba(217, 70, 239, 0.18); border-radius: 16px; padding: 20px 24px; margin-top: 24px; color: var(--nh-ink); font-size: 0.98rem; line-height: 1.65; }
+        .about-v2-office-block strong { display: block; color: var(--nh-ink); font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; }
+        .about-v2-map { position: relative; border-radius: 22px; overflow: hidden; box-shadow: 0 24px 60px -30px rgba(23, 19, 27, 0.20); border: 1px solid var(--nh-border); background: var(--nh-bg); }
+        .about-v2-map::before { content: ''; position: absolute; inset: 0; padding: 2px; border-radius: 22px; background: linear-gradient(135deg, rgba(217, 70, 239, 0.35), rgba(6, 182, 212, 0.25)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+        .about-v2-map iframe { width: 100%; height: 380px; border: 0; display: block; }
+
+        /* Final CTA — v2 dark match */
+        .about-v2-cta { padding: 100px 0 !important; background: var(--nh-hero-bg) !important; color: #ffffff !important; text-align: center; position: relative; overflow: hidden; }
+        .about-v2-cta::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(217, 70, 239, 0.15), transparent 55%), radial-gradient(ellipse at 70% 50%, rgba(6, 182, 212, 0.10), transparent 55%); pointer-events: none; }
+        .about-v2-cta .container { position: relative; z-index: 1; }
+        .about-v2-cta .section-label { color: #f5b8ff !important; background: rgba(217, 70, 239, 0.15) !important; border-color: rgba(217, 70, 239, 0.4) !important; }
+        .about-v2-cta .section-title { color: #ffffff !important; font-size: clamp(2rem, 4.5vw, 2.9rem) !important; }
+        .about-v2-cta .section-subtitle { color: rgba(255, 255, 255, 0.75) !important; }
+        .about-v2-cta-notes { display: flex; justify-content: center; gap: 24px; margin-top: 22px; flex-wrap: wrap; font-size: 0.85rem; color: rgba(255, 255, 255, 0.65); }
+        .about-v2-cta-notes span { display: inline-flex; align-items: center; gap: 6px; }
+        .about-v2-cta-notes svg { width: 14px; height: 14px; stroke: #22c55e; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
     </style>
 </head>
 <body>
@@ -859,81 +977,159 @@
     </div>
 </header>
 
-<!-- Hero -->
-<section id="hero">
+<!-- Hero (v2) -->
+<section id="hero" class="about-v2-hero">
     <div class="container">
-        <div class="fade-up">
-            <span class="section-label">ABOUT US</span>
-            <h1 class="section-title">Built by people who got tired of <span class="gradient-text">bad lead-gen agencies.</span></h1>
-            <p class="section-subtitle">UpScale exists because too many businesses get burned by agencies that overpromise, underdeliver, and disappear the moment something stops working. We do things differently.</p>
-            <div class="hero-tag-row">
-                <span class="hero-tag"><span class="dot"></span> Manchester-based</span>
-                <span class="hero-tag"><span class="dot"></span> UK &amp; Ireland clients</span>
-                <span class="hero-tag"><span class="dot"></span> Founder-led, hands-on</span>
+        <div class="about-v2-hero-grid">
+            <div class="about-v2-hero-left fade-up">
+                <span class="section-label">ABOUT US</span>
+                <h1 class="section-title">Built by people who got tired of <span class="gradient-text">bad lead-gen agencies.</span></h1>
+                <p class="section-subtitle">UpScale exists because too many businesses get burned by agencies that overpromise, underdeliver, and disappear the moment something stops working. We do things differently.</p>
+                <div class="about-v2-hero-tag-row">
+                    <span class="about-v2-hero-tag"><span class="dot"></span> Manchester based</span>
+                    <span class="about-v2-hero-tag"><span class="dot"></span> UK &amp; Ireland clients</span>
+                    <span class="about-v2-hero-tag"><span class="dot"></span> Founder led, hands on</span>
+                </div>
+            </div>
+            <div class="about-v2-founders fade-up">
+                <div class="about-v2-founders-wrap">
+                    <div class="about-v2-founder about-v2-founder-1">
+                        <img src="/assets/team/lewis.webp" alt="Lewis, Co-Founder">
+                    </div>
+                    <span class="about-v2-founder-label" style="top: 4%; left: 8%; transform: rotate(-5deg);">Lewis</span>
+                    <div class="about-v2-founder about-v2-founder-2">
+                        <img src="/assets/team/sofia.webp" alt="Sofia, Co-Founder">
+                    </div>
+                    <span class="about-v2-founder-label" style="bottom: 4%; right: 8%; transform: rotate(5deg);">Sofia</span>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Story -->
-<section id="story">
-    <div class="container narrow">
-        <div class="fade-up text-center" style="margin-bottom: 40px;">
+<!-- Trust bar under hero -->
+<section class="about-v2-trust">
+    <div class="container">
+        <div class="about-v2-trust-strip fade-up">
+            <div class="about-v2-trust-item">
+                <span class="about-v2-trust-num">5+</span>
+                <span class="about-v2-trust-label">UK clients on the books</span>
+            </div>
+            <div class="about-v2-trust-item">
+                <span class="about-v2-trust-num">4</span>
+                <span class="about-v2-trust-label">Industries served</span>
+            </div>
+            <div class="about-v2-trust-item">
+                <span class="about-v2-trust-num">204x</span>
+                <span class="about-v2-trust-label">Best client ROAS delivered</span>
+            </div>
+            <div class="about-v2-trust-item">
+                <span class="about-v2-trust-num">100%</span>
+                <span class="about-v2-trust-label">Founder led, hands on delivery</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Story (v2) -->
+<section id="story" class="about-v2-story">
+    <div class="container">
+        <div class="about-v2-story-head fade-up">
             <span class="section-label">THE STORY</span>
             <h2 class="section-title">Why we built <span class="gradient-text">UpScale.</span></h2>
         </div>
 
-        <div class="fade-up">
-            <p class="story-para">UpScale Lead Marketing started with a frustration most business owners will recognise: lead-generation agencies that talk a great game in the pitch, take your money for six months, and produce a folder of dashboards but nowhere near the customers you were promised.</p>
+        <div class="about-v2-story-body fade-up">
+            <p class="story-para">UpScale Lead Marketing started with a frustration most business owners will recognise: lead generation agencies that talk a great game in the pitch, take your money for six months, and produce a folder of dashboards but nowhere near the customers you were promised.</p>
 
-            <p class="story-para">Before UpScale, <strong>Lewis</strong> was a founding team member at a <strong>Manchester-based AI company that scaled into a global business</strong>, spending years flying out to clients across multiple continents to design, deploy and optimise lead-generation systems in dozens of sectors. From local service providers to international enterprise teams, he saw first-hand what actually worked, what didn't, and where the cracks were in the way most agencies operated.</p>
+            <p class="story-para">Before UpScale, <strong>Lewis</strong> was a founding team member at a <strong>Manchester based AI company that scaled into a global business</strong>, spending years flying out to clients across multiple continents to design, deploy and optimise lead generation systems in dozens of sectors. From local service providers to international enterprise teams, he saw first hand what actually worked, what didn't, and where the cracks were in the way most agencies operated.</p>
 
-            <p class="story-para">The pattern kept repeating: big agencies running cookie-cutter campaigns. Freelancers vanishing the moment something broke. Lead brokers selling the same "exclusive" lead to five competitors. The businesses paying for all this were trying to grow, but the people they trusted with their marketing weren't really on their side.</p>
+            <p class="story-para">The pattern kept repeating: big agencies running cookie cutter campaigns. Freelancers vanishing the moment something broke. Lead brokers selling the same "exclusive" lead to five competitors. The businesses paying for all this were trying to grow, but the people they trusted with their marketing weren't really on their side.</p>
+        </div>
 
-            <div class="story-quote">"We started UpScale because we knew there was a better way to do this, one where the agency actually has skin in the game, and the leads are exclusive, qualified, and ready to buy."</div>
+        <div class="about-v2-story-quote fade-up">
+            <span class="about-v2-story-quote-mark">&ldquo;</span>
+            <p>We started UpScale because we knew there was a better way to do this. One where the agency actually has skin in the game, and the leads are exclusive, qualified and ready to buy.</p>
+        </div>
 
+        <div class="about-v2-story-body fade-up">
             <p class="story-para">Lewis teamed up with <strong>Sofia</strong> to build an agency around three simple ideas: every lead exclusive to the client who paid for it, every campaign built specifically for that business (no templated nonsense), and direct founder access on WhatsApp, no support tickets, no chat bots, no middlemen.</p>
 
-            <p class="story-para">The first clients were local trades, plumbers, electricians, roofers, builders, the kind of businesses that had been burned the hardest by traditional lead-gen agencies. As word spread, the work grew beyond trades into automotive (Northern Motor Group), agriculture (Tractor Kings), legal services (Rental Deposit Claim Specialists), healthcare (Fab Clinic), and beyond. Most clients have stayed, and most of those have referred others.</p>
+            <p class="story-para">The first clients were local trades, plumbers, electricians, roofers, builders. The kind of businesses that had been burned the hardest by traditional lead gen agencies. As word spread, the work grew beyond trades into automotive (Northern Motor Group), agriculture (Tractor Kings), legal services (Rental Deposit Claim Specialists), healthcare (Fab Clinic), and beyond. Most clients have stayed, and most of those have referred others.</p>
+        </div>
 
-            <p class="story-para">In 2026 we expanded into <strong>B2B lead generation</strong>, AI-powered cold email and LinkedIn outreach with full mailbox infrastructure and reply management, to serve clients selling to other businesses. Same principles, different channels.</p>
+        <div class="about-v2-milestones fade-up">
+            <div class="about-v2-milestone">
+                <span class="about-v2-milestone-year">2024</span>
+                <span class="about-v2-milestone-label">UpScale founded</span>
+                <span class="about-v2-milestone-note">Lewis + Sofia set up shop in Manchester</span>
+            </div>
+            <div class="about-v2-milestone">
+                <span class="about-v2-milestone-year">2025</span>
+                <span class="about-v2-milestone-label">B2C client roster grows</span>
+                <span class="about-v2-milestone-note">Trades, automotive, healthcare and legal</span>
+            </div>
+            <div class="about-v2-milestone">
+                <span class="about-v2-milestone-year">2026</span>
+                <span class="about-v2-milestone-label">B2B service launched</span>
+                <span class="about-v2-milestone-note">AI cold email and LinkedIn outreach</span>
+            </div>
+        </div>
 
-            <p class="story-para">Today UpScale is based in <strong>Manchester</strong>, serving clients across the UK and Ireland. We're still small, still founder-led, and still answering WhatsApps personally. That's by design, it's the reason the work actually works.</p>
+        <div class="about-v2-story-body fade-up">
+            <p class="story-para">In 2026 we expanded into <strong>B2B lead generation</strong>, AI powered cold email and LinkedIn outreach with full mailbox infrastructure and reply management, to serve clients selling to other businesses. Same principles, different channels.</p>
+
+            <p class="story-para">Today UpScale is based in <strong>Manchester</strong>, serving clients across the UK and Ireland. We're still small, still founder led, and still answering WhatsApps personally. That's by design. It's the reason the work actually works.</p>
         </div>
     </div>
 </section>
 
-<!-- Principles -->
-<section id="principles">
+<!-- Principles (v2) -->
+<section id="principles" class="about-v2-principles">
     <div class="container">
         <div class="fade-up text-center">
             <span class="section-label">WHAT WE BELIEVE</span>
             <h2 class="section-title">Five things we <span class="gradient-text">won't compromise on.</span></h2>
-            <p class="section-subtitle">If we couldn't deliver on any of these, we wouldn't take the work. These are non-negotiables, not nice-to-haves.</p>
+            <p class="section-subtitle">If we couldn't deliver on any of these, we wouldn't take the work. These are non negotiables, not nice to haves.</p>
         </div>
-        <div class="principles-grid">
-            <div class="principle fade-up">
-                <div class="principle-num">1</div>
+        <div class="about-v2-principles-grid">
+            <div class="about-v2-principle fade-up">
+                <div class="about-v2-principle-header">
+                    <div class="about-v2-principle-num">01</div>
+                    <div class="about-v2-principle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+                </div>
                 <h3>Exclusive leads, always</h3>
-                <p>Every lead we generate is yours and yours alone. Never shared with competitors, never re-sold, never recycled. This is the opposite of how lead brokers operate, and one of the biggest reasons UpScale exists.</p>
+                <p>Every lead we generate is yours and yours alone. Never shared with competitors, never re sold, never recycled. This is the opposite of how lead brokers operate, and one of the biggest reasons UpScale exists.</p>
             </div>
-            <div class="principle fade-up">
-                <div class="principle-num">2</div>
+            <div class="about-v2-principle fade-up">
+                <div class="about-v2-principle-header">
+                    <div class="about-v2-principle-num">02</div>
+                    <div class="about-v2-principle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+                </div>
                 <h3>Direct founder access</h3>
                 <p>Every client gets a private WhatsApp group with Lewis and Sofia. No support tickets, no chatbots, no middlemen. If something breaks or needs to change, you message us. We message back. That's it.</p>
             </div>
-            <div class="principle fade-up">
-                <div class="principle-num">3</div>
+            <div class="about-v2-principle fade-up">
+                <div class="about-v2-principle-header">
+                    <div class="about-v2-principle-num">03</div>
+                    <div class="about-v2-principle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+                </div>
                 <h3>Built for your business</h3>
-                <p>No templated campaigns. Every account starts with a deep-dive on your market, your offer and your customers, and the campaigns we build come out of that, not a stock template applied to your logo.</p>
+                <p>No templated campaigns. Every account starts with a deep dive on your market, your offer and your customers, and the campaigns we build come out of that, not a stock template applied to your logo.</p>
             </div>
-            <div class="principle fade-up">
-                <div class="principle-num">4</div>
+            <div class="about-v2-principle fade-up">
+                <div class="about-v2-principle-header">
+                    <div class="about-v2-principle-num">04</div>
+                    <div class="about-v2-principle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+                </div>
                 <h3>Total transparency</h3>
                 <p>You see what we're spending, why, and what it's producing, week by week, in plain English, on a dashboard you can read at a glance. No vanity metrics. No reports designed to hide bad weeks.</p>
             </div>
-            <div class="principle fade-up" style="grid-column: 1 / -1; max-width: 100%;">
-                <div class="principle-num">5</div>
+            <div class="about-v2-principle fade-up" style="grid-column: 1 / -1;">
+                <div class="about-v2-principle-header">
+                    <div class="about-v2-principle-num">05</div>
+                    <div class="about-v2-principle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+                </div>
                 <h3>Skin in the game</h3>
                 <p>Our success only matters if yours does. We don't measure ourselves on "campaigns launched" or "impressions delivered". We measure ourselves on the leads in your pipeline and the deals you close. When the work isn't working, we say so, and we change it.</p>
             </div>
@@ -941,84 +1137,89 @@
     </div>
 </section>
 
-<!-- Team -->
-<section id="team" class="nh-team-band">
+<!-- Team (v2) -->
+<section id="team" class="about-v2-team">
     <div class="container">
         <div class="fade-up text-center">
             <span class="section-label">THE TEAM</span>
             <h2 class="section-title">The people behind <span class="gradient-text">your growth.</span></h2>
-            <p class="section-subtitle">Small team, hands-on, accountable. The people you meet in the discovery call are the people running your campaigns.</p>
+            <p class="section-subtitle">Small team, hands on, accountable. The people you meet in the discovery call are the people running your campaigns.</p>
         </div>
-        <div class="nh-team-photo-grid fade-up">
-            <div class="nh-team-photo-member">
-                <div class="nh-team-photo-ring">
-                    <div class="nh-team-photo-inner"><img src="/assets/team/lewis.webp" alt="Lewis, Co-Founder" loading="lazy"></div>
+        <div class="about-v2-team-grid fade-up">
+            <div class="about-v2-team-member">
+                <div class="about-v2-team-photo-wrap">
+                    <div class="about-v2-team-photo"><img src="/assets/team/lewis.webp" alt="Lewis, Co-Founder" loading="lazy"></div>
                 </div>
-                <div class="nh-team-photo-name">Lewis</div>
-                <div class="nh-team-photo-role">Co-Founder</div>
-                <p class="nh-team-photo-bio">Founding team member at a Manchester AI company that grew global. Hands-on lead-gen across continents and dozens of sectors. Strategy, client relationships and deliverability.</p>
+                <div class="about-v2-team-name">Lewis</div>
+                <div class="about-v2-team-role">Co-Founder</div>
+                <p class="about-v2-team-bio">Founding team member at a Manchester AI company that grew global. Hands on lead gen across continents and dozens of sectors. Strategy, client relationships and deliverability.</p>
             </div>
-            <div class="nh-team-photo-member">
-                <div class="nh-team-photo-ring">
-                    <div class="nh-team-photo-inner"><img src="/assets/team/sofia.webp" alt="Sofia, Co-Founder" loading="lazy"></div>
+            <div class="about-v2-team-member">
+                <div class="about-v2-team-photo-wrap">
+                    <div class="about-v2-team-photo"><img src="/assets/team/sofia.webp" alt="Sofia, Co-Founder" loading="lazy"></div>
                 </div>
-                <div class="nh-team-photo-name">Sofia</div>
-                <div class="nh-team-photo-role">Co-Founder</div>
-                <p class="nh-team-photo-bio">Operations, campaign delivery and making sure every promise we make on the discovery call gets delivered on. Direct line for every client.</p>
+                <div class="about-v2-team-name">Sofia</div>
+                <div class="about-v2-team-role">Co-Founder</div>
+                <p class="about-v2-team-bio">Operations, campaign delivery and making sure every promise we make on the discovery call gets delivered on. Direct line for every client.</p>
             </div>
-            <div class="nh-team-photo-member">
-                <div class="nh-team-photo-ring">
-                    <div class="nh-team-photo-inner"><img src="/assets/team/nikolas.webp" alt="Nikolas, Head of Marketing" loading="lazy"></div>
+            <div class="about-v2-team-member">
+                <div class="about-v2-team-photo-wrap">
+                    <div class="about-v2-team-photo"><img src="/assets/team/nikolas.webp" alt="Nikolas, Head of Marketing" loading="lazy"></div>
                 </div>
-                <div class="nh-team-photo-name">Nikolas</div>
-                <div class="nh-team-photo-role">Head of Marketing</div>
-                <p class="nh-team-photo-bio">Runs the campaign engine, ad strategy, creative direction, and the relentless testing that turns budget into booked appointments.</p>
+                <div class="about-v2-team-name">Nikolas</div>
+                <div class="about-v2-team-role">Head of Marketing</div>
+                <p class="about-v2-team-bio">Runs the campaign engine, ad strategy, creative direction, and the relentless testing that turns budget into booked appointments.</p>
             </div>
-            <div class="nh-team-photo-member">
-                <div class="nh-team-photo-ring">
-                    <div class="nh-team-photo-inner"><img src="/assets/team/fabian.webp" alt="Fabian, Project Lead" loading="lazy"></div>
+            <div class="about-v2-team-member">
+                <div class="about-v2-team-photo-wrap">
+                    <div class="about-v2-team-photo"><img src="/assets/team/fabian.webp" alt="Fabian, Project Lead" loading="lazy"></div>
                 </div>
-                <div class="nh-team-photo-name">Fabian</div>
-                <div class="nh-team-photo-role">Project Lead</div>
-                <p class="nh-team-photo-bio">Works alongside Nikolas to keep ad campaigns moving day-to-day. Briefing creative, scheduling tests, monitoring spend and making sure every change shows up in the numbers that matter.</p>
+                <div class="about-v2-team-name">Fabian</div>
+                <div class="about-v2-team-role">Project Lead</div>
+                <p class="about-v2-team-bio">Works alongside Nikolas to keep ad campaigns moving day to day. Briefing creative, scheduling tests, monitoring spend and making sure every change shows up in the numbers that matter.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Where we are -->
-<section id="location">
+<!-- Where we are (v2) -->
+<section id="location" class="about-v2-location">
     <div class="container">
         <div class="fade-up text-center">
             <span class="section-label">WHERE WE ARE</span>
-            <h2 class="section-title">Manchester-based. <span class="gradient-text">UK and Ireland clients.</span></h2>
+            <h2 class="section-title">Manchester based. <span class="gradient-text">UK and Ireland clients.</span></h2>
             <p class="section-subtitle">We're based in central Manchester but our clients are everywhere from Derry to London. Most engagements are run remotely, but if you're nearby, the kettle's on.</p>
         </div>
-        <div class="location-grid fade-up">
-            <div class="location-content">
+        <div class="about-v2-location-grid fade-up">
+            <div class="about-v2-location-content">
                 <h3>A central Manchester office with a national client base.</h3>
                 <p>Our office sits on Lower Byrom Street in central Manchester, in the heart of the Castlefield area, a few minutes from Deansgate, Spinningfields and Manchester Central. We work primarily remote with clients across the UK and Ireland, with discovery calls held over video and ongoing communication on WhatsApp.</p>
                 <p>For clients local to Manchester, we're happy to meet in person to plan campaigns or review results, though most engagements never require it.</p>
-                <div class="office-block">
+                <div class="about-v2-office-block">
                     <strong>UpScale Lead Marketing Ltd</strong>
                     Lower Byrom Street, Manchester, M3 4FP<br>
                     Mon to Fri, 9am to 5pm
                 </div>
             </div>
-            <div class="location-map">
+            <div class="about-v2-map">
                 <iframe src="https://maps.google.com/maps?q=Lower+Byrom+Street+Manchester+M3+4FP&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="UpScale office, Lower Byrom Street, Manchester M3 4FP"></iframe>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Final CTA -->
-<section id="final-cta">
+<!-- Final CTA (v2) -->
+<section id="final-cta" class="about-v2-cta">
     <div class="container text-center fade-up">
         <span class="section-label">WORK WITH US</span>
         <h2 class="section-title">Ready to <span class="gradient-text">talk?</span></h2>
-        <p class="section-subtitle">Book a free 20-minute discovery call. We'll talk about your business, your market, and whether UpScale is the right fit. No pressure, just a straight answer.</p>
+        <p class="section-subtitle">Book a free 20 minute discovery call. We'll talk about your business, your market, and whether UpScale is the right fit. No pressure, just a straight answer.</p>
         <a href="https://calendar.app.google/oU9yiVgYQPWJFqdW9" target="_blank" rel="noopener" class="cta-btn">Book a Discovery Call</a>
+        <div class="about-v2-cta-notes">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Free 20 minute call</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>No hard sell</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Straight answers</span>
+        </div>
     </div>
 </section>
 
