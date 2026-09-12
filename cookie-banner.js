@@ -1,4 +1,4 @@
-/* UpScale cookie consent — Google Consent Mode v2.
+/* UpScale cookie consent — Google Consent Mode v2 + Meta Pixel.
  *
  * GA4 (gtag.js) loads on every page view in a "denied" state by default, which
  * sends anonymous cookieless pings to Google. Google uses these to model the
@@ -6,14 +6,20 @@
  * visitors never touch the banner. On Accept we upgrade consent to "granted"
  * and also fire up Vercel Web Analytics + Speed Insights.
  *
- * On Reject (or no choice) NO cookies are stored — only cookieless modelling
- * pings — which keeps the setup UK-GDPR / PECR compliant.
+ * Meta Pixel is fully deferred — the fbevents.js script is NOT injected until
+ * the visitor accepts. On Reject it never loads at all, so no data reaches Meta
+ * and no _fbp cookie is set. This is the strict UK-GDPR / PECR compliant path
+ * for third-party marketing tags.
+ *
+ * On Reject (or no choice) NO cookies are stored — only Google's cookieless
+ * modelling pings — which keeps the setup UK-GDPR / PECR compliant.
  */
 (function () {
     'use strict';
 
     var STORAGE_KEY = 'upscale-cookie-consent';
     var GA4_ID = 'G-JEHSHTGVQW';
+    var META_PIXEL_ID = '1267081185544536';
 
     // -- gtag bootstrap (runs IMMEDIATELY, before consent UI / before any user choice) --
     window.dataLayer = window.dataLayer || [];
@@ -101,6 +107,28 @@
             document.head.appendChild(s3);
             window.__vercelSpeedLoaded = true;
         }
+
+        // Load Meta Pixel (fbevents.js) and fire the deferred PageView.
+        // Only injected after consent — never loads for rejected or first-visit users.
+        if (!window.__metaPixelLoaded) {
+            !function (f, b, e, v, n, t, s) {
+                if (f.fbq) return;
+                n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+                if (!f._fbq) f._fbq = n;
+                n.push = n;
+                n.loaded = !0;
+                n.version = '2.0';
+                n.queue = [];
+                t = b.createElement(e);
+                t.async = !0;
+                t.src = v;
+                s = b.getElementsByTagName(e)[0];
+                s.parentNode.insertBefore(t, s);
+            }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+            window.fbq('init', META_PIXEL_ID);
+            window.fbq('track', 'PageView');
+            window.__metaPixelLoaded = true;
+        }
     }
 
     function denyConsent() {
@@ -110,6 +138,13 @@
             ad_personalization: 'denied',
             analytics_storage: 'denied'
         });
+
+        // If Meta Pixel already loaded on this page (visitor accepted then revoked
+        // via /legal), tell it to stop sending events for the rest of this session.
+        // A full reload will then skip loading it entirely.
+        if (window.fbq) {
+            try { window.fbq('consent', 'revoke'); } catch (e) {}
+        }
     }
 
     // -- Banner UI --
