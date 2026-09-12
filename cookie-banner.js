@@ -199,6 +199,57 @@
         init();
     }
 
+    // -- Meta Pixel conversion events --
+    // Standard events: docs.facebook.com/business/help/402791146561655
+    // Both fire the "Lead" standard event so Meta Ads can optimise on a single
+    // canonical conversion. All calls are guarded by `window.fbq` so nothing
+    // happens for visitors who rejected or ignored the banner.
+    function trackLead(source) {
+        if (!window.fbq) return;
+        try {
+            window.fbq('track', 'Lead', {
+                content_name: source,
+                content_category: 'discovery-call'
+            });
+        } catch (e) { /* noop */ }
+    }
+
+    function bindConversionEvents() {
+        // 1. Any "Book a Discovery Call" CTA (all point to calendar.app.google)
+        document.addEventListener('click', function (evt) {
+            var el = evt.target;
+            while (el && el !== document.body) {
+                if (el.tagName === 'A' && el.href && el.href.indexOf('calendar.app.google') !== -1) {
+                    trackLead('discovery-call-cta');
+                    return;
+                }
+                el = el.parentNode;
+            }
+        }, true);
+
+        // 2. Contact form submission (contact.html only, id="contact-form")
+        var form = document.getElementById('contact-form');
+        if (form) {
+            form.addEventListener('submit', function () {
+                trackLead('contact-form');
+            });
+        }
+
+        // 3. Contact form success page (Formspree redirects to /contact?sent=1)
+        //    Fires "Lead" as the confirmed conversion — the raw submit above
+        //    is fine as a signal, this one is the confirmed successful submission.
+        if (window.location.pathname.indexOf('/contact') === 0 &&
+            window.location.search.indexOf('sent=1') !== -1) {
+            trackLead('contact-form-success');
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindConversionEvents);
+    } else {
+        bindConversionEvents();
+    }
+
     // Public API so /legal#cookies can let users change their mind.
     window.UpscaleCookies = {
         currentConsent: function () { return safeGet(); },
