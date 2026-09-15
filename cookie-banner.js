@@ -215,11 +215,12 @@
     }
 
     function bindConversionEvents() {
-        // 1. Any "Book a Discovery Call" CTA (all point to calendar.app.google)
+        // 1. Any "Book a Discovery Call" CTA — now points to /book-a-call
         document.addEventListener('click', function (evt) {
             var el = evt.target;
             while (el && el !== document.body) {
-                if (el.tagName === 'A' && el.href && el.href.indexOf('calendar.app.google') !== -1) {
+                if (el.tagName === 'A' && el.getAttribute('href') &&
+                    el.getAttribute('href').indexOf('/book-a-call') === 0) {
                     trackLead('discovery-call-cta');
                     return;
                 }
@@ -242,6 +243,34 @@
             window.location.search.indexOf('sent=1') !== -1) {
             trackLead('contact-form-success');
         }
+
+        // 4. Calendly confirmed booking on /book-a-call
+        //    Calendly's inline widget posts a message when the visitor completes
+        //    the booking flow. We fire the standard Meta Pixel "Schedule" event
+        //    (a stronger signal than Lead — actual booked call, not just click).
+        //    We also fire Lead so the existing Custom Conversions still count it.
+        window.addEventListener('message', function (e) {
+            if (!e.data || typeof e.data !== 'object') return;
+            if (typeof e.data.event !== 'string') return;
+            if (e.data.event.indexOf('calendly.') !== 0) return;
+
+            if (e.data.event === 'calendly.event_scheduled') {
+                if (window.fbq) {
+                    try {
+                        window.fbq('track', 'Schedule', {
+                            content_name: 'discovery-call-booked',
+                            content_category: 'discovery-call'
+                        });
+                        // Also fire Lead so it rolls up into the same custom
+                        // conversion the visitor's initial click was optimising for.
+                        window.fbq('track', 'Lead', {
+                            content_name: 'discovery-call-booked',
+                            content_category: 'discovery-call'
+                        });
+                    } catch (err) { /* noop */ }
+                }
+            }
+        }, false);
     }
 
     if (document.readyState === 'loading') {
