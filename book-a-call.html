@@ -22,6 +22,18 @@
     <link rel="stylesheet" href="/cookie-banner.css">
     <link rel="stylesheet" href="/mobile-nav.css">
 
+    <!-- Calendly speed hints: open TCP/TLS connections in parallel with the HTML parse
+         so the iframe starts loading ~500ms sooner. Preload widget.js so it's cached
+         by the time the widget div is parsed. -->
+    <link rel="preconnect" href="https://assets.calendly.com" crossorigin>
+    <link rel="preconnect" href="https://calendly.com" crossorigin>
+    <link rel="dns-prefetch" href="https://assets.calendly.com">
+    <link rel="dns-prefetch" href="https://calendly.com">
+    <link rel="preload" as="script" href="https://assets.calendly.com/assets/external/widget.js">
+    <link rel="preload" as="style" href="https://assets.calendly.com/assets/external/widget.css">
+    <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
+    <script src="https://assets.calendly.com/assets/external/widget.js" defer></script>
+
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -94,9 +106,16 @@
 
         .book-widget-section { padding: 140px 0 80px; background: var(--nh-hero-bg); }
         .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-        .book-widget-wrap { background: #ffffff; border-radius: 20px; padding: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); overflow: hidden; }
-        .calendly-inline-widget { min-width: 320px; height: 700px; }
+        .book-widget-wrap { background: #ffffff; border-radius: 20px; padding: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); overflow: hidden; position: relative; }
+        .calendly-inline-widget { min-width: 320px; height: 700px; position: relative; z-index: 2; }
         @media (max-width: 600px) { .calendly-inline-widget { height: 900px; } }
+        /* Loading skeleton sits BEHIND the widget iframe. Calendly's iframe covers it
+           once it renders, so no need to manually hide the skeleton on load. */
+        .book-widget-skeleton { position: absolute; inset: 12px; z-index: 1; background: #fbfafa; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; color: var(--nh-ink-soft); }
+        .book-widget-skeleton .spinner { width: 42px; height: 42px; border-radius: 50%; border: 3px solid rgba(217, 70, 239, 0.15); border-top-color: var(--pink); animation: spin 0.9s linear infinite; }
+        .book-widget-skeleton p { font-size: 0.95rem; font-weight: 600; margin: 0; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .book-widget-skeleton .spinner { animation: none; } }
 
         .book-what-next { padding: 80px 0; background: var(--nh-bg); }
         .book-what-next .container.narrow { max-width: 760px; }
@@ -173,9 +192,13 @@
     <div class="container">
         <h1 class="visually-hidden">Book a Discovery Call</h1>
         <div class="book-widget-wrap">
-            <!-- Calendly inline widget -->
+            <!-- Loading skeleton (sits behind the widget, covered when iframe renders) -->
+            <div class="book-widget-skeleton" aria-hidden="true">
+                <div class="spinner"></div>
+                <p>Loading calendar…</p>
+            </div>
+            <!-- Calendly inline widget (script preloaded + deferred in <head>) -->
             <div class="calendly-inline-widget" data-url="https://calendly.com/hello-upscaleleadmarketing/30min?hide_gdpr_banner=1&primary_color=d946ef"></div>
-            <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
         </div>
     </div>
 </section>
