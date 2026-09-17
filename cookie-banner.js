@@ -19,7 +19,7 @@
 
     var STORAGE_KEY = 'upscale-cookie-consent';
     var GA4_ID = 'G-JEHSHTGVQW';
-    var META_PIXEL_ID = '1267081185544536';
+    var META_PIXEL_ID = '1117214914501646';
 
     // -- gtag bootstrap (runs IMMEDIATELY, before consent UI / before any user choice) --
     window.dataLayer = window.dataLayer || [];
