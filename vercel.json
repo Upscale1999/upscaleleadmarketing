@@ -3,12 +3,6 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/(.*)",
-      "has": [{ "type": "host", "value": "www.upscaleleadmarketing.co.uk" }],
-      "destination": "https://upscaleleadmarketing.co.uk/$1",
-      "statusCode": 301
-    },
-    {
       "source": "/b2c-lead-generation",
       "destination": "/",
       "permanent": true
