@@ -1641,6 +1641,27 @@
             .nh-crm-kanban { grid-template-columns: repeat(4, 155px); }
         }
 
+        /* Channels we manage strip */
+        .nh-channels-band { background: var(--nh-surface); }
+        .nh-channels-band .nh-section-head { margin-left: auto; margin-right: auto; text-align: center; max-width: 720px; }
+        .nh-channels-band .nh-section-head h2 { color: var(--nh-ink); }
+        .nh-channels-band .nh-lede { color: var(--nh-ink-soft); margin-left: auto; margin-right: auto; }
+        .nh-channels-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+        @media (max-width: 900px) { .nh-channels-grid { grid-template-columns: 1fr; } }
+        .nh-channel-card { background: var(--nh-bg); border: 1px solid var(--nh-border); border-radius: 20px; padding: 1.75rem; transition: transform 0.3s var(--nh-ease), border-color 0.3s var(--nh-ease), box-shadow 0.3s var(--nh-ease); }
+        .nh-channel-card:hover { transform: translateY(-4px); border-color: rgba(217, 70, 239, 0.35); box-shadow: 0 20px 40px -20px rgba(23, 19, 27, 0.15); }
+        .nh-channel-chips { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 1rem; }
+        .nh-channel-chip { display: inline-flex; width: 32px; height: 32px; border-radius: 50%; color: white; font-weight: 900; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; align-items: center; justify-content: center; font-size: 15px; letter-spacing: -0.02em; flex-shrink: 0; }
+        .nh-channel-chip-fb { background: #1877F2; }
+        .nh-channel-chip-ig { background: linear-gradient(45deg, #FED373 0%, #F15245 25%, #D92E7F 50%, #9B36B7 75%, #515ECF 100%); font-size: 11px; }
+        .nh-channel-chip-google { background: #ffffff; color: #4285F4; box-shadow: 0 0 0 1px var(--nh-border); }
+        .nh-channel-chip-tiktok { background: #000; font-size: 14px; }
+        .nh-channel-chip-linkedin { background: #0A66C2; font-size: 12px; text-transform: lowercase; }
+        .nh-channel-chip-youtube { background: #FF0000; font-size: 11px; }
+        .nh-channel-card h3 { color: var(--nh-ink); font-size: 1.2rem; font-weight: 800; margin: 0 0 0.35rem; }
+        .nh-channel-sub { color: var(--pink); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.75rem !important; }
+        .nh-channel-card p:not(.nh-channel-sub) { color: var(--nh-ink-soft); font-size: 0.95rem; margin: 0; line-height: 1.6; }
+
     </style>
 </head>
 <body>
@@ -1794,6 +1815,49 @@
         </div>
     </div>
 </div>
+
+<!-- Channels we manage -->
+<section class="nh-section nh-channels-band">
+    <div class="nh-wrap">
+        <div class="nh-section-head fade-up">
+            <span class="nh-eyebrow"><span class="nh-dot"></span>Channels we manage</span>
+            <h2 style="margin-top:0.75rem;">Everywhere your customers <span class="nh-grad-text">already are</span></h2>
+            <p class="nh-lede">Ads, targeting, creative, follow up and reporting handled across every channel that matters to your business.</p>
+        </div>
+
+        <div class="nh-channels-grid fade-up">
+            <div class="nh-channel-card">
+                <div class="nh-channel-chips" aria-hidden="true">
+                    <span class="nh-channel-chip nh-channel-chip-fb">f</span>
+                    <span class="nh-channel-chip nh-channel-chip-ig">IG</span>
+                </div>
+                <h3>Meta Ads</h3>
+                <p class="nh-channel-sub">Facebook &middot; Instagram &middot; Messenger</p>
+                <p>Lead ads, conversion campaigns, retargeting, creative production and reply management, all handled in one place.</p>
+            </div>
+
+            <div class="nh-channel-card">
+                <div class="nh-channel-chips" aria-hidden="true">
+                    <span class="nh-channel-chip nh-channel-chip-google">G</span>
+                </div>
+                <h3>Google Ads</h3>
+                <p class="nh-channel-sub">Search &middot; Performance Max &middot; YouTube &middot; Display</p>
+                <p>Keyword research, campaign structure, conversion tracking and ongoing optimisation for high intent search traffic.</p>
+            </div>
+
+            <div class="nh-channel-card">
+                <div class="nh-channel-chips" aria-hidden="true">
+                    <span class="nh-channel-chip nh-channel-chip-tiktok">♪</span>
+                    <span class="nh-channel-chip nh-channel-chip-linkedin">in</span>
+                    <span class="nh-channel-chip nh-channel-chip-youtube">▶</span>
+                </div>
+                <h3>Social Media Management</h3>
+                <p class="nh-channel-sub">TikTok &middot; LinkedIn &middot; YouTube &middot; Instagram</p>
+                <p>Organic content calendar, community engagement and platform specific growth to keep your brand present between paid campaigns.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
 <!-- Why UpScale -->
 <section class="nh-section">
