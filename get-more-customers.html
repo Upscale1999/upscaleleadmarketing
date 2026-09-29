@@ -51,7 +51,7 @@
         .h1 { font-family: var(--display); font-weight: 400; color: var(--ink); font-size: clamp(2.35rem, 7.4vw, 4.1rem); line-height: 1.1; letter-spacing: -0.045em; }
         .h2 { font-family: var(--display); font-weight: 400; color: var(--ink); font-size: clamp(1.95rem, 5vw, 3rem); line-height: 1.16; letter-spacing: -0.04em; }
         .h3 { font-family: var(--display); font-weight: 400; color: var(--ink); font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.2; letter-spacing: -0.035em; }
-        .h1, .h2, .h3, .tl h3 { text-wrap: balance; }
+        .h1, .h2, .h3 { text-wrap: balance; }
         .head { max-width: 760px; margin: 0 auto 48px; text-align: center; }
         .head .h2 { margin-top: 18px; }
         .head p { margin-top: 16px; font-size: 1.04rem; }
@@ -404,23 +404,6 @@
         .quote-2 p { color: var(--ink); font-size: 0.96rem; }
         .quote-2 p span { display: block; color: var(--muted); font-size: 0.84rem; margin-top: 8px; }
 
-        /* Session + timeline */
-        .session { display: grid; gap: 48px; align-items: start; }
-        @media (min-width: 900px) { .session { grid-template-columns: 1fr 1fr; gap: 72px; } }
-        .session .h2 { margin-top: 18px; }
-        .session-text p { margin-top: 16px; font-size: 1.02rem; }
-        .session-text .cta-block { align-items: flex-start; margin-top: 30px; }
-        @media (max-width: 599px) { .session-text .cta-block { align-items: stretch; } .session-text .proof { justify-content: flex-start; } }
-        .tl { position: relative; list-style: none; padding-left: 36px; }
-        .tl::before { content: ''; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--pink), var(--violet), var(--cyan)); border-radius: 2px; }
-        .tl li { position: relative; padding-bottom: 40px; }
-        .tl li:last-child { padding-bottom: 0; }
-        .tl li::before { content: ''; position: absolute; left: -36px; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 2px solid var(--violet); box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.15); }
-        .tl-ic { width: 38px; height: 38px; border-radius: 11px; background: var(--tint-2); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
-        .tl-ic svg { width: 19px; height: 19px; fill: none; stroke: var(--accent); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-        .tl h3 { font-family: var(--display); font-weight: 400; color: var(--ink); font-size: 1.4rem; letter-spacing: -0.03em; }
-        .tl p { margin-top: 8px; font-size: 0.96rem; }
-
         /* Booking */
         .book-panel { border-radius: 30px; border: 1px solid var(--edge); background: linear-gradient(180deg, #faf8ff 0%, #f1ebff 60%, #eef9fc 100%); padding: 28px 16px 20px; position: relative; overflow: hidden; }
         @media (min-width: 700px) { .book-panel { padding: 36px 36px 36px; } }
@@ -594,14 +577,6 @@
             .spot-body blockquote { font-size: 1.14rem; }
             .quote-2 { padding: 20px; border-radius: 18px; }
             .quote-2 p { font-size: 0.97rem; }
-
-            /* Discovery call timeline */
-            .session { gap: 40px; }
-            .session-text p { font-size: 1.04rem; line-height: 1.65; }
-            .tl li { padding-bottom: 28px; }
-            .tl-ic { width: 34px; height: 34px; margin-bottom: 10px; }
-            .tl h3 { font-size: 1.4rem; }
-            .tl p { font-size: 0.98rem; }
 
             /* Booking */
             .book-panel { padding: 22px 12px 14px; border-radius: 24px; }
@@ -1156,39 +1131,6 @@
             <div class="num grad-text">£144k+<small>in van sales from £707 of ad spend</small></div>
             <p>"UpScale completely changed how we get customers. We're not chasing buyers any more, they're coming to us, ready to buy. Our best month for van sales came directly out of the campaigns Lewis and the team built for us."<span>Paul Doherty, Northern Motor Group</span></p>
         </div>
-    </div>
-</section>
-
-<!-- Discovery call -->
-<section class="section" style="padding-top:0">
-    <div class="wrap session">
-        <div class="session-text reveal">
-            <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Your discovery call</span>
-            <h2 class="h2">See exactly how we'd grow your business, in one 30 minute call</h2>
-            <p>A free call with a founder where we look at your business, your targets and where your leads come from today, then show you what a campaign could look like.</p>
-            <p>No pitch deck and no obligation. If we're not the right fit, we'll tell you straight and point you somewhere useful.</p>
-            <div class="cta-block">
-                <a href="#book" class="btn btn-wide" data-book-cta>Book a free discovery call <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                <div class="proof"><span class="stars" aria-hidden="true">★★★★★</span><span>Rated 5.0 on Google</span></div>
-            </div>
-        </div>
-        <ol class="tl reveal">
-            <li>
-                <div class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
-                <h3>Pick a time that works for you</h3>
-                <p>Choose any slot in the calendar below. You'll get a confirmation and a video link straight away.</p>
-            </li>
-            <li>
-                <div class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
-                <h3>Tell us a little about your business</h3>
-                <p>Add your details and anything you'd like us to know, so we can come prepared with ideas for your industry.</p>
-            </li>
-            <li>
-                <div class="tl-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M22 2 12 12"/><path d="M16 2h6v6"/></svg></div>
-                <h3>Get ready for the call</h3>
-                <p>Have a think about your targets and what a great month looks like. We'll bring a plan for how to get you there.</p>
-            </li>
-        </ol>
     </div>
 </section>
 
