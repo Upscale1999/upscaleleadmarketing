@@ -275,7 +275,7 @@
         .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px; }
         @media (min-width: 860px) { .stats { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
         .stat { border: 1px solid var(--edge); background: linear-gradient(180deg, #fff, var(--tint)); border-radius: 18px; padding: 24px 12px; text-align: center; }
-        .stat-num { font-family: var(--display); font-weight: 400; color: var(--ink); font-size: clamp(1.9rem, 5vw, 2.6rem); letter-spacing: -0.04em; line-height: 1; }
+        .stat-num { font-family: var(--display); font-weight: 400; color: var(--ink); font-size: clamp(1.9rem, 5vw, 2.6rem); letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
         .stat-label { font-size: 0.86rem; margin-top: 10px; color: var(--body); }
 
         /* Comparison */
@@ -1389,24 +1389,33 @@
     }, { rootMargin: '0px 0px -8% 0px' });
     document.querySelectorAll('.reveal').forEach(function (r) { rio.observe(r); });
 
-    // Count up stats
+    // Count up stats: numbers sit at zero, then count up as each one scrolls into view.
+    // The HTML keeps the real figures, so without JS (or with reduced motion) they simply show as final.
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var cio = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-            if (!e.isIntersecting) return;
-            cio.unobserve(e.target);
-            if (reduce) return;
-            var node = e.target, target = parseFloat(node.getAttribute('data-count')), dec = parseInt(node.getAttribute('data-decimals') || '0', 10), suf = node.getAttribute('data-suffix') || '', t0 = null;
-            function step(ts) {
-                if (!t0) t0 = ts;
-                var k = Math.min((ts - t0) / 1400, 1), v = target * (1 - Math.pow(1 - k, 3));
-                node.textContent = (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-GB')) + suf;
-                if (k < 1) requestAnimationFrame(step);
-            }
-            requestAnimationFrame(step);
-        });
-    }, { threshold: 0.6 });
-    document.querySelectorAll('[data-count]').forEach(function (n) { cio.observe(n); });
+    function fmt(node, v) {
+        var dec = parseInt(node.getAttribute('data-decimals') || '0', 10);
+        return (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-GB')) + (node.getAttribute('data-suffix') || '');
+    }
+    var counters = document.querySelectorAll('[data-count]');
+    if (!reduce) {
+        counters.forEach(function (n) { n.textContent = fmt(n, 0); });
+        var cio = new IntersectionObserver(function (entries) {
+            var batch = 0;
+            entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                cio.unobserve(e.target);
+                var node = e.target, target = parseFloat(node.getAttribute('data-count')), delay = batch++ * 90, t0 = null;
+                function step(ts) {
+                    if (t0 === null) t0 = ts + delay;
+                    var k = Math.max(0, Math.min((ts - t0) / 1600, 1));
+                    node.textContent = fmt(node, target * (1 - Math.pow(1 - k, 3)));
+                    if (k < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+            });
+        }, { rootMargin: '0px 0px -12% 0px' });
+        counters.forEach(function (n) { cio.observe(n); });
+    }
 
     // Floating mobile CTA: show after the hero button leaves the screen, hide over the booking section.
     var fl = document.getElementById('float-cta'), heroCta = document.getElementById('hero-cta'), book = document.getElementById('book');
