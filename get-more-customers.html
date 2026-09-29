@@ -422,13 +422,9 @@
         .tl p { margin-top: 8px; font-size: 0.96rem; }
 
         /* Booking */
-        .book-panel { border-radius: 30px; border: 1px solid var(--edge); background: linear-gradient(180deg, #faf8ff 0%, #f1ebff 60%, #eef9fc 100%); padding: 56px 16px 20px; position: relative; overflow: hidden; }
-        @media (min-width: 700px) { .book-panel { padding: 72px 36px 36px; } }
-        .book-panel .head { margin-bottom: 30px; }
-        .expect { list-style: none; display: grid; gap: 12px; justify-content: center; margin: 0 auto; max-width: 560px; }
-        .expect li { display: flex; gap: 10px; color: var(--ink); font-weight: 600; font-size: 0.97rem; text-align: left; }
-        .expect li::before { content: ''; flex-shrink: 0; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; border: 1.6px solid var(--accent); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c3aed' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 11px no-repeat; }
-        .with { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 30px 0 22px; flex-wrap: wrap; }
+        .book-panel { border-radius: 30px; border: 1px solid var(--edge); background: linear-gradient(180deg, #faf8ff 0%, #f1ebff 60%, #eef9fc 100%); padding: 28px 16px 20px; position: relative; overflow: hidden; }
+        @media (min-width: 700px) { .book-panel { padding: 36px 36px 36px; } }
+        .with { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 22px; flex-wrap: wrap; }
         .with-faces { display: flex; }
         .with-faces img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 6px 14px -6px rgba(40, 20, 70, 0.45); }
         .with-faces img + img { margin-left: -12px; }
@@ -608,9 +604,8 @@
             .tl p { font-size: 0.98rem; }
 
             /* Booking */
-            .book-panel { padding: 40px 12px 14px; border-radius: 24px; }
-            .expect li { font-size: 0.98rem; }
-            .with { margin: 24px 0 18px; }
+            .book-panel { padding: 22px 12px 14px; border-radius: 24px; }
+            .with { margin: 0 0 18px; }
             .cal-card { padding: 4px; border-radius: 18px; }
 
             /* FAQ */
@@ -1198,19 +1193,9 @@
 </section>
 
 <!-- Booking -->
-<section class="section" id="book" style="padding-top:0">
+<section class="section" id="book" style="padding-top:0" aria-label="Book a free discovery call">
     <div class="wrap">
         <div class="book-panel">
-            <div class="head">
-                <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>What to expect</span>
-                <h2 class="h2">What to expect on the call</h2>
-                <p>30 minutes on a video call. We'll get to know your business and show you exactly how we'd approach it.</p>
-            </div>
-            <ul class="expect">
-                <li>Where your leads come from today and what is and isn't working</li>
-                <li>What a campaign would look like for your business and your area</li>
-                <li>A straight answer on whether we're the right fit for you</li>
-            </ul>
             <div class="with">
                 <div class="with-faces"><img src="/assets/team/lewis-headshot.webp" alt="Lewis" width="44" height="44" loading="lazy"><img src="/assets/team/sofia-headshot.webp" alt="Sofia" width="44" height="44" loading="lazy"></div>
                 <p>You'll speak with Lewis or Sofia<span>Co founders of UpScale</span></p>
