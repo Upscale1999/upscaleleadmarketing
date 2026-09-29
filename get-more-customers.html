@@ -499,6 +499,136 @@
         .float-wrap .btn { pointer-events: auto; padding: 15px 26px; white-space: nowrap; box-shadow: 0 16px 36px -10px rgba(76, 29, 149, 0.6), 0 0 0 4px rgba(255, 255, 255, 0.9); }
         @media (max-width: 760px) { .float-wrap { display: flex; } }
 
+        /* Mobile only helpers, hidden on larger screens */
+        .row-num, .dots { display: none; }
+
+        /* Mobile polish: tighter rhythm, visuals first, swipeable cards instead of long stacks. Desktop is untouched. */
+        @media (max-width: 759px) {
+            .section { padding: 60px 0; }
+            .head { margin-bottom: 32px; }
+            .head .h2 { margin-top: 14px; }
+            .head p { margin-top: 12px; font-size: 0.98rem; }
+            .cta-block { margin-top: 36px; }
+            .hero-sub { margin-top: 18px; font-size: 1rem; }
+            .hero-media { margin-top: 40px; padding-bottom: 56px; }
+            .results-strip { padding: 30px 0; }
+            .strip-label { margin-bottom: 20px; }
+
+            /* How it works: picture first, then a numbered step */
+            .rows { gap: 56px; }
+            .row { gap: 22px; }
+            .row .row-media { order: -1; }
+            .row-num { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+            .row-text .h3 { font-size: 1.5rem; }
+            .row-text p { margin-top: 10px; font-size: 0.97rem; }
+            .row-text p + p { display: none; }
+            .ticks { margin-top: 18px; gap: 11px; }
+            .ticks li { font-size: 0.92rem; }
+            .panel { padding: 18px; border-radius: 22px; }
+            .tiles { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .tile { padding: 12px 4px 10px; }
+            .tile .logo-sq { width: 34px; height: 34px; margin-bottom: 8px; }
+            .tile .logo-sq svg { width: 19px; height: 19px; }
+            .tile b { font-size: 0.74rem; line-height: 1.3; }
+            .tile small { display: none; }
+            .lps { height: 250px; }
+            .phone { width: 216px; height: 396px; border-radius: 36px; }
+            .screen { border-radius: 27px; }
+            .lock-time { font-size: 46px; margin-top: 30px; }
+            .notes { margin-top: 20px; }
+            .note:nth-child(4) { display: none; }
+
+            /* Clients */
+            .clients { padding: 44px 0; border-radius: 24px; }
+            .clients .head { margin-bottom: 26px; }
+            .ltile { width: 136px; height: 68px; padding: 10px 14px; border-radius: 14px; }
+            .ltile img { max-height: 34px; }
+            .track { gap: 10px; padding-right: 10px; }
+            .marquee + .marquee { margin-top: 10px; }
+
+            /* Stats */
+            .stats { gap: 10px; }
+            .stat { padding: 18px 8px; border-radius: 16px; }
+            .stat-num { font-size: 1.85rem; }
+            .stat-label { font-size: 0.8rem; margin-top: 8px; line-height: 1.35; }
+
+            /* Comparison: the "typical" column keeps just the headline so the UpScale side does the talking */
+            .cmp-h { min-height: 0; padding: 16px; font-size: 0.92rem; }
+            .cmp-us .cmp-h { padding: 18px; }
+            .cmp-row { padding: 13px 18px; }
+            .cmp-them .cmp-row { padding: 11px 18px; }
+            .cmp-them .cmp-row small { display: none; }
+            .cmp-row b { font-size: 0.94rem; }
+            .cmp-row small { font-size: 0.84rem; }
+
+            /* Pipeline board: whole columns that snap as you swipe */
+            .board { padding: 14px; }
+            .board-tabs { flex-wrap: nowrap; }
+            .board-tabs span:nth-child(n+3) { display: none; }
+            .cols { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - 12px) / 2); scroll-snap-type: x mandatory; scrollbar-width: none; }
+            .cols::-webkit-scrollbar { display: none; }
+            .col { scroll-snap-align: start; padding: 8px; }
+            .card { padding: 9px; }
+            .card .meta { justify-content: flex-start; }
+            .card .meta > span:first-child { display: none; }
+
+            /* Swipe carousels */
+            [data-carousel] { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 4px 20px 8px; scroll-padding: 0 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+            [data-carousel]::-webkit-scrollbar { display: none; }
+            [data-carousel] > * { flex: 0 0 86%; scroll-snap-align: start; }
+            .js [data-carousel] .reveal { opacity: 1; transform: none; }
+            .dots { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
+            .dots i { width: 6px; height: 6px; border-radius: 3px; background: #dcd3ea; transition: width 0.3s var(--ease), background 0.3s; }
+            .dots i.on { width: 20px; background: var(--violet); }
+            .rev { padding: 20px; }
+            .rev blockquote { font-size: 0.93rem; }
+            .plat-card { padding: 20px 14px 24px; }
+            .plat-card h3 { margin-top: 18px; font-size: 1.05rem; }
+            .plat-card p { font-size: 0.9rem; }
+            .ui { height: 196px; }
+            .ui-kv { gap: 8px; font-size: 11px; }
+            .ui-kv .ok { gap: 4px; }
+            .ui-kv span { white-space: nowrap; }
+
+            /* What's included: one tidy list instead of nine tall cards */
+            .feat { grid-template-columns: 1fr; gap: 0; border: 1px solid var(--edge); border-radius: 22px; background: linear-gradient(180deg, #fff, var(--tint)); padding: 4px 18px; }
+            .fcard { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; align-items: start; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; padding: 16px 0; }
+            .fcard:last-child { border-bottom: 0; }
+            .fcard:hover { transform: none; box-shadow: none; }
+            .fcard svg { grid-row: span 2; width: 40px; height: 40px; padding: 10px; border-radius: 12px; background: var(--tint-2); }
+            .fcard h3 { margin-top: 1px; font-size: 0.98rem; }
+            .fcard p { margin-top: 2px; font-size: 0.88rem; line-height: 1.5; }
+
+            /* Spotlight */
+            .spot { border-radius: 22px; }
+            .spot-img { min-height: 290px; background-position: 32% center; }
+            .spot-chips { left: 12px; right: 12px; bottom: 12px; gap: 6px; flex-wrap: nowrap; }
+            .spot-chips span { flex: 1; min-width: 0; padding: 7px 9px; font-size: 0.68rem; border-radius: 10px; }
+            .spot-chips b { font-size: 1.05rem; }
+            .spot-body { padding: 24px 20px; }
+            .spot-body blockquote { font-size: 1.08rem; }
+            .quote-2 { padding: 20px; border-radius: 18px; }
+            .quote-2 p { font-size: 0.92rem; }
+
+            /* Discovery call timeline */
+            .session { gap: 40px; }
+            .session-text p { font-size: 0.98rem; }
+            .tl li { padding-bottom: 28px; }
+            .tl-ic { width: 34px; height: 34px; margin-bottom: 10px; }
+            .tl h3 { font-size: 1.2rem; }
+            .tl p { font-size: 0.92rem; }
+
+            /* Booking */
+            .book-panel { padding: 40px 12px 14px; border-radius: 24px; }
+            .expect li { font-size: 0.92rem; }
+            .with { margin: 24px 0 18px; }
+            .cal-card { padding: 4px; border-radius: 18px; }
+
+            /* FAQ */
+            .faq summary { padding: 16px 18px; font-size: 0.95rem; }
+            .faq details p { padding: 0 18px 18px; font-size: 0.92rem; }
+        }
+
         /* Reveal */
         .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
         .js .reveal.in { opacity: 1; transform: none; }
@@ -623,6 +753,7 @@
         <div class="rows">
             <div class="row">
                 <div class="row-text reveal">
+                    <span class="row-num">Step 1</span>
                     <h3 class="h3">Every channel your customers use</h3>
                     <p>We run and manage the platforms where your customers already spend their time, from Meta lead campaigns to Google search and beyond.</p>
                     <p>The channel mix is tailored to your sector, your area and the jobs you most want to win.</p>
@@ -648,6 +779,7 @@
 
             <div class="row flip">
                 <div class="row-text reveal">
+                    <span class="row-num">Step 2</span>
                     <h3 class="h3">Landing pages built to convert</h3>
                     <p>We build a dedicated page for every service you sell, written around what makes your business the obvious choice.</p>
                     <ul class="ticks">
@@ -669,6 +801,7 @@
 
             <div class="row">
                 <div class="row-text reveal">
+                    <span class="row-num">Step 3</span>
                     <h3 class="h3">Lead qualification that filters the time wasters</h3>
                     <p>Short qualifying questions on every landing page mean the enquiries that reach you are from people ready to buy.</p>
                     <ul class="ticks">
@@ -704,6 +837,7 @@
 
             <div class="row flip">
                 <div class="row-text reveal">
+                    <span class="row-num">Step 4</span>
                     <h3 class="h3">Leads delivered the moment they come in</h3>
                     <p>Every enquiry lands on your phone in real time and gets an automatic reply within 60 seconds, so it's still warm when you call.</p>
                     <ul class="ticks">
@@ -733,6 +867,7 @@
 
             <div class="row">
                 <div class="row-text reveal">
+                    <span class="row-num">Step 5</span>
                     <h3 class="h3">Continuous optimisation</h3>
                     <p>Your campaigns get daily attention from the people who built them, with every change driven by real results.</p>
                     <ul class="ticks">
@@ -921,7 +1056,7 @@
 
         <div class="reviews-wrap reveal">
             <p class="strip-label" style="margin-top:8px">What clients say on Google</p>
-            <div class="rev-grid">
+            <div class="rev-grid" data-carousel>
                 <figure class="rev">
                     <div class="rev-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
                     <blockquote>Really impressed with the service. Easy to deal with, and genuinely care about getting results for their clients. Everything was handled professionally from start to finish, and the quality of the leads has been excellent. Would happily recommend them to anyone looking to grow their business.</blockquote>
@@ -950,7 +1085,7 @@
             <h2 class="h2">Everything in one place, always in your control</h2>
             <p>We do the heavy lifting on your campaigns while you stay on top of every lead.</p>
         </div>
-        <div class="plat">
+        <div class="plat" data-carousel>
             <div class="plat-card reveal">
                 <div class="ui" aria-hidden="true">
                     <div class="ui-card">
@@ -1245,6 +1380,22 @@
 
     var nav = document.getElementById('nav');
     window.addEventListener('scroll', function () { nav.classList.toggle('scrolled', window.scrollY > 10); }, { passive: true });
+
+    // Swipe carousels (mobile only via CSS): dots follow the card in view.
+    document.querySelectorAll('[data-carousel]').forEach(function (c) {
+        var items = c.children, dots = document.createElement('div');
+        dots.className = 'dots';
+        dots.setAttribute('aria-hidden', 'true');
+        for (var i = 0; i < items.length; i++) dots.appendChild(document.createElement('i'));
+        c.parentNode.insertBefore(dots, c.nextSibling);
+        function sync() {
+            var step = items[0].offsetWidth + (parseFloat(getComputedStyle(c).columnGap) || 0);
+            var k = c.scrollLeft + c.clientWidth >= c.scrollWidth - 4 ? items.length - 1 : Math.round(c.scrollLeft / step);
+            for (var j = 0; j < dots.children.length; j++) dots.children[j].classList.toggle('on', j === k);
+        }
+        c.addEventListener('scroll', sync, { passive: true });
+        sync();
+    });
 
     if (!('IntersectionObserver' in window)) {
         loadCalendly();
