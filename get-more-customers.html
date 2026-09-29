@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Book a Free Strategy Call | UpScale Lead Marketing</title>
+    <meta name="description" content="Exclusive, qualified leads for UK businesses. We run your Meta and Google ads, build the landing pages and follow up every enquiry. Book a free 20 minute strategy call.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="More qualified customers. Zero marketing headaches.">
+    <meta property="og:description" content="Book a free 20 minute strategy call with UpScale Lead Marketing.">
+    <meta property="og:image" content="https://upscaleleadmarketing.co.uk/assets/og-image.png">
+    <meta name="theme-color" content="#150f18">
+    <link rel="preconnect" href="https://assets.calendly.com" crossorigin>
+    <link rel="preconnect" href="https://calendly.com" crossorigin>
+    <link rel="stylesheet" href="/cookie-banner.css">
+    <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #fbfafa; --surface: #ffffff; --ink: #17131b; --ink-soft: #5b5560; --muted: #948c96; --border: #ece6ea;
+            --hero: #150f18; --hero-2: #1d1422;
+            --pink: #d946ef; --violet: #8b5cf6; --cyan: #06b6d4;
+            --gradient: linear-gradient(135deg, #d946ef, #8b5cf6, #06b6d4);
+            --gradient-h: linear-gradient(90deg, #d946ef, #8b5cf6, #06b6d4);
+            --ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --radius: 20px;
+        }
+        html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+        img { max-width: 100%; display: block; }
+        .wrap { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+        .grad { background: var(--gradient-h); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pink); }
+        .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gradient); }
+        .h2 { font-size: clamp(1.75rem, 5vw, 2.6rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; margin-top: 12px; }
+        .lede { font-size: 1.05rem; color: var(--ink-soft); margin-top: 14px; max-width: 58ch; }
+        .section { padding: 72px 0; }
+        .section-head { text-align: center; max-width: 720px; margin: 0 auto 40px; }
+        .section-head .lede { margin-left: auto; margin-right: auto; }
+
+        /* Buttons */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 17px 28px; border-radius: 999px; font-weight: 800; font-size: 1.02rem; text-decoration: none; color: #fff; background: var(--gradient); background-size: 200% auto; box-shadow: 0 16px 32px -14px rgba(217, 70, 239, 0.7); transition: transform 0.25s var(--ease), background-position 0.5s var(--ease), box-shadow 0.25s var(--ease); -webkit-tap-highlight-color: transparent; }
+        .btn:hover { background-position: 100% center; transform: translateY(-2px); box-shadow: 0 20px 40px -14px rgba(217, 70, 239, 0.8); }
+        .btn:active { transform: scale(0.97); }
+        .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .btn-block { width: 100%; }
+        @media (min-width: 560px) { .btn-block { width: auto; } }
+
+        /* Header */
+        .lp-header { position: sticky; top: 0; z-index: 80; background: rgba(21, 15, 24, 0.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+        .lp-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+        .logo { display: inline-flex; align-items: center; gap: 10px; }
+        .logo-name { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+        .logo-name span { background: var(--gradient-h); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .header-cta { padding: 10px 18px; font-size: 0.88rem; box-shadow: none; }
+
+        /* Hero */
+        .hero { position: relative; background: var(--hero); color: #fff; padding: 44px 0 64px; overflow: hidden; isolation: isolate; }
+        .hero::before, .hero::after { content: ''; position: absolute; border-radius: 50%; filter: blur(80px); z-index: -1; pointer-events: none; }
+        .hero::before { width: 520px; height: 520px; background: rgba(217, 70, 239, 0.28); top: -220px; right: -160px; }
+        .hero::after { width: 460px; height: 460px; background: rgba(6, 182, 212, 0.18); bottom: -260px; left: -180px; }
+        .hero-grid { display: grid; gap: 40px; align-items: center; }
+        @media (min-width: 960px) { .hero { padding: 72px 0 96px; } .hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 56px; } }
+        .hero-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.8rem; font-weight: 700; color: rgba(255, 255, 255, 0.9); }
+        .hero-pill .live { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2); }
+        .hero h1 { font-size: clamp(2.2rem, 8.5vw, 3.6rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.04; margin-top: 18px; }
+        .hero-lede { font-size: 1.08rem; color: rgba(255, 255, 255, 0.74); margin-top: 18px; max-width: 50ch; }
+        .hero-cta { margin-top: 28px; }
+        .hero-reassure { font-size: 0.86rem; color: rgba(255, 255, 255, 0.58); margin-top: 12px; }
+        .hero-trust { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 26px; font-size: 0.86rem; color: rgba(255, 255, 255, 0.82); font-weight: 600; }
+        .hero-trust span { display: inline-flex; align-items: center; gap: 7px; }
+        .hero-trust svg { width: 16px; height: 16px; flex-shrink: 0; }
+        .stars { color: #fbbf24; letter-spacing: 1px; }
+        .faces { display: flex; align-items: center; gap: 14px; margin-top: 26px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.09); }
+        .faces-stack { display: flex; flex-shrink: 0; }
+        .faces-stack img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--hero); margin-left: -10px; background: #2a2030; }
+        .faces-stack img:first-child { margin-left: 0; }
+        .faces p { font-size: 0.88rem; color: rgba(255, 255, 255, 0.7); line-height: 1.4; }
+        .faces p strong { color: #fff; }
+
+        /* Results card */
+        .results { background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03)); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 24px; padding: 22px; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.6); }
+        .results-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .results-head span { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+        .results-head em { font-style: normal; font-size: 0.75rem; font-weight: 700; color: #22c55e; background: rgba(34, 197, 94, 0.12); padding: 4px 10px; border-radius: 999px; }
+        .result { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; padding: 16px; border-radius: 16px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 255, 255, 0.06); }
+        .result + .result { margin-top: 10px; }
+        .result-client { font-weight: 800; font-size: 0.98rem; }
+        .result-sector { font-size: 0.78rem; color: rgba(255, 255, 255, 0.5); font-weight: 600; }
+        .result-num { grid-row: 1 / span 2; grid-column: 2; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; text-align: right; line-height: 1; }
+        .result-desc { grid-column: 1 / -1; font-size: 0.86rem; color: rgba(255, 255, 255, 0.72); margin-top: 8px; padding-top: 10px; border-top: 1px dashed rgba(255, 255, 255, 0.1); }
+        .results-foot { text-align: center; font-size: 0.78rem; color: rgba(255, 255, 255, 0.45); margin-top: 14px; font-weight: 600; }
+
+        /* Logos + stats */
+        .proof-band { background: var(--surface); border-bottom: 1px solid var(--border); padding: 36px 0 44px; }
+        .proof-label { text-align: center; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 22px; }
+        .logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: center; }
+        @media (min-width: 720px) { .logos { grid-template-columns: repeat(5, 1fr); } }
+        @media (min-width: 1040px) { .logos { grid-template-columns: repeat(9, 1fr); } }
+        .logo-tile { height: 62px; display: flex; align-items: center; justify-content: center; padding: 8px 10px; border-radius: 12px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; }
+        .logo-tile img { max-height: 36px; max-width: 100%; width: auto; object-fit: contain; }
+        /* These source files are square canvases with heavy padding around the mark. */
+        .logo-tile img.zoom-lg { transform: scale(2.6); }
+        .logo-tile img.zoom-md { transform: scale(1.6); }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 32px; text-align: center; }
+        .stat-num { font-size: clamp(1.6rem, 6vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+        .stat-label { font-size: 0.8rem; color: var(--ink-soft); margin-top: 6px; line-height: 1.35; }
+
+        /* Pain */
+        .pain-grid { display: grid; gap: 14px; }
+        @media (min-width: 720px) { .pain-grid { grid-template-columns: repeat(2, 1fr); } }
+        .pain-card { display: flex; gap: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+        .pain-x { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+        .pain-x svg { width: 16px; height: 16px; }
+        .pain-card h3 { font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+        .pain-card p { font-size: 0.94rem; color: var(--ink-soft); margin-top: 6px; }
+        .pain-fix { margin-top: 28px; text-align: center; font-size: 1.1rem; font-weight: 700; }
+
+        /* Services */
+        .services { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .svc-grid { display: grid; gap: 16px; }
+        @media (min-width: 640px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 980px) { .svc-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+        .svc { position: relative; overflow: hidden; background: var(--bg); border: 1px solid var(--border); border-radius: 22px; padding: 26px 24px; transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+        .svc::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--gradient-h); transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
+        .svc:hover { transform: translateY(-5px); border-color: rgba(217, 70, 239, 0.28); box-shadow: 0 24px 50px -24px rgba(23, 19, 27, 0.2); }
+        .svc:hover::before { transform: scaleX(1); }
+        .chips { display: flex; gap: 8px; margin-bottom: 18px; }
+        .chip { width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08); }
+        .chip svg { width: 24px; height: 24px; }
+        .chip-fb { background: #1877F2; }
+        .chip-ig { background: linear-gradient(45deg, #FED373 0%, #F15245 25%, #D92E7F 50%, #9B36B7 75%, #515ECF 100%); }
+        .chip-google { background: #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08), 0 0 0 1px var(--border); }
+        .chip-tiktok { background: #000; }
+        .chip-linkedin { background: #0A66C2; }
+        .chip-brand { background: linear-gradient(135deg, rgba(217, 70, 239, 0.14), rgba(6, 182, 212, 0.14)); color: var(--violet); box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.2); }
+        .chip-brand svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+        .svc h3 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.01em; }
+        .svc-tag { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pink); margin-top: 4px; }
+        .svc p:last-child { font-size: 0.95rem; color: var(--ink-soft); margin-top: 10px; }
+
+        /* How it works */
+        .steps { display: grid; gap: 16px; counter-reset: step; }
+        @media (min-width: 880px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+        .step { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 26px 24px; }
+        .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--gradient); color: #fff; font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 22px -10px rgba(217, 70, 239, 0.7); }
+        .step-when { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-top: 18px; }
+        .step h3 { font-size: 1.2rem; font-weight: 800; margin-top: 4px; }
+        .step p { font-size: 0.95rem; color: var(--ink-soft); margin-top: 8px; }
+        .mid-cta { text-align: center; margin-top: 36px; }
+
+        /* Reviews */
+        .reviews { background: var(--hero); color: #fff; position: relative; overflow: hidden; isolation: isolate; }
+        .reviews::before { content: ''; position: absolute; width: 600px; height: 600px; border-radius: 50%; background: rgba(139, 92, 246, 0.18); filter: blur(100px); top: -300px; left: 50%; transform: translateX(-50%); z-index: -1; }
+        .reviews .h2 { color: #fff; }
+        .rating { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; padding: 10px 18px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12); font-weight: 700; }
+        .rating .stars { font-size: 1.05rem; }
+        .rating small { color: rgba(255, 255, 255, 0.6); font-weight: 600; }
+        .rev-grid { display: grid; gap: 16px; }
+        @media (min-width: 880px) { .rev-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+        .rev { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; padding: 26px 24px; display: flex; flex-direction: column; }
+        .rev-top { display: flex; justify-content: space-between; align-items: center; }
+        .rev-g { width: 22px; height: 22px; }
+        .rev blockquote { font-size: 1rem; line-height: 1.6; color: rgba(255, 255, 255, 0.88); margin-top: 16px; flex: 1; }
+        .rev-who { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
+        .rev-av { width: 40px; height: 40px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; }
+        .rev-who strong { display: block; font-size: 0.95rem; }
+        .rev-who small { color: rgba(255, 255, 255, 0.55); font-size: 0.8rem; }
+        .rev-link { text-align: center; margin-top: 28px; }
+        .rev-link a { color: rgba(255, 255, 255, 0.75); font-weight: 700; font-size: 0.92rem; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.25); padding-bottom: 2px; }
+        .rev-link a:hover { color: #fff; border-color: #fff; }
+
+        /* Booking */
+        .book { background: linear-gradient(180deg, var(--bg), #f4eff6); }
+        .book-grid { display: grid; gap: 32px; }
+        @media (min-width: 980px) { .book-side { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; align-items: end; } .book-side .expect { margin-top: 0; } }
+        .book-side .h2 { margin-top: 12px; }
+        .speak { display: flex; gap: 12px; margin-top: 26px; }
+        .person { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 10px 12px 10px 10px; flex: 1; min-width: 0; }
+        .person img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex-shrink: 0; box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(217, 70, 239, 0.35); }
+        .person strong { display: block; font-size: 0.98rem; }
+        .person small { color: var(--muted); font-size: 0.78rem; white-space: nowrap; }
+        .expect { list-style: none; margin-top: 24px; display: grid; gap: 12px; }
+        .expect li { display: flex; gap: 12px; font-size: 0.97rem; color: var(--ink-soft); }
+        .expect li strong { color: var(--ink); }
+        .tick { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; background: rgba(34, 197, 94, 0.12); color: #16a34a; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+        .tick svg { width: 13px; height: 13px; }
+        .book-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+        .book-meta span { font-size: 0.8rem; font-weight: 700; padding: 7px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--ink-soft); }
+        .cal-card { position: relative; background: #fff; border-radius: 24px; padding: 10px; border: 1px solid var(--border); box-shadow: 0 30px 70px -30px rgba(23, 19, 27, 0.35); }
+        .cal-embed { position: relative; z-index: 2; height: 1020px; min-width: 280px; }
+        @media (min-width: 1040px) { .cal-embed { height: 720px; } }
+        .cal-skeleton { position: absolute; inset: 10px; z-index: 1; border-radius: 16px; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: var(--ink-soft); font-weight: 600; font-size: 0.95rem; }
+        .spinner { width: 40px; height: 40px; border-radius: 50%; border: 3px solid rgba(217, 70, 239, 0.15); border-top-color: var(--pink); animation: spin 0.9s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .cal-alt { text-align: center; font-size: 0.88rem; color: var(--muted); margin-top: 14px; }
+        .cal-alt a { color: var(--violet); font-weight: 700; }
+
+        /* FAQ */
+        .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+        .faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+        .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 22px; font-weight: 800; font-size: 1.02rem; }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq-plus { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: rgba(217, 70, 239, 0.1); display: flex; align-items: center; justify-content: center; transition: transform 0.25s var(--ease); }
+        .faq-plus svg { width: 14px; height: 14px; stroke: var(--pink); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+        .faq details[open] .faq-plus { transform: rotate(45deg); }
+        .faq details p { padding: 0 22px 22px; color: var(--ink-soft); font-size: 0.97rem; }
+
+        /* Final CTA */
+        .final { background: var(--hero); color: #fff; text-align: center; position: relative; overflow: hidden; isolation: isolate; }
+        .final::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 120%, rgba(217, 70, 239, 0.35), transparent 60%); z-index: -1; }
+        .final .h2 { color: #fff; max-width: 18ch; margin-left: auto; margin-right: auto; }
+        .final .lede { color: rgba(255, 255, 255, 0.7); margin: 14px auto 28px; }
+        .final small { display: block; margin-top: 14px; color: rgba(255, 255, 255, 0.5); font-size: 0.85rem; }
+
+        /* Footer */
+        .lp-footer { background: #0c0810; color: rgba(255, 255, 255, 0.5); font-size: 0.82rem; padding: 28px 0 32px; text-align: center; line-height: 1.7; }
+        .lp-footer a { color: rgba(255, 255, 255, 0.7); text-decoration: none; margin: 0 8px; }
+        .lp-footer a:hover { color: #fff; }
+        .lp-footer p + p { margin-top: 6px; }
+
+        /* Sticky mobile CTA */
+        .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: none; align-items: center; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: rgba(21, 15, 24, 0.96); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-top: 1px solid rgba(217, 70, 239, 0.3); box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.35); transform: translateY(110%); transition: transform 0.35s var(--ease); }
+        .sticky-cta.is-visible { transform: translateY(0); }
+        .sticky-cta div { flex: 1; min-width: 0; color: #fff; font-weight: 800; font-size: 0.92rem; line-height: 1.2; }
+        .sticky-cta small { display: block; color: rgba(255, 255, 255, 0.6); font-weight: 500; font-size: 0.74rem; margin-top: 3px; }
+        .sticky-cta .btn { padding: 13px 20px; font-size: 0.92rem; }
+        @media (max-width: 720px) { .sticky-cta { display: flex; } body { padding-bottom: 80px; } }
+    </style>
+</head>
+<body>
+
+<div id="cookie-banner" class="cookie-banner hidden" role="dialog" aria-label="Cookie consent" aria-live="polite">
+    <p class="cookie-banner-title">Cookies on this site</p>
+    <p class="cookie-banner-text">We use cookies to understand how the site is used and improve it. Reject and no cookies will be stored. See our <a href="/legal#cookies">Cookies Policy</a> for details.</p>
+    <div class="cookie-banner-actions">
+        <button type="button" id="cookie-reject" class="reject">Reject</button>
+        <button type="button" id="cookie-accept" class="accept">Accept</button>
+    </div>
+</div>
+
+<header class="lp-header">
+    <div class="wrap">
+        <div class="logo" aria-label="UpScale Lead Marketing">
+            <svg width="36" height="36" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#d946ef"/><stop offset="50%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><circle cx="28" cy="28" r="26" fill="url(#lg)"/><path d="M 18 22 L 18 33 Q 18 39 25 39 L 31 39 Q 38 39 38 33 L 38 20" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M 30 21 L 38 12 L 46 21 Z" fill="#fff"/></svg>
+            <span class="logo-name">Up<span>Scale</span></span>
+        </div>
+        <a href="#book" class="btn header-cta" data-book-cta>Book a call</a>
+    </div>
+</header>
+
+<main>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="wrap hero-grid">
+        <div>
+            <span class="hero-pill"><span class="live"></span>Free 20 minute strategy call</span>
+            <h1>More <span class="grad">qualified</span> customers.<br><span class="grad">Zero</span> marketing headaches.</h1>
+            <p class="hero-lede">We run your Meta and Google ads, build the landing pages and follow up every enquiry in under 60 seconds. You get exclusive, qualified leads sent straight to your phone.</p>
+            <div class="hero-cta">
+                <a href="#book" id="hero-cta" class="btn btn-block" data-book-cta>Book my free strategy call
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <p class="hero-reassure">No obligation, no hard sell. Just a straight answer on whether we can help.</p>
+            </div>
+            <div class="hero-trust">
+                <span><span class="stars" aria-hidden="true">★★★★★</span> 5.0 on Google</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Live in 5 days</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Leads never shared</span>
+            </div>
+            <div class="faces">
+                <div class="faces-stack">
+                    <img src="/assets/team/lewis.webp" alt="Lewis" width="42" height="42">
+                    <img src="/assets/team/sofia.webp" alt="Sofia" width="42" height="42">
+                    <img src="/assets/team/nikolas.webp" alt="Nikolas" width="42" height="42">
+                    <img src="/assets/team/santiago.jpg" alt="Santiago" width="42" height="42">
+                </div>
+                <p><strong>Founder led, Manchester based.</strong><br>You deal directly with the people running your campaigns.</p>
+            </div>
+        </div>
+
+        <aside class="results" aria-label="Recent client results">
+            <div class="results-head"><span>Recent client results</span><em>Meta Ads</em></div>
+            <div class="result">
+                <div class="result-client">Fab Clinic</div>
+                <div class="result-sector">Aesthetics clinic</div>
+                <div class="result-num grad">£150k+</div>
+                <div class="result-desc">In revenue from £500 a month in ad spend. A 25x return.</div>
+            </div>
+            <div class="result">
+                <div class="result-client">Northern Motor Group</div>
+                <div class="result-sector">Van sales</div>
+                <div class="result-num grad">£144k+</div>
+                <div class="result-desc">In van sales from £707 of ad spend. 262 leads generated.</div>
+            </div>
+            <div class="result">
+                <div class="result-client">Rental Deposit Claims</div>
+                <div class="result-sector">Legal services</div>
+                <div class="result-num grad">20%</div>
+                <div class="result-desc">Of 376 leads became paying clients. Four times the sector average.</div>
+            </div>
+            <p class="results-foot">Real campaigns. Real numbers.</p>
+        </aside>
+    </div>
+</section>
+
+<!-- Logos + stats -->
+<section class="proof-band">
+    <div class="wrap">
+        <p class="proof-label">Trusted by businesses across the UK</p>
+        <div class="logos">
+            <div class="logo-tile"><img class="zoom-lg" src="/assets/clients/fab-clinic.webp" alt="Fab Clinic" loading="lazy"></div>
+            <div class="logo-tile"><img class="zoom-lg" src="/assets/clients/northern-motor-sales.webp" alt="Northern Motor Group" loading="lazy"></div>
+            <div class="logo-tile"><img class="zoom-md" src="/assets/clients/rental-deposit-claim.webp" alt="Rental Deposit Claim Specialists" loading="lazy"></div>
+            <div class="logo-tile"><img src="/assets/clients/tractor-kings.webp" alt="Tractor Kings" loading="lazy"></div>
+            <div class="logo-tile"><img src="/assets/clients/halewell-clinic.svg" alt="Halewell Clinic" loading="lazy"></div>
+            <div class="logo-tile"><img src="/assets/clients/ashray-law.png" alt="Ashray Law" loading="lazy"></div>
+            <div class="logo-tile"><img src="/assets/clients/qwickfix.png" alt="QwickFix" loading="lazy"></div>
+            <div class="logo-tile"><img src="/assets/clients/precise-travel.webp" alt="Precise Travel" loading="lazy"></div>
+            <div class="logo-tile"><img src="/assets/clients/rrl-store.svg" alt="RRL Store" loading="lazy"></div>
+        </div>
+        <div class="stats">
+            <div><div class="stat-num grad">1,483</div><div class="stat-label">leads delivered this year</div></div>
+            <div><div class="stat-num grad">27</div><div class="stat-label">UK businesses trust us</div></div>
+            <div><div class="stat-num grad">7 days</div><div class="stat-label">average time to first lead</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Pain -->
+<section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow">Sound familiar?</span>
+            <h2 class="h2">Most business owners we speak to are stuck in the same place</h2>
+        </div>
+        <div class="pain-grid">
+            <div class="pain-card">
+                <span class="pain-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+                <div><h3>Leads dry up the moment you get busy</h3><p>Word of mouth is great until it isn't. One quiet month and the diary empties.</p></div>
+            </div>
+            <div class="pain-card">
+                <span class="pain-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+                <div><h3>You paid an agency and got reports, not customers</h3><p>Plenty of clicks and impressions. Not many phone calls.</p></div>
+            </div>
+            <div class="pain-card">
+                <span class="pain-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+                <div><h3>You're buying leads shared with three competitors</h3><p>Whoever rings first wins. Everyone else pays for nothing.</p></div>
+            </div>
+            <div class="pain-card">
+                <span class="pain-x" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+                <div><h3>Enquiries go cold before anyone calls back</h3><p>By the time you ring, they've already booked someone else.</p></div>
+            </div>
+        </div>
+        <p class="pain-fix">We fix all four. <span class="grad">Here's how.</span></p>
+    </div>
+</section>
+
+<!-- Services -->
+<section class="section services">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow">What we manage for you</span>
+            <h2 class="h2">Everything handled, <span class="grad">start to finish</span></h2>
+            <p class="lede">One team running your ads, landing pages, follow up and reporting. You focus on the work.</p>
+        </div>
+        <div class="svc-grid">
+            <div class="svc">
+                <div class="chips" aria-hidden="true">
+                    <span class="chip chip-fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></span>
+                    <span class="chip chip-ig"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.849.07 3.259.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.849.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></span>
+                </div>
+                <h3>Meta Ads</h3>
+                <p class="svc-tag">Facebook &middot; Instagram</p>
+                <p>Scroll stopping creative and lead campaigns that put your business in front of the right local customers.</p>
+            </div>
+            <div class="svc">
+                <div class="chips" aria-hidden="true">
+                    <span class="chip chip-google"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></span>
+                </div>
+                <h3>Google Ads</h3>
+                <p class="svc-tag">Search &middot; Performance Max</p>
+                <p>Show up at the exact moment people search for what you sell, with every click tracked back to an enquiry.</p>
+            </div>
+            <div class="svc">
+                <div class="chips" aria-hidden="true">
+                    <span class="chip chip-brand"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7.5 13h9M7.5 16.5h5"/></svg></span>
+                </div>
+                <h3>Landing pages</h3>
+                <p class="svc-tag">Built to convert</p>
+                <p>A dedicated page for every service, with qualifying questions so only serious enquiries reach you.</p>
+            </div>
+            <div class="svc">
+                <div class="chips" aria-hidden="true">
+                    <span class="chip chip-brand"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="m12.5 6.5-2 4h3l-2 4"/></svg></span>
+                </div>
+                <h3>Instant follow up</h3>
+                <p class="svc-tag">SMS &middot; WhatsApp &middot; Email</p>
+                <p>Every new enquiry gets a reply in under 60 seconds, so leads are warm when you pick up the phone.</p>
+            </div>
+            <div class="svc">
+                <div class="chips" aria-hidden="true">
+                    <span class="chip chip-brand"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span>
+                </div>
+                <h3>Your own CRM</h3>
+                <p class="svc-tag">Included</p>
+                <p>Every lead, call and message in one dashboard, with real time alerts the moment a new enquiry lands.</p>
+            </div>
+            <div class="svc">
+                <div class="chips" aria-hidden="true">
+                    <span class="chip chip-tiktok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg></span>
+                    <span class="chip chip-linkedin"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg></span>
+                </div>
+                <h3>Social media management</h3>
+                <p class="svc-tag">Content &middot; Community</p>
+                <p>Organic content that keeps your brand visible and trusted between paid campaigns.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How it works -->
+<section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow">How it works</span>
+            <h2 class="h2">From first call to <span class="grad">live campaign in 5 days</span></h2>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">1</div>
+                <p class="step-when">Today</p>
+                <h3>Book a free call</h3>
+                <p>20 minutes with a founder. We learn about your business, your targets and what has worked before.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">2</div>
+                <p class="step-when">Days 1 to 5</p>
+                <h3>We build everything</h3>
+                <p>Research, creative, landing pages and tracking. You sign off a Campaign Approval Document before a penny is spent.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">3</div>
+                <p class="step-when">Day 5 onwards</p>
+                <h3>Leads land on your phone</h3>
+                <p>Exclusive enquiries in real time, weekly reporting and a direct WhatsApp line to the team running your campaigns.</p>
+            </div>
+        </div>
+        <div class="mid-cta">
+            <a href="#book" class="btn btn-block" data-book-cta>Book my free strategy call
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Reviews -->
+<section class="section reviews">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow">What clients say</span>
+            <h2 class="h2">Don't just take our word for it</h2>
+            <div class="rating"><span class="stars" aria-hidden="true">★★★★★</span>5.0 <small>on Google</small></div>
+        </div>
+        <div class="rev-grid">
+            <figure class="rev">
+                <div class="rev-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><svg class="rev-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
+                <blockquote>Really impressed with the service. Easy to deal with, and genuinely care about getting results for their clients. Everything was handled professionally from start to finish, and the quality of the leads has been excellent. Would happily recommend them to anyone looking to grow their business.</blockquote>
+                <figcaption class="rev-who"><span class="rev-av" aria-hidden="true">KB</span><span><strong>Keegan Bernardo</strong><small>Verified Google review</small></span></figcaption>
+            </figure>
+            <figure class="rev">
+                <div class="rev-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><svg class="rev-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
+                <blockquote>I have worked with Lewis and Niko for some time now and have over delivered every single time. I find them professional and pleasure to work with I fully recommend them.</blockquote>
+                <figcaption class="rev-who"><span class="rev-av" aria-hidden="true">BK</span><span><strong>Ben Kershaw</strong><small>Verified Google review</small></span></figcaption>
+            </figure>
+            <figure class="rev">
+                <div class="rev-top"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><svg class="rev-g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></div>
+                <blockquote>Amazing services from Lewis and the team from day one. Couldn't recommend anybody else to help expand and grow your business to the highest level possible.</blockquote>
+                <figcaption class="rev-who"><span class="rev-av" aria-hidden="true">PT</span><span><strong>Precise Travel</strong><small>Verified Google review</small></span></figcaption>
+            </figure>
+        </div>
+        <p class="rev-link"><a href="https://www.google.com/search?q=UpScale+Lead+Marketing+Manchester+reviews" target="_blank" rel="noopener">Read all reviews on Google</a></p>
+    </div>
+</section>
+
+<!-- Booking -->
+<section class="section book" id="book">
+    <div class="wrap book-grid">
+        <div class="book-side">
+            <div>
+            <span class="eyebrow">Book your free strategy call</span>
+            <h2 class="h2">Pick a time that <span class="grad">suits you</span></h2>
+            <div class="speak">
+                <div class="person"><img src="/assets/team/lewis.webp" alt="Lewis" width="46" height="46" loading="lazy"><span><strong>Lewis</strong><small>Co Founder</small></span></div>
+                <div class="person"><img src="/assets/team/sofia.webp" alt="Sofia" width="46" height="46" loading="lazy"><span><strong>Sofia</strong><small>Co Founder</small></span></div>
+            </div>
+            </div>
+            <div>
+            <ul class="expect">
+                <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Look at where your leads come from today</strong> and what is and isn't working.</span></li>
+                <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Show you what a campaign would look like</strong> for your business and your area.</span></li>
+                <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Give you a straight answer</strong> on whether we're the right fit. If not, we'll point you somewhere useful.</span></li>
+            </ul>
+            <div class="book-meta"><span>20 minutes</span><span>Video call</span><span>No obligation</span></div>
+            </div>
+        </div>
+
+        <div>
+            <div class="cal-card">
+                <div class="cal-skeleton" aria-hidden="true"><div class="spinner"></div>Loading available times…</div>
+                <div class="cal-embed" id="cal-embed" data-url="https://calendly.com/hello-upscaleleadmarketing/30min?hide_gdpr_banner=1&primary_color=d946ef"></div>
+            </div>
+            <p class="cal-alt">Prefer email? <a href="mailto:hello@upscaleleadmarketing.co.uk">hello@upscaleleadmarketing.co.uk</a></p>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow">Questions</span>
+            <h2 class="h2">Before you book</h2>
+        </div>
+        <div class="faq">
+            <details>
+                <summary>How much does it cost?<span class="faq-plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+                <p>It depends on the channels you need, your targets and your ad budget, so we don't quote blind. On the call we'll walk you through clear pricing for your business, with no obligation to go ahead.</p>
+            </details>
+            <details>
+                <summary>Are the leads shared with other businesses?<span class="faq-plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+                <p>Never. Every lead is generated from your own campaigns and sent only to you. We don't resell enquiries to competitors like the shared lead brokers do.</p>
+            </details>
+            <details>
+                <summary>How quickly will I see leads?<span class="faq-plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+                <p>Campaigns go live within 5 days. Days 1 to 3 cover research, strategy and sign off on your Campaign Approval Document. On average our clients get their first lead within 7 days of onboarding.</p>
+            </details>
+            <details>
+                <summary>I've tried ads or agencies before and it didn't work.<span class="faq-plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+                <p>Most bad experiences come from black box agencies with zero visibility. Every campaign starts with a Campaign Approval Document before spend, plus weekly reporting and a live dashboard, and your leads are exclusive to you.</p>
+            </details>
+            <details>
+                <summary>I don't have time to manage an agency.<span class="faq-plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+                <p>That's exactly what this removes. A 20 minute call, instant platform access and a direct WhatsApp line to the team. No lengthy onboarding and no micromanaging required.</p>
+            </details>
+            <details>
+                <summary>What kind of businesses do you work with?<span class="faq-plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+                <p>UK service businesses that want more qualified enquiries. That includes aesthetics clinics, dentists, solar installers, roofers, plumbers, solicitors, accountants, motor dealers and more.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="section final">
+    <div class="wrap">
+        <span class="eyebrow">Your next step</span>
+        <h2 class="h2">Ready for a steady flow of qualified customers?</h2>
+        <p class="lede">Book a free 20 minute strategy call and find out exactly what we'd do for your business.</p>
+        <a href="#book" class="btn btn-block" data-book-cta>Book my free strategy call
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <small>Takes 30 seconds to book. No obligation.</small>
+    </div>
+</section>
+
+</main>
+
+<footer class="lp-footer">
+    <div class="wrap">
+        <p><strong style="color:#fff;">UpScale Lead Marketing Ltd</strong> &middot; Lower Byrom Street, Manchester M3 4FP &middot; Company number 17139581</p>
+        <p><a href="/legal#privacy">Privacy</a><a href="/legal#cookies">Cookies</a><a href="/legal#terms">Terms</a><a href="mailto:hello@upscaleleadmarketing.co.uk">Contact</a></p>
+        <p>&copy; 2026 UpScale Lead Marketing Ltd. All rights reserved.</p>
+    </div>
+</footer>
+
+<div class="sticky-cta" id="sticky-cta" role="complementary" aria-label="Book a strategy call">
+    <div>Free strategy call<small>20 minutes &middot; No obligation</small></div>
+    <a href="#book" class="btn" data-book-cta>Book now</a>
+</div>
+
+<script>
+(function () {
+    // Load Calendly only when the booking section gets close (or a CTA is tapped),
+    // so the ~500KB widget doesn't slow the first screen for ad traffic.
+    var el = document.getElementById('cal-embed');
+    var loaded = false;
+    function loadCalendly() {
+        if (loaded) return;
+        loaded = true;
+        var p = new URLSearchParams(window.location.search);
+        var utm = {};
+        [['utm_source', 'utmSource'], ['utm_medium', 'utmMedium'], ['utm_campaign', 'utmCampaign'], ['utm_content', 'utmContent'], ['utm_term', 'utmTerm']].forEach(function (k) {
+            if (p.get(k[0])) utm[k[1]] = p.get(k[0]);
+        });
+        var s = document.createElement('script');
+        s.src = 'https://assets.calendly.com/assets/external/widget.js';
+        s.async = true;
+        s.onload = function () {
+            window.Calendly.initInlineWidget({ url: el.getAttribute('data-url'), parentElement: el, utm: utm });
+        };
+        document.head.appendChild(s);
+    }
+    if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+            if (entries[0].isIntersecting) { loadCalendly(); io.disconnect(); }
+        }, { rootMargin: '1200px 0px' });
+        io.observe(el);
+    } else {
+        loadCalendly();
+    }
+    document.querySelectorAll('[data-book-cta]').forEach(function (a) { a.addEventListener('click', loadCalendly); });
+
+    // Sticky mobile CTA: show once the hero button is off screen, hide over the booking section.
+    var bar = document.getElementById('sticky-cta');
+    var heroCta = document.getElementById('hero-cta');
+    var book = document.getElementById('book');
+    if (bar && heroCta && book && 'IntersectionObserver' in window) {
+        var heroVisible = true, bookVisible = false;
+        var update = function () { bar.classList.toggle('is-visible', !heroVisible && !bookVisible); };
+        new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; update(); }).observe(heroCta);
+        new IntersectionObserver(function (e) { bookVisible = e[0].isIntersecting; update(); }, { threshold: 0.05 }).observe(book);
+    }
+})();
+</script>
+<script src="/cookie-banner.js" defer></script>
+</body>
+</html>

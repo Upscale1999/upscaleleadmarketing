@@ -215,12 +215,17 @@
     }
 
     function bindConversionEvents() {
-        // 1. Any "Book a Discovery Call" CTA — now points to /book-a-call
+        // 1. Any "Book a Discovery Call" CTA: links to /book-a-call, or in-page
+        //    [data-book-cta] buttons on landing pages. Once per page load so
+        //    pages with several CTAs don't inflate the Lead count.
+        var ctaLeadTracked = false;
         document.addEventListener('click', function (evt) {
+            if (ctaLeadTracked) return;
             var el = evt.target;
             while (el && el !== document.body) {
-                if (el.tagName === 'A' && el.getAttribute('href') &&
-                    el.getAttribute('href').indexOf('/book-a-call') === 0) {
+                if (el.tagName === 'A' && (el.hasAttribute('data-book-cta') ||
+                    (el.getAttribute('href') || '').indexOf('/book-a-call') === 0)) {
+                    if (window.fbq) ctaLeadTracked = true;
                     trackLead('discovery-call-cta');
                     return;
                 }
