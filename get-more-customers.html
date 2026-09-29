@@ -262,15 +262,16 @@
         .ltile img.zoom-lg { transform: scale(2.6); } .ltile img.zoom-xl { transform: scale(2.2); } .ltile img.zoom-md { transform: scale(1.6); }
 
         /* Stats */
-        .hq { display: flex; align-items: center; gap: 12px; width: fit-content; max-width: 100%; margin: -8px auto 34px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 7px 20px 7px 7px; box-shadow: 0 18px 40px -26px rgba(40, 20, 70, 0.45); }
-        .hq-faces { display: flex; flex-shrink: 0; }
-        .hq-faces img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2.5px solid #fff; background: #eceef2; }
-        .hq-faces img + img { margin-left: -10px; }
-        @media (min-width: 600px) { .hq-faces img { width: 44px; height: 44px; border-width: 3px; } .hq-faces img + img { margin-left: -12px; } }
-        .hq-text { text-align: left; line-height: 1.3; }
-        .hq-text b { display: flex; align-items: center; gap: 5px; color: var(--ink); font-size: 0.9rem; font-weight: 600; }
-        .hq-text b svg { width: 14px; height: 14px; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-        .hq-text span { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 1px; }
+        .orb-wrap { position: relative; height: 220px; margin: -12px auto 0; max-width: 520px; }
+        @media (min-width: 700px) { .orb-wrap { height: 280px; } }
+        .orb { position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff 0%, #efe7ff 30%, #c4b5fd 62%, #8b5cf6 100%); box-shadow: 0 0 80px 10px rgba(139, 92, 246, 0.35), inset -18px -24px 60px rgba(76, 29, 149, 0.35); }
+        @media (min-width: 700px) { .orb { width: 270px; height: 270px; } }
+        .orb::before, .orb::after { content: ''; position: absolute; inset: -26px; border-radius: 50%; border: 1px dashed rgba(139, 92, 246, 0.35); }
+        .orb::after { inset: -56px; border-style: solid; border-color: rgba(139, 92, 246, 0.14); }
+        .pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); z-index: 2; display: flex; flex-direction: column; align-items: center; }
+        .pin span { background: #fff; color: var(--ink); font-size: 0.78rem; font-weight: 700; border-radius: 999px; padding: 7px 14px; box-shadow: 0 12px 26px -12px rgba(40, 20, 70, 0.5); white-space: nowrap; }
+        .pin i { width: 14px; height: 14px; border-radius: 50%; background: var(--grad); margin-top: 8px; box-shadow: 0 0 0 6px rgba(217, 70, 239, 0.25); animation: pulse 2.4s ease-out infinite; }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(217, 70, 239, 0.45); } 100% { box-shadow: 0 0 0 18px rgba(217, 70, 239, 0); } }
         .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 8px; }
         @media (min-width: 860px) { .stats { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
         .stat { border: 1px solid var(--edge); background: linear-gradient(180deg, #fff, var(--tint)); border-radius: 18px; padding: 24px 12px; text-align: center; }
@@ -534,20 +535,14 @@
             /* Clients */
             .clients { padding: 44px 0; border-radius: 24px; }
             .clients .head { margin-bottom: 26px; }
-            /* A calm static logo grid instead of the moving strip */
-            .marquee { -webkit-mask-image: none; mask-image: none; padding: 0 16px; }
-            .marquee.is-reverse, .track[aria-hidden="true"] { display: none; }
-            .track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; padding: 0; flex-shrink: 1; animation: none; }
-            .ltile { width: auto; height: 70px; padding: 8px 10px; border-radius: 14px; }
-            .ltile img { max-height: 32px; }
-            .ltile img[src$="ashray-law.png"], .ltile img[src$="rrl-store.svg"] { transform: scale(1.2); }
+            .ltile { width: 136px; height: 68px; padding: 10px 14px; border-radius: 14px; }
+            .ltile img { max-height: 34px; }
+            .track { gap: 10px; padding-right: 10px; }
+            .marquee + .marquee { margin-top: 10px; }
             .clients .h2 { font-size: 1.95rem; }
+            .orb-wrap { margin-top: 36px; }
+            .orb::after { inset: -44px; }
 
-            /* Stats */
-            .stats { gap: 10px; }
-            .stat { padding: 18px 8px; border-radius: 16px; }
-            .stat-num { font-size: 1.85rem; }
-            .stat-label { font-size: 0.84rem; margin-top: 8px; line-height: 1.35; }
 
             /* Comparison: on a phone the UpScale column tells the story on its own */
             .cmp-them { display: none; }
@@ -632,7 +627,7 @@
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .js .reveal { opacity: 1; transform: none; transition: none; }
-            .blur-word, .toast, .track, .spinner { animation: none !important; }
+            .blur-word, .toast, .track, .pin i, .spinner { animation: none !important; }
             .marquee { -webkit-mask-image: none; mask-image: none; }
             .track { flex-wrap: wrap; justify-content: center; }
             .track[aria-hidden="true"] { display: none; }
@@ -947,10 +942,7 @@
             <h2 class="h2">UpScale in numbers</h2>
             <p>A founder led team based in Manchester, working with businesses right across the UK.</p>
         </div>
-        <div class="hq reveal">
-            <div class="hq-faces"><img src="/assets/team/lewis-headshot.webp" alt="" width="44" height="44" loading="lazy"><img src="/assets/team/sofia-headshot.webp" alt="" width="44" height="44" loading="lazy"><img src="/assets/team/nikolas-headshot.webp" alt="" width="44" height="44" loading="lazy"><img src="/assets/team/santiago-headshot.webp" alt="" width="44" height="44" loading="lazy"></div>
-            <div class="hq-text"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Manchester HQ</b><span>The team behind your ads</span></div>
-        </div>
+        <div class="orb-wrap reveal" aria-hidden="true"><div class="orb"></div><div class="pin"><span>Manchester HQ</span><i></i></div></div>
         <div class="stats">
             <div class="stat reveal"><div class="stat-num" data-count="1483" data-suffix="+">1,483+</div><div class="stat-label">Leads delivered this year</div></div>
             <div class="stat reveal"><div class="stat-num" data-count="27">27</div><div class="stat-label">UK businesses served</div></div>
