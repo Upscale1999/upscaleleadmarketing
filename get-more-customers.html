@@ -149,14 +149,8 @@
         @media (min-width: 760px) { .toast-1 { left: -28px; top: auto; bottom: 40px; } .toast-2 { display: flex; right: -28px; bottom: 18px; } }
         @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 
-        /* Results strip */
-        .results-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 36px 0; }
+        /* Small caps section label */
         .strip-label { text-align: center; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); margin-bottom: 26px; }
-        .strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 16px; text-align: center; }
-        @media (min-width: 860px) { .strip { grid-template-columns: repeat(4, 1fr); } .strip > div + div { border-left: 1px solid var(--line); } }
-        .strip-num { font-family: var(--display); font-weight: 500; font-size: clamp(1.8rem, 4.6vw, 2.5rem); letter-spacing: -0.04em; line-height: 1; }
-        .strip-who { font-weight: 600; color: var(--ink); font-size: 0.92rem; margin-top: 8px; }
-        .strip-what { font-size: 0.82rem; color: var(--muted); margin-top: 2px; line-height: 1.4; padding: 0 8px; }
 
         /* Feature rows */
         .rows { display: grid; gap: 72px; }
@@ -502,28 +496,27 @@
         /* Mobile only helpers, hidden on larger screens */
         .row-num, .dots { display: none; }
 
-        /* Mobile polish: tighter rhythm, visuals first, swipeable cards instead of long stacks. Desktop is untouched. */
+        /* Mobile polish: larger confident type, calm static layouts, swipeable cards instead of long stacks. Desktop is untouched. */
         @media (max-width: 759px) {
             .section { padding: 60px 0; }
             .head { margin-bottom: 32px; }
             .head .h2 { margin-top: 14px; }
-            .head p { margin-top: 12px; font-size: 0.98rem; }
+            .h2 { font-size: 2.2rem; line-height: 1.12; }
+            .head p { margin-top: 14px; font-size: 1.04rem; line-height: 1.6; }
             .cta-block { margin-top: 36px; }
-            .hero-sub { margin-top: 18px; font-size: 1rem; }
+            .hero-sub { margin-top: 18px; font-size: 1.04rem; }
             .hero-media { margin-top: 40px; padding-bottom: 56px; }
-            .results-strip { padding: 30px 0; }
-            .strip-label { margin-bottom: 20px; }
 
-            /* How it works: picture first, then a numbered step */
-            .rows { gap: 56px; }
-            .row { gap: 22px; }
-            .row .row-media { order: -1; }
+            /* How it works: a numbered step in big type, then its visual */
+            .rows { gap: 64px; }
+            .row { gap: 28px; }
             .row-num { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-            .row-text .h3 { font-size: 1.5rem; }
-            .row-text p { margin-top: 10px; font-size: 0.97rem; }
+            .row-text .h3 { font-size: 2.05rem; line-height: 1.12; letter-spacing: -0.04em; }
+            .row-text p { margin-top: 14px; font-size: 1.04rem; line-height: 1.65; }
             .row-text p + p { display: none; }
-            .ticks { margin-top: 18px; gap: 11px; }
-            .ticks li { font-size: 0.92rem; }
+            .ticks { margin-top: 22px; gap: 15px; }
+            .ticks li { font-size: 0.98rem; gap: 12px; }
+            .ticks li::before { width: 22px; height: 22px; margin-top: 0; background-size: 12px; }
             .panel { padding: 18px; border-radius: 22px; }
             .tiles { grid-template-columns: repeat(3, 1fr); gap: 8px; }
             .tile { padding: 12px 4px 10px; }
@@ -541,25 +534,29 @@
             /* Clients */
             .clients { padding: 44px 0; border-radius: 24px; }
             .clients .head { margin-bottom: 26px; }
-            .ltile { width: 136px; height: 68px; padding: 10px 14px; border-radius: 14px; }
-            .ltile img { max-height: 34px; }
-            .track { gap: 10px; padding-right: 10px; }
-            .marquee + .marquee { margin-top: 10px; }
+            /* A calm static logo grid instead of the moving strip */
+            .marquee { -webkit-mask-image: none; mask-image: none; padding: 0 16px; }
+            .marquee.is-reverse, .track[aria-hidden="true"] { display: none; }
+            .track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; padding: 0; flex-shrink: 1; animation: none; }
+            .ltile { width: auto; height: 70px; padding: 8px 10px; border-radius: 14px; }
+            .ltile img { max-height: 32px; }
+            .ltile img[src$="ashray-law.png"], .ltile img[src$="rrl-store.svg"] { transform: scale(1.2); }
+            .clients .h2 { font-size: 1.95rem; }
 
             /* Stats */
             .stats { gap: 10px; }
             .stat { padding: 18px 8px; border-radius: 16px; }
             .stat-num { font-size: 1.85rem; }
-            .stat-label { font-size: 0.8rem; margin-top: 8px; line-height: 1.35; }
+            .stat-label { font-size: 0.84rem; margin-top: 8px; line-height: 1.35; }
 
-            /* Comparison: the "typical" column keeps just the headline so the UpScale side does the talking */
-            .cmp-h { min-height: 0; padding: 16px; font-size: 0.92rem; }
-            .cmp-us .cmp-h { padding: 18px; }
-            .cmp-row { padding: 13px 18px; }
-            .cmp-them .cmp-row { padding: 11px 18px; }
-            .cmp-them .cmp-row small { display: none; }
-            .cmp-row b { font-size: 0.94rem; }
-            .cmp-row small { font-size: 0.84rem; }
+            /* Comparison: on a phone the UpScale column tells the story on its own */
+            .cmp-them { display: none; }
+            .cmp-h { min-height: 0; }
+            .cmp-us .cmp-h { padding: 22px; }
+            .cmp-row { padding: 18px 20px; gap: 14px; }
+            .cmp-row i { width: 22px; height: 22px; margin-top: 1px; }
+            .cmp-row b { font-size: 1.04rem; }
+            .cmp-row small { font-size: 0.93rem; margin-top: 4px; }
 
             /* Pipeline board: whole columns that snap as you swipe */
             .board { padding: 14px; }
@@ -581,10 +578,10 @@
             .dots i { width: 6px; height: 6px; border-radius: 3px; background: #dcd3ea; transition: width 0.3s var(--ease), background 0.3s; }
             .dots i.on { width: 20px; background: var(--violet); }
             .rev { padding: 20px; }
-            .rev blockquote { font-size: 0.93rem; }
+            .rev blockquote { font-size: 0.97rem; }
             .plat-card { padding: 20px 14px 24px; }
-            .plat-card h3 { margin-top: 18px; font-size: 1.05rem; }
-            .plat-card p { font-size: 0.9rem; }
+            .plat-card h3 { margin-top: 18px; font-size: 1.12rem; }
+            .plat-card p { font-size: 0.95rem; }
             .ui { height: 196px; }
             .ui-kv { gap: 8px; font-size: 11px; }
             .ui-kv .ok { gap: 4px; }
@@ -596,8 +593,8 @@
             .fcard:last-child { border-bottom: 0; }
             .fcard:hover { transform: none; box-shadow: none; }
             .fcard svg { grid-row: span 2; width: 40px; height: 40px; padding: 10px; border-radius: 12px; background: var(--tint-2); }
-            .fcard h3 { margin-top: 1px; font-size: 0.98rem; }
-            .fcard p { margin-top: 2px; font-size: 0.88rem; line-height: 1.5; }
+            .fcard h3 { margin-top: 1px; font-size: 1.02rem; }
+            .fcard p { margin-top: 3px; font-size: 0.93rem; line-height: 1.5; }
 
             /* Spotlight */
             .spot { border-radius: 22px; }
@@ -606,27 +603,27 @@
             .spot-chips span { flex: 1; min-width: 0; padding: 7px 9px; font-size: 0.68rem; border-radius: 10px; }
             .spot-chips b { font-size: 1.05rem; }
             .spot-body { padding: 24px 20px; }
-            .spot-body blockquote { font-size: 1.08rem; }
+            .spot-body blockquote { font-size: 1.14rem; }
             .quote-2 { padding: 20px; border-radius: 18px; }
-            .quote-2 p { font-size: 0.92rem; }
+            .quote-2 p { font-size: 0.97rem; }
 
             /* Discovery call timeline */
             .session { gap: 40px; }
-            .session-text p { font-size: 0.98rem; }
+            .session-text p { font-size: 1.04rem; line-height: 1.65; }
             .tl li { padding-bottom: 28px; }
             .tl-ic { width: 34px; height: 34px; margin-bottom: 10px; }
-            .tl h3 { font-size: 1.2rem; }
-            .tl p { font-size: 0.92rem; }
+            .tl h3 { font-size: 1.4rem; }
+            .tl p { font-size: 0.98rem; }
 
             /* Booking */
             .book-panel { padding: 40px 12px 14px; border-radius: 24px; }
-            .expect li { font-size: 0.92rem; }
+            .expect li { font-size: 0.98rem; }
             .with { margin: 24px 0 18px; }
             .cal-card { padding: 4px; border-radius: 18px; }
 
             /* FAQ */
             .faq summary { padding: 16px 18px; font-size: 0.95rem; }
-            .faq details p { padding: 0 18px 18px; font-size: 0.92rem; }
+            .faq details p { padding: 0 18px 18px; font-size: 0.97rem; }
         }
 
         /* Reveal */
@@ -724,19 +721,6 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-</section>
-
-<!-- Results strip -->
-<section class="results-strip" id="results">
-    <div class="wrap">
-        <p class="strip-label">Recent client results</p>
-        <div class="strip">
-            <div><div class="strip-num grad-text">£150k+</div><div class="strip-who">Fab Clinic</div><div class="strip-what">revenue from £500 a month in ad spend</div></div>
-            <div><div class="strip-num grad-text">£144k+</div><div class="strip-who">Northern Motor Group</div><div class="strip-what">in van sales from £707 of ad spend</div></div>
-            <div><div class="strip-num grad-text">20%</div><div class="strip-who">Rental Deposit Claims</div><div class="strip-what">of 376 leads became paying clients</div></div>
-            <div><div class="strip-num grad-text">5.0★</div><div class="strip-who">Google rating</div><div class="strip-what">from UK business owners</div></div>
         </div>
     </div>
 </section>
@@ -1162,7 +1146,7 @@
 </section>
 
 <!-- Client spotlight -->
-<section class="section" style="padding-top:0">
+<section class="section" id="results" style="padding-top:0">
     <div class="wrap">
         <div class="head reveal">
             <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-4 0v5M14 10V4a2 2 0 0 0-4 0v6M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>Client spotlight</span>
