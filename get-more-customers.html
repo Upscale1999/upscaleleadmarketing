@@ -156,7 +156,24 @@
         .rows { display: grid; gap: 72px; }
         @media (min-width: 900px) { .rows { gap: 112px; } }
         .row { display: grid; gap: 32px; align-items: center; }
-        @media (min-width: 900px) { .row { grid-template-columns: 1fr 1fr; gap: 64px; } .row.flip .row-media { order: -1; } }
+        @media (min-width: 900px) { .row { grid-template-columns: 1fr 1fr; gap: 104px; } .row.flip .row-media { order: -1; } }
+
+        /* Step rail: a line that fills as you scroll and lights up each step as you reach it.
+           Down the middle on desktop, down the left edge on smaller screens. */
+        .rows, .row { position: relative; }
+        .rail { position: absolute; left: 50%; top: 0; height: 0; width: 2px; margin-left: -1px; border-radius: 2px; background: #ece6f4; pointer-events: none; }
+        .rail i { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, var(--pink), var(--violet) 55%, var(--cyan)); clip-path: inset(0 0 100% 0); }
+        .rail b { position: absolute; left: 50%; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--violet), 0 0 18px 5px rgba(139, 92, 246, 0.5); opacity: 0; transition: opacity 0.3s; }
+        .rail.moving b { opacity: 1; }
+        .step-node { position: absolute; z-index: 1; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #fff; border: 1.5px solid #e2dbec; color: var(--muted); font-family: var(--display); font-weight: 500; font-size: 1.05rem; box-shadow: 0 0 0 10px #fff; transition: background 0.45s var(--ease), color 0.45s, border-color 0.45s, box-shadow 0.45s, transform 0.45s var(--ease); }
+        .step-node.on { background: var(--grad); border-color: transparent; color: #fff; transform: scale(1.08); box-shadow: 0 0 0 10px #fff, 0 14px 30px -8px rgba(139, 92, 246, 0.7); }
+        @media (max-width: 899px) {
+            .rows { padding-left: 30px; }
+            .rail { left: 10px; }
+            .step-node { left: -20px; top: 2px; width: 14px; height: 14px; margin: 0 0 0 -7px; font-size: 0; border: 2px solid #d9d0e8; box-shadow: 0 0 0 5px #fff; }
+            .step-node.on { transform: none; box-shadow: 0 0 0 5px #fff, 0 0 0 10px rgba(139, 92, 246, 0.16); }
+            .row-text .row-num { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+        }
         .row-text p { margin-top: 16px; font-size: 1.02rem; }
         .ticks { list-style: none; margin-top: 24px; display: grid; gap: 14px; }
         .ticks li { display: flex; gap: 12px; color: var(--ink); font-weight: 600; font-size: 0.95rem; line-height: 1.45; }
@@ -489,14 +506,13 @@
             /* How it works: a numbered step in big type, then its visual */
             .rows { gap: 64px; }
             .row { gap: 28px; }
-            .row-num { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
             .row-text .h3 { font-size: 2.05rem; line-height: 1.12; letter-spacing: -0.04em; }
             .row-text p { margin-top: 14px; font-size: 1.04rem; line-height: 1.65; }
             .row-text p + p { display: none; }
             .ticks { margin-top: 22px; gap: 15px; }
             .ticks li { font-size: 0.98rem; gap: 12px; }
             .ticks li::before { width: 22px; height: 22px; margin-top: 0; background-size: 12px; }
-            .panel { padding: 18px; border-radius: 22px; }
+            .panel { padding: 14px; border-radius: 22px; }
             .tiles { grid-template-columns: repeat(3, 1fr); gap: 8px; }
             .tile { padding: 12px 4px 10px; }
             .tile .logo-sq { width: 34px; height: 34px; margin-bottom: 8px; }
@@ -697,7 +713,9 @@
         </div>
 
         <div class="rows">
+            <div class="rail" aria-hidden="true"><i></i><b></b></div>
             <div class="row">
+                <span class="step-node" aria-hidden="true">1</span>
                 <div class="row-text reveal">
                     <span class="row-num">Step 1</span>
                     <h3 class="h3">Every channel your customers use</h3>
@@ -724,6 +742,7 @@
             </div>
 
             <div class="row flip">
+                <span class="step-node" aria-hidden="true">2</span>
                 <div class="row-text reveal">
                     <span class="row-num">Step 2</span>
                     <h3 class="h3">Landing pages built to convert</h3>
@@ -746,6 +765,7 @@
             </div>
 
             <div class="row">
+                <span class="step-node" aria-hidden="true">3</span>
                 <div class="row-text reveal">
                     <span class="row-num">Step 3</span>
                     <h3 class="h3">Lead qualification that filters the time wasters</h3>
@@ -782,6 +802,7 @@
             </div>
 
             <div class="row flip">
+                <span class="step-node" aria-hidden="true">4</span>
                 <div class="row-text reveal">
                     <span class="row-num">Step 4</span>
                     <h3 class="h3">Leads delivered the moment they come in</h3>
@@ -812,6 +833,7 @@
             </div>
 
             <div class="row">
+                <span class="step-node" aria-hidden="true">5</span>
                 <div class="row-text reveal">
                     <span class="row-num">Step 5</span>
                     <h3 class="h3">Continuous optimisation</h3>
@@ -1280,6 +1302,36 @@
 
     var nav = document.getElementById('nav');
     window.addEventListener('scroll', function () { nav.classList.toggle('scrolled', window.scrollY > 10); }, { passive: true });
+
+    // How it works: the rail fills as you scroll and each step lights up as you reach it.
+    var rows = document.querySelector('.rows'), rail = rows && rows.querySelector('.rail');
+    if (rail) {
+        var railFill = rail.querySelector('i'), railTip = rail.querySelector('b'), stepNodes = [].slice.call(rows.querySelectorAll('.step-node'));
+        var centers = [], railTop = 0, railH = 0, railTicking = false;
+        function paintRail() {
+            railTicking = false;
+            var ref = window.innerHeight * 0.6 - rows.getBoundingClientRect().top;
+            var p = railH ? Math.max(0, Math.min(1, (ref - railTop) / railH)) : 0;
+            railFill.style.clipPath = 'inset(0 0 ' + ((1 - p) * 100).toFixed(2) + '% 0)';
+            railTip.style.transform = 'translateY(' + (p * railH).toFixed(1) + 'px)';
+            rail.classList.toggle('moving', p > 0 && p < 1);
+            stepNodes.forEach(function (n, i) { n.classList.toggle('on', ref >= centers[i] - 1); });
+        }
+        function measureRail() {
+            var base = rows.getBoundingClientRect().top;
+            centers = stepNodes.map(function (n) { var r = n.getBoundingClientRect(); return r.top - base + r.height / 2; });
+            railTop = centers[0];
+            railH = centers[centers.length - 1] - railTop;
+            rail.style.top = railTop + 'px';
+            rail.style.height = railH + 'px';
+            paintRail();
+        }
+        window.addEventListener('scroll', function () { if (!railTicking) { railTicking = true; requestAnimationFrame(paintRail); } }, { passive: true });
+        window.addEventListener('resize', measureRail);
+        window.addEventListener('load', measureRail);
+        if ('ResizeObserver' in window) new ResizeObserver(measureRail).observe(rows);
+        measureRail();
+    }
 
     // Swipe carousels (mobile only via CSS): dots follow the card in view.
     document.querySelectorAll('[data-carousel]').forEach(function (c) {
