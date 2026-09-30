@@ -153,8 +153,12 @@
         .strip-label { text-align: center; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); margin-bottom: 26px; }
 
         /* Feature rows */
-        .rows { display: grid; gap: 72px; }
-        @media (min-width: 900px) { .rows { gap: 112px; } }
+        .rows { display: grid; }
+        /* Each step opens with a large gradient number, and a thin divider separates one step from the next. */
+        .row + .row { position: relative; margin-top: 48px; padding-top: 48px; }
+        .row + .row::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, #ddd3ea 8%, #ddd3ea 92%, transparent); }
+        @media (min-width: 900px) { .row + .row { margin-top: 64px; padding-top: 64px; } }
+        .row-num { display: block; width: fit-content; font-family: var(--display); font-weight: 500; font-size: clamp(2.9rem, 5vw, 3.6rem); line-height: 1; letter-spacing: -0.05em; margin-bottom: 14px; background: var(--grad-h); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         .row { display: grid; gap: 32px; align-items: center; }
         @media (min-width: 900px) { .row { grid-template-columns: 1fr 1fr; gap: 64px; } .row.flip .row-media { order: -1; } }
         .row-text p { margin-top: 16px; font-size: 1.02rem; }
@@ -473,7 +477,7 @@
         @media (max-width: 760px) { .float-wrap { display: flex; } }
 
         /* Mobile only helpers, hidden on larger screens */
-        .row-num, .dots { display: none; }
+        .dots { display: none; }
 
         /* Mobile polish: larger confident type, calm static layouts, swipeable cards instead of long stacks. Desktop is untouched. */
         @media (max-width: 759px) {
@@ -487,9 +491,9 @@
             .hero-media { margin-top: 40px; padding-bottom: 56px; }
 
             /* How it works: a numbered step in big type, then its visual */
-            .rows { gap: 64px; }
             .row { gap: 28px; }
-            .row-num { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+            .row + .row { margin-top: 40px; padding-top: 40px; }
+            .row-num { margin-bottom: 10px; }
             .row-text .h3 { font-size: 2.05rem; line-height: 1.12; letter-spacing: -0.04em; }
             .row-text p { margin-top: 14px; font-size: 1.04rem; line-height: 1.65; }
             .row-text p + p { display: none; }
@@ -699,7 +703,7 @@
         <div class="rows">
             <div class="row">
                 <div class="row-text reveal">
-                    <span class="row-num">Step 1</span>
+                    <span class="row-num">01</span>
                     <h3 class="h3">Every channel your customers use</h3>
                     <p>We run and manage the platforms where your customers already spend their time, from Meta lead campaigns to Google search and beyond.</p>
                     <p>The channel mix is tailored to your sector, your area and the jobs you most want to win.</p>
@@ -725,7 +729,7 @@
 
             <div class="row flip">
                 <div class="row-text reveal">
-                    <span class="row-num">Step 2</span>
+                    <span class="row-num">02</span>
                     <h3 class="h3">Landing pages built to convert</h3>
                     <p>We build a dedicated page for every service you sell, written around what makes your business the obvious choice.</p>
                     <ul class="ticks">
@@ -747,7 +751,7 @@
 
             <div class="row">
                 <div class="row-text reveal">
-                    <span class="row-num">Step 3</span>
+                    <span class="row-num">03</span>
                     <h3 class="h3">Lead qualification that filters the time wasters</h3>
                     <p>Short qualifying questions on every landing page mean the enquiries that reach you are from people ready to buy.</p>
                     <ul class="ticks">
@@ -783,7 +787,7 @@
 
             <div class="row flip">
                 <div class="row-text reveal">
-                    <span class="row-num">Step 4</span>
+                    <span class="row-num">04</span>
                     <h3 class="h3">Leads delivered the moment they come in</h3>
                     <p>Every enquiry lands on your phone in real time and gets an automatic reply within 60 seconds, so it's still warm when you call.</p>
                     <ul class="ticks">
@@ -813,7 +817,7 @@
 
             <div class="row">
                 <div class="row-text reveal">
-                    <span class="row-num">Step 5</span>
+                    <span class="row-num">05</span>
                     <h3 class="h3">Continuous optimisation</h3>
                     <p>Your campaigns get daily attention from the people who built them, with every change driven by real results.</p>
                     <ul class="ticks">
