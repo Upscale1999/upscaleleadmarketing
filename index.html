@@ -2636,5 +2636,17 @@
 <script src="/cookie-banner.js" defer></script>
 <script src="/mobile-nav.js" defer></script>
 
+<!-- Live chat (Prospect Connect). Kept as the vendor snippet: createBot waits for DOMContentLoaded, so it can't be loaded later.
+     The chat stays hidden until the cookie banner is answered, so it never covers the Accept and Reject buttons. -->
+<style>
+    #cookie-banner:not(.hidden) ~ #chatbot-iframe-container { visibility: hidden !important; pointer-events: none !important; }
+</style>
+<script type="text/javascript" src="https://platform.osenovo.com/assets/scripts/prospectconnect-integrate-widgets.js"></script>
+<script>
+  createBot({
+    botId: "6abe4d3adf49be58be89ef10"
+    });
+</script>
+
 </body>
 </html>
