@@ -19,6 +19,11 @@
         [['utm_source', 'utmSource'], ['utm_medium', 'utmMedium'], ['utm_campaign', 'utmCampaign'], ['utm_content', 'utmContent'], ['utm_term', 'utmTerm']].forEach(function (k) {
             if (p.get(k[0])) utm[k[1]] = p.get(k[0]);
         });
+        // Calendly's stylesheet only loads alongside the widget, so it never delays the first paint.
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'https://assets.calendly.com/assets/external/widget.css';
+        document.head.appendChild(css);
         var s = document.createElement('script');
         s.src = 'https://assets.calendly.com/assets/external/widget.js';
         s.async = true;

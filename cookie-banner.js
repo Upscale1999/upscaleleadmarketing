@@ -214,11 +214,19 @@
         } catch (e) { /* noop */ }
     }
 
+    // -- Google Analytics 4 conversion events --
+    // gtag is always defined (Consent Mode above), so these send full events after
+    // Accept and anonymous cookieless pings otherwise. Mark "generate_lead" as a
+    // Key event in GA4 (Admin > Events) so it counts as a conversion.
+    function gaEvent(name, params) {
+        try { window.gtag('event', name, params || {}); } catch (e) { /* noop */ }
+    }
+
     function bindConversionEvents() {
         // 1. Any "Book a Discovery Call" CTA: links to /book-a-call, or in-page
         //    [data-book-cta] buttons on landing pages. Once per page load so
         //    pages with several CTAs don't inflate the Lead count.
-        var ctaLeadTracked = false;
+        var ctaLeadTracked = false, ctaGaTracked = false;
         document.addEventListener('click', function (evt) {
             if (ctaLeadTracked) return;
             var el = evt.target;
@@ -227,6 +235,10 @@
                     (el.getAttribute('href') || '').indexOf('/book-a-call') === 0)) {
                     if (window.fbq) ctaLeadTracked = true;
                     trackLead('discovery-call-cta');
+                    if (!ctaGaTracked) {
+                        ctaGaTracked = true;
+                        gaEvent('book_call_click', { link_url: el.getAttribute('href') || '', page_location: window.location.href });
+                    }
                     return;
                 }
                 el = el.parentNode;
@@ -247,6 +259,7 @@
         if (window.location.pathname.indexOf('/contact') === 0 &&
             window.location.search.indexOf('sent=1') !== -1) {
             trackLead('contact-form-success');
+            gaEvent('generate_lead', { lead_source: 'contact_form' });
         }
 
         // 4. Calendly confirmed booking on /book-a-call
@@ -255,11 +268,14 @@
         //    (a stronger signal than Lead — actual booked call, not just click).
         //    We also fire Lead so the existing Custom Conversions still count it.
         window.addEventListener('message', function (e) {
+            if (e.origin !== 'https://calendly.com') return;
             if (!e.data || typeof e.data !== 'object') return;
             if (typeof e.data.event !== 'string') return;
             if (e.data.event.indexOf('calendly.') !== 0) return;
 
             if (e.data.event === 'calendly.event_scheduled') {
+                gaEvent('generate_lead', { lead_source: 'discovery_call_booking' });
+                gaEvent('book_discovery_call', { page_location: window.location.href });
                 if (window.fbq) {
                     try {
                         window.fbq('track', 'Schedule', {
