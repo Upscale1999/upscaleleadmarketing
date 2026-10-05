@@ -1167,3 +1167,4 @@ section[aria-labelledby="clients-h"] + section[style*="padding-top:0"] { padding
 .founder.f1 figcaption { top: 2%; bottom: auto; }
 /* The glow behind the comparison must stay inside the screen on narrower viewports, or phones widen the page by its overhang */
 @media (max-width: 1279px) { .compare::before { right: 0; width: 80%; } }
+.rev-more { text-align: center; margin-top: 18px; font-size: 0.92rem; } .rev-more a { color: var(--accent); font-weight: 600; }
