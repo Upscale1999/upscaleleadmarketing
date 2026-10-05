@@ -199,82 +199,81 @@
         init();
     }
 
-    // -- Meta Pixel conversion events --
-    // Standard events: docs.facebook.com/business/help/402791146561655
-    // Both fire the "Lead" standard event so Meta Ads can optimise on a single
-    // canonical conversion. All calls are guarded by `window.fbq` so nothing
-    // happens for visitors who rejected or ignored the banner.
-    function trackLead(source) {
+    // -- Conversion events (Meta Pixel + GA4) --
+    // Only CONFIRMED leads fire Meta "Lead" / GA4 "generate_lead":
+    //   - a Calendly booking (any page with the widget: /book-a-call, landing pages)
+    //   - a successful contact form submission (/contact?sent=1)
+    // Clicks on "Book a call" buttons and email links are tracked as softer
+    // intent signals, so Meta optimises on real leads rather than button taps.
+    // Meta calls are guarded by `window.fbq` (nothing sent without consent).
+    // gtag is always defined (Consent Mode above): full events after Accept,
+    // anonymous cookieless pings otherwise. In GA4 (Admin > Events) mark
+    // "generate_lead" as a Key event so it counts as a conversion.
+    function metaEvent(name, params, custom) {
         if (!window.fbq) return;
-        try {
-            window.fbq('track', 'Lead', {
-                content_name: source,
-                content_category: 'discovery-call'
-            });
-        } catch (e) { /* noop */ }
+        try { window.fbq(custom ? 'trackCustom' : 'track', name, params || {}); } catch (e) { /* noop */ }
+    }
+    function gaEvent(name, params) {
+        try { window.gtag('event', name, params || {}); } catch (e) { /* noop */ }
+    }
+    function trackLead(source) {
+        metaEvent('Lead', { content_name: source, content_category: 'discovery-call' });
+        gaEvent('generate_lead', { lead_source: source, page_location: window.location.href });
     }
 
     function bindConversionEvents() {
-        // 1. Any "Book a Discovery Call" CTA: links to /book-a-call, or in-page
-        //    [data-book-cta] buttons on landing pages. Once per page load so
-        //    pages with several CTAs don't inflate the Lead count.
-        var ctaLeadTracked = false;
+        // 1. "Book a call" CTA clicks: in-page [data-book-cta] buttons on landing
+        //    pages, or links to /book-a-call. Intent signal only, once per page load.
+        // 2. Email link clicks: Meta "Contact", once per page load.
+        var ctaTracked = false, emailTracked = false;
         document.addEventListener('click', function (evt) {
-            if (ctaLeadTracked) return;
             var el = evt.target;
             while (el && el !== document.body) {
-                if (el.tagName === 'A' && (el.hasAttribute('data-book-cta') ||
-                    (el.getAttribute('href') || '').indexOf('/book-a-call') === 0)) {
-                    if (window.fbq) ctaLeadTracked = true;
-                    trackLead('discovery-call-cta');
+                if (el.tagName === 'A') {
+                    var href = el.getAttribute('href') || '';
+                    if (el.hasAttribute('data-book-cta') || href.indexOf('/book-a-call') === 0) {
+                        if (ctaTracked) return;
+                        ctaTracked = true;
+                        metaEvent('BookCallClick', { content_category: 'discovery-call' }, true);
+                        gaEvent('book_call_click', { link_url: href, page_location: window.location.href });
+                    } else if (href.indexOf('mailto:') === 0) {
+                        if (emailTracked) return;
+                        emailTracked = true;
+                        metaEvent('Contact', { content_name: 'email-click' });
+                        gaEvent('email_click', { page_location: window.location.href });
+                    }
                     return;
                 }
                 el = el.parentNode;
             }
         }, true);
 
-        // 2. Contact form submission (contact.html only, id="contact-form")
+        // 3. Contact form submit: intent signal only. The confirmed Lead fires on
+        //    the success page below, so a single enquiry is never counted twice.
         var form = document.getElementById('contact-form');
         if (form) {
             form.addEventListener('submit', function () {
-                trackLead('contact-form');
+                metaEvent('ContactFormSubmit', { content_category: 'contact-form' }, true);
             });
         }
 
-        // 3. Contact form success page (Formspree redirects to /contact?sent=1)
-        //    Fires "Lead" as the confirmed conversion — the raw submit above
-        //    is fine as a signal, this one is the confirmed successful submission.
+        // 4. Contact form success page (Formspree redirects to /contact?sent=1). Confirmed Lead.
         if (window.location.pathname.indexOf('/contact') === 0 &&
             window.location.search.indexOf('sent=1') !== -1) {
-            trackLead('contact-form-success');
+            trackLead('contact-form');
         }
 
-        // 4. Calendly confirmed booking on /book-a-call
-        //    Calendly's inline widget posts a message when the visitor completes
-        //    the booking flow. We fire the standard Meta Pixel "Schedule" event
-        //    (a stronger signal than Lead — actual booked call, not just click).
-        //    We also fire Lead so the existing Custom Conversions still count it.
+        // 5. Calendly confirmed booking (inline widget posts a message on completion).
+        //    Meta "Schedule" + "Lead", GA4 "generate_lead" + "book_discovery_call".
+        var bookingTracked = false;
         window.addEventListener('message', function (e) {
-            if (!e.data || typeof e.data !== 'object') return;
-            if (typeof e.data.event !== 'string') return;
-            if (e.data.event.indexOf('calendly.') !== 0) return;
-
-            if (e.data.event === 'calendly.event_scheduled') {
-                if (window.fbq) {
-                    try {
-                        window.fbq('track', 'Schedule', {
-                            content_name: 'discovery-call-booked',
-                            content_category: 'discovery-call'
-                        });
-                        // Also fire Lead so it rolls up into the same custom
-                        // conversion the visitor's initial click was optimising for.
-                        window.fbq('track', 'Lead', {
-                            content_name: 'discovery-call-booked',
-                            content_category: 'discovery-call'
-                        });
-                    } catch (err) { /* noop */ }
-                }
-            }
+            if (e.origin !== 'https://calendly.com') return;
+            if (!e.data || e.data.event !== 'calendly.event_scheduled') return;
+            if (bookingTracked) return;
+            bookingTracked = true;
+            metaEvent('Schedule', { content_name: 'discovery-call-booked', content_category: 'discovery-call' });
+            trackLead('discovery-call-booked');
+            gaEvent('book_discovery_call', { page_location: window.location.href });
         }, false);
     }
 
