@@ -59,14 +59,14 @@
     <path d="M 157 106 L 198 58 L 239 106 Z" fill="#ffffff"/>
   </g>
 
-  <!-- Brand wordmark "UpScale" -->
+  <!-- Brand wordmark "Upscale" -->
   <text x="540" y="555"
         text-anchor="middle"
         font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
         font-weight="900"
         font-size="172"
         fill="url(#brandGrad)"
-        letter-spacing="-5">UpScale</text>
+        letter-spacing="-5">Upscale</text>
 
   <!-- Refined divider with center dot -->
   <line x1="360" y1="640" x2="510" y2="640" stroke="#8b5cf6" stroke-width="2" stroke-opacity="0.55" stroke-linecap="round"/>

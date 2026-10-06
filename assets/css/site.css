@@ -1,4 +1,4 @@
-/* UpScale site styles: the design system from /get-more-customers, shared by the main site pages. */
+/* Upscale site styles: the design system from /get-more-customers, shared by the main site pages. */
 /* Fonts, self hosted (latin and latin-ext subsets). Inter is a variable font, so one file covers every weight. */
 @font-face {
   font-family: 'Inter';
@@ -597,7 +597,7 @@ a { color: inherit; }
     .clients .h2 { font-size: 1.95rem; }
 
 
-    /* Comparison: on a phone the UpScale column tells the story on its own */
+    /* Comparison: on a phone the Upscale column tells the story on its own */
     .cmp-them { display: none; }
     .cmp-h { min-height: 0; }
     .cmp-us .cmp-h { padding: 22px; }

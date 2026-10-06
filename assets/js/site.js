@@ -1,4 +1,4 @@
-/* UpScale site behaviour, shared by the main site pages.
+/* Upscale site behaviour, shared by the main site pages.
  * Every feature checks its elements exist first, so pages only get what they use. */
 (function () {
     'use strict';

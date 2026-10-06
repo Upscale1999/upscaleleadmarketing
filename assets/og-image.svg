@@ -33,13 +33,13 @@
         <path d="M 22 26 L 22 37 Q 22 43 29 43 L 35 43 Q 42 43 42 37 L 42 24" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none"/>
         <path d="M 34 25 L 42 16 L 50 25 Z" fill="#ffffff"/>
 
-        <text x="80" y="40" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" letter-spacing="-1" fill="#ffffff">Up<tspan fill="url(#brandGrad)">Scale</tspan></text>
+        <text x="80" y="40" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" letter-spacing="-1" fill="#ffffff">Up<tspan fill="url(#brandGrad)">scale</tspan></text>
     </g>
 
     <!-- Pill tag -->
     <g transform="translate(80, 220)">
         <rect x="0" y="0" rx="22" width="320" height="44" fill="#d946ef" fill-opacity="0.12" stroke="#d946ef" stroke-opacity="0.3"/>
-        <text x="22" y="29" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#d946ef">DONE-FOR-YOU LEAD GENERATION</text>
+        <text x="22" y="29" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#d946ef">DONE FOR YOU LEAD GENERATION</text>
     </g>
 
     <!-- Main headline -->

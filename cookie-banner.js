@@ -1,4 +1,4 @@
-/* UpScale cookie consent — Google Consent Mode v2 + Meta Pixel.
+/* Upscale cookie consent — Google Consent Mode v2 + Meta Pixel.
  *
  * GA4 (gtag.js) loads on every page view in a "denied" state by default, which
  * sends anonymous cookieless pings to Google. Google uses these to model the
