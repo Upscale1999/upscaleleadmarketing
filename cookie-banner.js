@@ -256,11 +256,22 @@
                 metaEvent('ContactFormSubmit', { content_category: 'contact-form' }, true);
             });
         }
+        var calcForm = document.getElementById('calc-form');
+        if (calcForm) {
+            calcForm.addEventListener('submit', function () {
+                metaEvent('ContactFormSubmit', { content_category: 'cost-calculator' }, true);
+            });
+        }
 
         // 4. Contact form success page (Formspree redirects to /contact?sent=1). Confirmed Lead.
         if (window.location.pathname.indexOf('/contact') === 0 &&
             window.location.search.indexOf('sent=1') !== -1) {
             trackLead('contact-form');
+        }
+        // Cost per lead calculator enquiry (Formspree redirects to /cost-per-lead-calculator?sent=1). Confirmed Lead.
+        if (window.location.pathname.indexOf('/cost-per-lead-calculator') === 0 &&
+            window.location.search.indexOf('sent=1') !== -1) {
+            trackLead('cost-calculator');
         }
 
         // 5. Calendly confirmed booking (inline widget posts a message on completion).
