@@ -1301,8 +1301,8 @@
             </div>
             <div class="quiz-gate">
                 <b>Check your clinic is a fit</b>
-                <p>Answer 5 quick questions, then pick a time for your free digital audit. It takes about 30 seconds.</p>
-                <button type="button" class="btn" data-quiz-open>Start the 5 question check <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                <p>Answer 4 quick questions, then pick a time for your free digital audit. It takes about 20 seconds.</p>
+                <button type="button" class="btn" data-quiz-open>Start the 4 question check <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             </div>
             <div class="cal-card">
                 <div class="cal-skeleton" aria-hidden="true"><div class="spinner"></div>Loading available times…</div>
@@ -1442,8 +1442,6 @@
             ['Just me'], ['2 to 5'], ['6 to 10'], ['11 to 25'], ['More than 25']] },
         { key: 'area', q: 'Where is your clinic?', opts: [
             ['England', 'ok'], ['Scotland, Wales or Northern Ireland', 'ok'], ['Outside the UK', 'abroad']] },
-        { key: 'treatment', q: 'Which treatment do you most want to grow?', opts: [
-            ['3D Lift or non surgical facelift'], ['Dermal fillers'], ['Anti wrinkle treatments'], ['Skin boosters'], ['HydraFacial and facials'], ['Laser and IPL'], ['Something else']] },
         { key: 'budget', q: 'Roughly how much do you spend, or plan to spend, on ads each month?', hint: 'Ad spend only, not including any agency fees.', opts: [
             ['Under £500', 'budget'], ['£500 to £1,000', 'ok'], ['£1,000 to £3,000', 'ok'], ['£3,000 plus', 'ok']] }
     ];
@@ -1508,11 +1506,11 @@
             '<div class="quiz-row"><div><label for="qz-name">Your name</label><input id="qz-name" name="name" required minlength="2" autocomplete="name"></div>' +
             '<div><label for="qz-clinic">Clinic name</label><input id="qz-clinic" name="clinic" required minlength="2" autocomplete="organization"></div></div>' +
             '<div class="quiz-row"><div><label for="qz-email">Email</label><input id="qz-email" type="email" name="email" required autocomplete="email"></div>' +
-            '<div><label for="qz-phone">Phone <span>optional</span></label><input id="qz-phone" type="tel" name="phone" autocomplete="tel"></div></div>' +
+            '<div><label for="qz-phone">Phone</label><input id="qz-phone" type="tel" name="phone" required minlength="10" inputmode="tel" autocomplete="tel"></div></div>' +
             '<p class="quiz-note">We’ll only use these details to prepare your audit. <a href="/legal#privacy" target="_blank" rel="noopener">Privacy policy</a></p>' +
             '<button type="submit" class="btn">See available times ' + ARROW + '</button></form>' +
             '<div class="quiz-foot"><button type="button" class="quiz-link" data-back>← Back</button><span></span></div>';
-        ga('aes_quiz_qualified', { treatment: answers.treatment, budget: answers.budget });
+        ga('aes_quiz_qualified', { team_size: answers.team, budget: answers.budget });
         focusTitle();
     }
 
@@ -1523,15 +1521,15 @@
         var data = {
             _subject: 'Aesthetics quiz: qualified clinic', source: 'Aesthetics landing page quiz',
             name: f.name.value.trim(), clinic: f.clinic.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
-            role: answers.role, team_size: answers.team, location: answers.area, treatment: answers.treatment, monthly_ad_budget: answers.budget,
+            role: answers.role, team_size: answers.team, location: answers.area, monthly_ad_budget: answers.budget,
             page: location.origin + location.pathname, _gotcha: f._gotcha.value
         };
         ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (qs.get(k)) data[k] = qs.get(k); });
         var send = fetch(FORM, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).catch(function () { /* still show the calendar */ });
         var wait = new Promise(function (r) { setTimeout(r, 4000); });
         Promise.race([send, wait]).then(function () {
-            meta('QualifiedClinic', { content_category: 'aesthetics-quiz', content_name: answers.treatment, budget: answers.budget });
-            ga('aes_quiz_lead', { treatment: answers.treatment, budget: answers.budget });
+            meta('QualifiedClinic', { content_category: 'aesthetics-quiz', team_size: answers.team, budget: answers.budget });
+            ga('aes_quiz_lead', { team_size: answers.team, budget: answers.budget });
             store('passed');
             window.aesQuizPassed = true;
             root.classList.remove('quiz-locked');
