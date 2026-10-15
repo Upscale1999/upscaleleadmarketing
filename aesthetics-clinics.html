@@ -1438,14 +1438,14 @@
     var STEPS = [
         { key: 'role', q: 'Are you the owner or manager of an aesthetics clinic?', opts: [
             ['Yes, I own a clinic', 'ok'], ['Yes, I manage a clinic', 'ok'], ['I’m an independent practitioner', 'ok'], ['No, I’m looking for a treatment', 'public']] },
+        { key: 'team', q: 'How many people work at your clinic, including you?', opts: [
+            ['Just me'], ['2 to 5'], ['6 to 10'], ['11 to 25'], ['More than 25']] },
         { key: 'area', q: 'Where is your clinic?', opts: [
             ['England', 'ok'], ['Scotland, Wales or Northern Ireland', 'ok'], ['Outside the UK', 'abroad']] },
         { key: 'treatment', q: 'Which treatment do you most want to grow?', opts: [
             ['3D Lift or non surgical facelift'], ['Dermal fillers'], ['Anti wrinkle treatments'], ['Skin boosters'], ['HydraFacial and facials'], ['Laser and IPL'], ['Something else']] },
         { key: 'budget', q: 'Roughly how much do you spend, or plan to spend, on ads each month?', hint: 'Ad spend only, not including any agency fees.', opts: [
-            ['Under £500', 'budget'], ['£500 to £1,000', 'ok'], ['£1,000 to £3,000', 'ok'], ['£3,000 plus', 'ok']] },
-        { key: 'timing', q: 'How soon would you like to start?', opts: [
-            ['As soon as possible'], ['Within the next month'], ['In 1 to 3 months'], ['Just researching for now']] }
+            ['Under £500', 'budget'], ['£500 to £1,000', 'ok'], ['£1,000 to £3,000', 'ok'], ['£3,000 plus', 'ok']] }
     ];
     var NOT_FIT = {
         public: ['This page is for clinic owners', 'We help aesthetics clinics find new patients, so we can’t book treatments here. The best place to book is directly with your local clinic. Thanks for stopping by!'],
@@ -1523,7 +1523,7 @@
         var data = {
             _subject: 'Aesthetics quiz: qualified clinic', source: 'Aesthetics landing page quiz',
             name: f.name.value.trim(), clinic: f.clinic.value.trim(), email: f.email.value.trim(), phone: f.phone.value.trim(),
-            role: answers.role, location: answers.area, treatment: answers.treatment, monthly_ad_budget: answers.budget, timing: answers.timing,
+            role: answers.role, team_size: answers.team, location: answers.area, treatment: answers.treatment, monthly_ad_budget: answers.budget,
             page: location.origin + location.pathname, _gotcha: f._gotcha.value
         };
         ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (qs.get(k)) data[k] = qs.get(k); });
