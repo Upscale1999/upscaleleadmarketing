@@ -1256,7 +1256,12 @@ section[aria-labelledby="clients-h"] + section[style*="padding-top:0"] { padding
 @media (min-width: 960px) { .guide { grid-template-columns: 1.1fr 0.9fr; gap: 56px; } }
 .guide-text .h2 { margin-top: 18px; }
 .guide-text p { margin-top: 14px; }
-.guide-text .ticks { margin-top: 20px; }
+.promises { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 16px; }
+.promises li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+.promises .pi { width: 40px; height: 40px; border-radius: 12px; background: var(--tint-2); display: grid; place-items: center; color: var(--accent); }
+.promises .pi svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.promises b { display: block; color: var(--ink); font-weight: 600; font-size: 1rem; }
+.promises li > span:last-child { font-size: 0.95rem; line-height: 1.5; color: var(--body); }
 .guide-quote { margin: 0; border-radius: 26px; border: 1px solid var(--edge); background: linear-gradient(180deg, #faf8ff, #f2edff); padding: 28px; }
 .guide-quote blockquote { margin: 0; font-family: var(--display); font-weight: 400; color: var(--ink); font-size: 1.28rem; line-height: 1.42; letter-spacing: -0.02em; }
 .guide-quote figcaption { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
@@ -1266,6 +1271,20 @@ section[aria-labelledby="clients-h"] + section[style*="padding-top:0"] { padding
 .guide-proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
 .guide-proof span { font-size: 0.8rem; color: var(--body); line-height: 1.35; }
 .guide-proof b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.6rem; color: var(--ink); letter-spacing: -0.03em; }
+@media (max-width: 759px) {
+    .guide { gap: 20px; }
+    .guide-more { display: none; }
+    .promises { gap: 0; margin-top: 16px; border: 1px solid var(--edge); border-radius: 20px; background: linear-gradient(180deg, #fff, var(--tint)); padding: 4px 16px; }
+    .promises li { padding: 14px 0; }
+    .promises li + li { border-top: 1px solid var(--line); }
+    .guide-quote { padding: 22px 20px; border-radius: 22px; }
+    .guide-quote blockquote { font-size: 1.08rem; line-height: 1.5; }
+    .guide-quote figcaption { margin-top: 16px; }
+    .guide-quote figcaption img { width: 40px; height: 40px; }
+    .guide-proof { margin-top: 18px; padding-top: 16px; gap: 8px; }
+    .guide-proof b { font-size: 1.4rem; }
+    .guide-proof span { font-size: 0.78rem; }
+}
 .vision { position: relative; overflow: hidden; border-radius: 28px; background: var(--dark); color: rgba(255, 255, 255, 0.76); padding: 48px 22px; text-align: center; }
 @media (min-width: 760px) { .vision { padding: 64px 56px; } }
 .vision::before { content: ''; position: absolute; inset: -30% -10% auto; height: 90%; background: radial-gradient(closest-side, rgba(139, 92, 246, 0.42), rgba(217, 70, 239, 0.14) 55%, transparent 80%); pointer-events: none; }
