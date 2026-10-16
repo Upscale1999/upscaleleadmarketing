@@ -510,8 +510,10 @@ a { color: inherit; }
 .cal-alt a { color: var(--accent); font-weight: 600; }
 
 /* Team */
-.team { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px 14px; }
-@media (min-width: 900px) { .team { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
+.team { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 14px; }
+.team > .member { flex: 0 0 calc(50% - 7px); }
+@media (min-width: 900px) { .team { gap: 24px; } .team > .member { flex-basis: calc((100% - 48px) / 3); } }
+@media (min-width: 1200px) { .team > .member { flex-basis: calc((100% - 96px) / 5); } }
 /* Headshots are pre cropped to the same framing (assets/team/*-headshot.webp), so they sit consistently in the circle. */
 .member-photo { display: block; width: calc(100% - 24px); max-width: 184px; height: auto; aspect-ratio: 1; margin: 0 auto; border-radius: 50%; object-fit: cover; background: #eceef2; box-shadow: 0 0 0 6px #fff, 0 0 0 7px var(--line), 0 24px 40px -24px rgba(40, 20, 70, 0.5); transition: transform 0.35s var(--ease); }
 .member:hover .member-photo { transform: translateY(-4px); }
