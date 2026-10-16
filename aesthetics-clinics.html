@@ -722,6 +722,81 @@
         .bg-rt { background: var(--grad); color: #fff; }
         .bg-rt svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
         .reviews-wrap.after-stats { margin-top: 56px; }
+        /* StoryBrand sections */
+        @media (min-width: 980px) { .feat.is-four { grid-template-columns: repeat(4, 1fr); } }
+        .problem-stakes { max-width: 640px; margin: 30px auto 0; text-align: center; font-weight: 600; color: var(--ink); font-size: 1.04rem; }
+        .guide { display: grid; gap: 28px; align-items: center; }
+        @media (min-width: 960px) { .guide { grid-template-columns: 1.1fr 0.9fr; gap: 56px; } }
+        .guide-text .h2 { margin-top: 18px; }
+        .guide-text p { margin-top: 14px; }
+        .promises { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 16px; }
+        .promises li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+        .promises .pi { width: 40px; height: 40px; border-radius: 12px; background: var(--tint-2); display: grid; place-items: center; color: var(--accent); }
+        .promises .pi svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .promises b { display: block; color: var(--ink); font-weight: 600; font-size: 1rem; }
+        .promises li > span:last-child { font-size: 0.95rem; line-height: 1.5; color: var(--body); }
+        .guide-quote { margin: 0; border-radius: 26px; border: 1px solid var(--edge); background: linear-gradient(180deg, #faf8ff, #f2edff); padding: 28px; }
+        .guide-quote blockquote { margin: 0; font-family: var(--display); font-weight: 400; color: var(--ink); font-size: 1.28rem; line-height: 1.42; letter-spacing: -0.02em; }
+        .guide-quote figcaption { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+        .guide-quote figcaption img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+        .guide-quote figcaption b { display: block; color: var(--ink); }
+        .guide-quote figcaption small { color: var(--muted); }
+        .guide-proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+        .guide-proof span { font-size: 0.8rem; color: var(--body); line-height: 1.35; }
+        .guide-proof b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.6rem; color: var(--ink); letter-spacing: -0.03em; }
+        @media (max-width: 759px) {
+            .guide { gap: 20px; }
+            .guide-more { display: none; }
+            .guide-text { text-align: center; }
+            .promises { gap: 0; margin-top: 16px; border: 1px solid var(--edge); border-radius: 20px; background: linear-gradient(180deg, #fff, var(--tint)); padding: 4px 18px; }
+            .promises li { grid-template-columns: 1fr; justify-items: center; gap: 8px; padding: 16px 0; text-align: center; }
+            .promises li + li { border-top: 1px solid var(--line); }
+            .guide-quote { padding: 24px 20px; border-radius: 22px; text-align: center; }
+            .guide-quote blockquote { font-size: 1.08rem; line-height: 1.5; }
+            .guide-quote figcaption { justify-content: center; margin-top: 16px; text-align: left; }
+            .guide-quote figcaption img { width: 40px; height: 40px; }
+            .guide-proof { margin-top: 18px; padding-top: 16px; gap: 8px; }
+            .guide-proof b { font-size: 1.4rem; }
+            .guide-proof span { font-size: 0.78rem; }
+        }
+        .crew { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 14px; max-width: 900px; margin: 0 auto; }
+        .crew > div { flex: 0 0 calc(33.33% - 10px); max-width: 150px; text-align: center; }
+        @media (min-width: 760px) { .crew > div { flex-basis: calc(20% - 12px); } }
+        .crew img { display: block; width: 72px; height: 72px; margin: 0 auto 10px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; box-shadow: 0 10px 24px -14px rgba(76, 29, 149, 0.55); background: #eceef2; }
+        .crew b { display: block; color: var(--ink); font-weight: 600; font-size: 0.98rem; }
+        .crew span { display: block; margin-top: 2px; font-size: 0.82rem; color: var(--accent); font-weight: 600; }
+        .split { display: grid; gap: 16px; margin-top: 36px; }
+        @media (min-width: 900px) { .split { grid-template-columns: 1.35fr 1fr; gap: 20px; } }
+        .split > div { border-radius: 26px; padding: 30px 24px; }
+        @media (min-width: 640px) { .split > div { padding: 34px 32px; } }
+        .split h3 { font-family: var(--display); font-weight: 400; font-size: clamp(1.45rem, 3vw, 1.8rem); letter-spacing: -0.03em; color: var(--ink); }
+        .split-us { border: 1px solid var(--edge); background: linear-gradient(180deg, #fff, var(--tint)); }
+        .split-us .ticks { margin-top: 20px; gap: 12px; }
+        @media (min-width: 640px) { .split-us .ticks { grid-template-columns: 1fr 1fr; column-gap: 20px; } }
+        .split-you { position: relative; overflow: hidden; background: var(--dark); color: rgba(255, 255, 255, 0.78); }
+        .split-you::before { content: ''; position: absolute; top: -40%; right: -30%; width: 90%; height: 120%; background: radial-gradient(closest-side, rgba(139, 92, 246, 0.4), transparent 75%); pointer-events: none; }
+        .split-you > * { position: relative; }
+        .split-you h3 { color: #fff; }
+        .split-you ol { list-style: none; counter-reset: you; margin: 20px 0 0; padding: 0; display: grid; gap: 16px; }
+        .split-you li { counter-increment: you; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; color: #fff; font-weight: 500; line-height: 1.45; }
+        .split-you li::before { content: counter(you); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--grad); color: #fff; font-weight: 700; font-size: 0.9rem; }
+        .split-you p { margin-top: 20px; font-size: 0.95rem; }
+        #expect .feat { margin-top: 20px; }
+        .vision { position: relative; overflow: hidden; border-radius: 28px; background: var(--dark); color: rgba(255, 255, 255, 0.76); padding: 48px 22px; text-align: center; }
+        @media (min-width: 760px) { .vision { padding: 64px 56px; } }
+        .vision::before { content: ''; position: absolute; inset: -30% -10% auto; height: 90%; background: radial-gradient(closest-side, rgba(139, 92, 246, 0.42), rgba(217, 70, 239, 0.14) 55%, transparent 80%); pointer-events: none; }
+        .vision > * { position: relative; }
+        .vision .pill { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); color: #e9d5ff; }
+        .vision .h2 { color: #fff; margin: 18px auto 0; max-width: 20ch; }
+        .vision-lead { margin-top: 14px; font-size: 1.08rem; }
+        .vision-grid { display: grid; gap: 12px; margin-top: 32px; text-align: left; }
+        @media (min-width: 760px) { .vision-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+        .vision-grid > div { border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.05); border-radius: 18px; padding: 20px 22px; }
+        .vision-grid b { display: block; color: #fff; font-size: 1.05rem; font-weight: 600; }
+        .vision-grid p { margin-top: 6px; font-size: 0.95rem; }
+        .vision .btn { margin-top: 32px; }
+        .vision-more { margin-top: 16px; font-size: 0.92rem; }
+        .vision-more a { color: #e9d5ff; }
         /* Qualification quiz */
         .quiz { position: fixed; inset: 0; z-index: 900; display: flex; align-items: center; justify-content: center; padding: 16px; }
         .quiz[hidden] { display: none; }
@@ -806,8 +881,8 @@
 <section class="hero">
     <div class="wrap">
         <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>For aesthetics clinics in England</span>
-        <h1 class="h1">More <span class="grad-text">qualified</span> patients. <span class="blur-word" style="--i:0"><span class="grad-text">Fewer</span></span> <span class="blur-word" style="--i:1">empty</span> <span class="blur-word" style="--i:2">slots.</span></h1>
-        <p class="hero-sub">The system behind Fab Clinic’s £11.34 patient enquiries and 25x return on ad spend. Facebook, Instagram and Google ads, a landing page for every treatment and a reply to every enquiry in under 60 seconds, built for clinics across England.</p>
+        <h1 class="h1">Paying for marketing that <span class="blur-word" style="--i:0"><span class="grad-text">doesn’t</span></span> <span class="blur-word" style="--i:1">fill your</span> <span class="blur-word" style="--i:2">diary?</span></h1>
+        <p class="hero-sub">Quiet weeks, enquiries shared with other clinics and patients who never turn up? You’re not alone, and it can be fixed. We run your Facebook, Instagram and Google ads, so booked consultations come to you and all you do is the treatment.</p>
         <div class="cta-block">
             <a href="#book" id="hero-cta" class="btn btn-wide" data-book-cta>Book your free digital audit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <div class="proof"><span class="stars" aria-hidden="true">★★★★★</span><span>Rated 5.0 on Google</span><span class="sep" aria-hidden="true">·</span><span>Trusted by 27 UK businesses</span></div>
@@ -857,13 +932,136 @@
     </div>
 </section>
 
+<!-- Problem -->
+<section class="section" id="problem">
+    <div class="wrap">
+        <div class="head reveal">
+            <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Sound familiar?</span>
+            <h2 class="h2">Four problems keeping your <span class="grad-text">diary</span> half full</h2>
+            <p>Almost every clinic owner we speak to is facing at least one of these. Many are facing all four.</p>
+        </div>
+        <div class="feat is-four">
+            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></svg><h3>Relying on word of mouth</h3><p>Referrals are great when they come, but you can’t plan around them. One week the diary is full, the next there are gaps you can’t fill.</p></div>
+            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><h3>Enquiries shared with other clinics</h3><p>Treatment directories and lead sites sell the same enquiry to several clinics, so patients shop around on price before you’ve even spoken.</p></div>
+            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Enquiries that go cold</h3><p>Harvard Business Review found businesses that reply within an hour are nearly 7 times more likely to qualify a lead. Many clinics take a day or more to reply.</p></div>
+            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M10 14l4 4M14 14l-4 4"/></svg><h3>Empty slots from no shows</h3><p>Without reminders or deposits, booked consultations don’t always turn up, and every missed slot is income you can’t get back.</p></div>
+        </div>
+        <p class="problem-stakes reveal">Every week this carries on, your diary has gaps and patients book with whichever clinic answered first.</p>
+    </div>
+</section>
+
+<!-- Guide -->
+<section class="section" id="guide" style="padding-top:0">
+    <div class="wrap">
+        <div class="guide reveal">
+            <div class="guide-text">
+                <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>Why we exist</span>
+                <h2 class="h2">We know how <span class="grad-text">frustrating</span> it is</h2>
+                <p>If you’ve paid for ads or lead sites and still had gaps in your diary, you’re not alone.<span class="guide-more"> Before working with us, Fab Clinic relied on word of mouth and the occasional enquiry: packed weeks, then quiet stretches. Now their diary is booked weeks ahead.</span></p>
+                <p>So every clinic campaign we run is built on three promises:</p>
+                <ul class="promises">
+                    <li><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span><b>Patients just for you</b>Every enquiry goes to your clinic and only yours.</span></li>
+                    <li><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>Compliant from day one</b>Every ad is checked against ASA and JCCP rules before it goes live.</span></li>
+                    <li><span class="pi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span><b>Founders on WhatsApp</b>Message the people running your campaigns directly. No tickets, no chatbots.</span></li>
+                </ul>
+            </div>
+            <figure class="guide-quote">
+                <blockquote>“Business owners deserve an agency that’s judged on customers, not clicks. That’s why every lead we bring in is yours alone, qualified and ready to buy.”</blockquote>
+                <figcaption><img src="/assets/team/lewis-headshot.webp" alt="Lewis" width="48" height="48" loading="lazy"><span><b>Lewis</b><small>Co Founder, Upscale</small></span></figcaption>
+                <div class="guide-proof"><span><b>27</b>UK businesses</span><span><b>5.0</b>Google rating</span><span><b>1,483+</b>Leads this year</span></div>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<!-- Clients -->
+<section class="wrap" aria-labelledby="clients-h">
+    <div class="clients reveal">
+        <div class="head">
+            <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Our clients</span>
+            <h2 class="h2" id="clients-h">Some of the businesses we've generated leads for</h2>
+            <p>From clinics and trades to legal firms and motor dealers.</p>
+        </div>
+        <div class="marquee">
+            <div class="track">
+                <div class="ltile"><img class="zoom-lg" src="/assets/clients/fab-clinic.webp" alt="Fab Clinic" loading="lazy"></div>
+                <div class="ltile"><img class="zoom-lg" src="/assets/clients/northern-motor-sales.webp" alt="Northern Motor Group" loading="lazy"></div>
+                <div class="ltile"><img class="zoom-xl" src="/assets/clients/rental-deposit-claim.webp" alt="Rental Deposit Claim Specialists" loading="lazy"></div>
+                <div class="ltile"><img class="zoom-md" src="/assets/clients/tractor-kings.webp" alt="Tractor Kings" loading="lazy"></div>
+                <div class="ltile"><img src="/assets/clients/halewell-clinic.svg" alt="Halewell Clinic" loading="lazy"></div>
+                <div class="ltile"><img src="/assets/clients/ashray-law.png" alt="Ashray Law" loading="lazy"></div>
+                <div class="ltile"><img src="/assets/clients/qwickfix.png" alt="QwickFix" loading="lazy"></div>
+                <div class="ltile"><img class="zoom-md" src="/assets/clients/precise-travel.webp" alt="Precise Travel" loading="lazy"></div>
+            </div>
+            <div class="track" aria-hidden="true">
+                <div class="ltile"><img class="zoom-lg" src="/assets/clients/fab-clinic.webp" alt="" loading="lazy"></div>
+                <div class="ltile"><img class="zoom-lg" src="/assets/clients/northern-motor-sales.webp" alt="" loading="lazy"></div>
+                <div class="ltile"><img class="zoom-xl" src="/assets/clients/rental-deposit-claim.webp" alt="" loading="lazy"></div>
+                <div class="ltile"><img class="zoom-md" src="/assets/clients/tractor-kings.webp" alt="" loading="lazy"></div>
+                <div class="ltile"><img src="/assets/clients/halewell-clinic.svg" alt="" loading="lazy"></div>
+                <div class="ltile"><img src="/assets/clients/ashray-law.png" alt="" loading="lazy"></div>
+                <div class="ltile"><img src="/assets/clients/qwickfix.png" alt="" loading="lazy"></div>
+                <div class="ltile"><img class="zoom-md" src="/assets/clients/precise-travel.webp" alt="" loading="lazy"></div>
+            </div>
+        </div>
+        <div class="marquee is-reverse">
+            <div class="track" aria-hidden="true">
+                <div class="ltile"><img src="/assets/clients/qwickfix.png" alt="" loading="lazy"></div>
+                <div class="ltile"><img class="zoom-md" src="/assets/clients/precise-travel.webp" alt="" loading="lazy"></div>
+                <div class="ltile"><img src="/assets/clients/ashray-law.png" alt="" loading="lazy"></div>
+                <div class="ltile"><img src="/assets/clients/halewell-clinic.svg" alt="" loading="lazy"></div>
+                <div class="ltile"><img class="zoom-md" src="/assets/clients/tractor-kings.webp" alt="" loading="lazy"></div>
+                <div class="ltile"><img class="zoom-xl" src="/assets/clients/rental-deposit-claim.webp" alt="" loading="lazy"></div>
+                <div class="ltile"><img class="zoom-lg" src="/assets/clients/northern-motor-sales.webp" alt="" loading="lazy"></div>
+                <div class="ltile"><img class="zoom-lg" src="/assets/clients/fab-clinic.webp" alt="" loading="lazy"></div>
+            </div>
+            <div class="track" aria-hidden="true">
+                <div class="ltile"><img src="/assets/clients/qwickfix.png" alt="" loading="lazy"></div>
+                <div class="ltile"><img class="zoom-md" src="/assets/clients/precise-travel.webp" alt="" loading="lazy"></div>
+                <div class="ltile"><img src="/assets/clients/ashray-law.png" alt="" loading="lazy"></div>
+                <div class="ltile"><img src="/assets/clients/halewell-clinic.svg" alt="" loading="lazy"></div>
+                <div class="ltile"><img class="zoom-md" src="/assets/clients/tractor-kings.webp" alt="" loading="lazy"></div>
+                <div class="ltile"><img class="zoom-xl" src="/assets/clients/rental-deposit-claim.webp" alt="" loading="lazy"></div>
+                <div class="ltile"><img class="zoom-lg" src="/assets/clients/northern-motor-sales.webp" alt="" loading="lazy"></div>
+                <div class="ltile"><img class="zoom-lg" src="/assets/clients/fab-clinic.webp" alt="" loading="lazy"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats -->
+<section class="section">
+    <div class="wrap">
+        <div class="head reveal">
+            <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>In numbers</span>
+            <h2 class="h2">Upscale in numbers</h2>
+            <p>A founder led team based in Manchester, working with businesses right across the UK.</p>
+        </div>
+        <div class="hq reveal"><div class="hq-faces"><img src="/assets/team/lewis-headshot.webp" alt="Lewis" width="44" height="44" loading="lazy"><img src="/assets/team/sofia-headshot.webp" alt="Sofia" width="44" height="44" loading="lazy"><img src="/assets/team/nikolas-headshot.webp" alt="Nikolas" width="44" height="44" loading="lazy"><img src="/assets/team/modesto-headshot.webp" alt="Modesto" width="44" height="44" loading="lazy"><img src="/assets/team/juan-headshot.webp" alt="Juan" width="44" height="44" loading="lazy"></div><div class="hq-text"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Manchester HQ</b><span>The team behind your ads</span></div></div>
+        <div class="stats">
+            <div class="stat reveal"><div class="stat-num" data-count="1483" data-suffix="+">1,483+</div><div class="stat-label">Leads delivered this year</div></div>
+            <div class="stat reveal"><div class="stat-num" data-count="27">27</div><div class="stat-label">UK businesses served</div></div>
+            <div class="stat reveal"><div class="stat-num" data-count="9">9</div><div class="stat-label">Industries</div></div>
+            <div class="stat reveal"><div class="stat-num" data-count="5" data-decimals="1">5.0</div><div class="stat-label">Google rating</div></div>
+            <div class="stat reveal"><div class="stat-num" data-count="5" data-suffix=" days">5 days</div><div class="stat-label">From call to live campaign</div></div>
+            <div class="stat reveal"><div class="stat-num" data-count="7" data-suffix=" days">7 days</div><div class="stat-label">Average time to first lead</div></div>
+            <div class="stat reveal"><div class="stat-num" data-count="60" data-suffix="s">60s</div><div class="stat-label">Follow up on every enquiry</div></div>
+            <div class="stat reveal"><div class="stat-num" data-count="100" data-suffix="%">100%</div><div class="stat-label">Exclusive leads, never shared</div></div>
+        </div>
+        <div class="cta-block reveal">
+            <a href="#book" class="btn btn-wide" data-book-cta>Book your free digital audit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <div class="proof"><span class="stars" aria-hidden="true">★★★★★</span><span>Trusted by 27 UK businesses</span></div>
+        </div>
+    </div>
+</section>
+
 <!-- How it works -->
 <section class="section" id="how">
     <div class="wrap">
         <div class="head reveal">
-            <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>How it works</span>
+            <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>The answer</span>
             <h2 class="h2">How we fill aesthetics clinic diaries</h2>
-            <p>From your first call to live campaigns in 5 days. We build, run and optimise everything, then send exclusive patient enquiries straight to you.</p>
+            <p>From your first call to live campaigns in 5 days. We build, run and improve everything, then send exclusive patient enquiries straight to you.</p>
         </div>
 
         <div class="rows">
@@ -1013,87 +1211,6 @@
     </div>
 </section>
 
-<!-- Clients -->
-<section class="wrap" aria-labelledby="clients-h">
-    <div class="clients reveal">
-        <div class="head">
-            <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Our clients</span>
-            <h2 class="h2" id="clients-h">Some of the businesses we've generated leads for</h2>
-            <p>From clinics and trades to legal firms and motor dealers.</p>
-        </div>
-        <div class="marquee">
-            <div class="track">
-                <div class="ltile"><img class="zoom-lg" src="/assets/clients/fab-clinic.webp" alt="Fab Clinic" loading="lazy"></div>
-                <div class="ltile"><img class="zoom-lg" src="/assets/clients/northern-motor-sales.webp" alt="Northern Motor Group" loading="lazy"></div>
-                <div class="ltile"><img class="zoom-xl" src="/assets/clients/rental-deposit-claim.webp" alt="Rental Deposit Claim Specialists" loading="lazy"></div>
-                <div class="ltile"><img class="zoom-md" src="/assets/clients/tractor-kings.webp" alt="Tractor Kings" loading="lazy"></div>
-                <div class="ltile"><img src="/assets/clients/halewell-clinic.svg" alt="Halewell Clinic" loading="lazy"></div>
-                <div class="ltile"><img src="/assets/clients/ashray-law.png" alt="Ashray Law" loading="lazy"></div>
-                <div class="ltile"><img src="/assets/clients/qwickfix.png" alt="QwickFix" loading="lazy"></div>
-                <div class="ltile"><img class="zoom-md" src="/assets/clients/precise-travel.webp" alt="Precise Travel" loading="lazy"></div>
-            </div>
-            <div class="track" aria-hidden="true">
-                <div class="ltile"><img class="zoom-lg" src="/assets/clients/fab-clinic.webp" alt="" loading="lazy"></div>
-                <div class="ltile"><img class="zoom-lg" src="/assets/clients/northern-motor-sales.webp" alt="" loading="lazy"></div>
-                <div class="ltile"><img class="zoom-xl" src="/assets/clients/rental-deposit-claim.webp" alt="" loading="lazy"></div>
-                <div class="ltile"><img class="zoom-md" src="/assets/clients/tractor-kings.webp" alt="" loading="lazy"></div>
-                <div class="ltile"><img src="/assets/clients/halewell-clinic.svg" alt="" loading="lazy"></div>
-                <div class="ltile"><img src="/assets/clients/ashray-law.png" alt="" loading="lazy"></div>
-                <div class="ltile"><img src="/assets/clients/qwickfix.png" alt="" loading="lazy"></div>
-                <div class="ltile"><img class="zoom-md" src="/assets/clients/precise-travel.webp" alt="" loading="lazy"></div>
-            </div>
-        </div>
-        <div class="marquee is-reverse">
-            <div class="track" aria-hidden="true">
-                <div class="ltile"><img src="/assets/clients/qwickfix.png" alt="" loading="lazy"></div>
-                <div class="ltile"><img class="zoom-md" src="/assets/clients/precise-travel.webp" alt="" loading="lazy"></div>
-                <div class="ltile"><img src="/assets/clients/ashray-law.png" alt="" loading="lazy"></div>
-                <div class="ltile"><img src="/assets/clients/halewell-clinic.svg" alt="" loading="lazy"></div>
-                <div class="ltile"><img class="zoom-md" src="/assets/clients/tractor-kings.webp" alt="" loading="lazy"></div>
-                <div class="ltile"><img class="zoom-xl" src="/assets/clients/rental-deposit-claim.webp" alt="" loading="lazy"></div>
-                <div class="ltile"><img class="zoom-lg" src="/assets/clients/northern-motor-sales.webp" alt="" loading="lazy"></div>
-                <div class="ltile"><img class="zoom-lg" src="/assets/clients/fab-clinic.webp" alt="" loading="lazy"></div>
-            </div>
-            <div class="track" aria-hidden="true">
-                <div class="ltile"><img src="/assets/clients/qwickfix.png" alt="" loading="lazy"></div>
-                <div class="ltile"><img class="zoom-md" src="/assets/clients/precise-travel.webp" alt="" loading="lazy"></div>
-                <div class="ltile"><img src="/assets/clients/ashray-law.png" alt="" loading="lazy"></div>
-                <div class="ltile"><img src="/assets/clients/halewell-clinic.svg" alt="" loading="lazy"></div>
-                <div class="ltile"><img class="zoom-md" src="/assets/clients/tractor-kings.webp" alt="" loading="lazy"></div>
-                <div class="ltile"><img class="zoom-xl" src="/assets/clients/rental-deposit-claim.webp" alt="" loading="lazy"></div>
-                <div class="ltile"><img class="zoom-lg" src="/assets/clients/northern-motor-sales.webp" alt="" loading="lazy"></div>
-                <div class="ltile"><img class="zoom-lg" src="/assets/clients/fab-clinic.webp" alt="" loading="lazy"></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Stats -->
-<section class="section">
-    <div class="wrap">
-        <div class="head reveal">
-            <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>In numbers</span>
-            <h2 class="h2">Upscale in numbers</h2>
-            <p>A founder led team based in Manchester, working with businesses right across the UK.</p>
-        </div>
-        <div class="hq reveal"><div class="hq-faces"><img src="/assets/team/lewis-headshot.webp" alt="Lewis" width="44" height="44" loading="lazy"><img src="/assets/team/sofia-headshot.webp" alt="Sofia" width="44" height="44" loading="lazy"><img src="/assets/team/nikolas-headshot.webp" alt="Nikolas" width="44" height="44" loading="lazy"><img src="/assets/team/modesto-headshot.webp" alt="Modesto" width="44" height="44" loading="lazy"><img src="/assets/team/juan-headshot.webp" alt="Juan" width="44" height="44" loading="lazy"></div><div class="hq-text"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Manchester HQ</b><span>The team behind your ads</span></div></div>
-        <div class="stats">
-            <div class="stat reveal"><div class="stat-num" data-count="1483" data-suffix="+">1,483+</div><div class="stat-label">Leads delivered this year</div></div>
-            <div class="stat reveal"><div class="stat-num" data-count="27">27</div><div class="stat-label">UK businesses served</div></div>
-            <div class="stat reveal"><div class="stat-num" data-count="9">9</div><div class="stat-label">Industries</div></div>
-            <div class="stat reveal"><div class="stat-num" data-count="5" data-decimals="1">5.0</div><div class="stat-label">Google rating</div></div>
-            <div class="stat reveal"><div class="stat-num" data-count="5" data-suffix=" days">5 days</div><div class="stat-label">From call to live campaign</div></div>
-            <div class="stat reveal"><div class="stat-num" data-count="7" data-suffix=" days">7 days</div><div class="stat-label">Average time to first lead</div></div>
-            <div class="stat reveal"><div class="stat-num" data-count="60" data-suffix="s">60s</div><div class="stat-label">Follow up on every enquiry</div></div>
-            <div class="stat reveal"><div class="stat-num" data-count="100" data-suffix="%">100%</div><div class="stat-label">Exclusive leads, never shared</div></div>
-        </div>
-        <div class="cta-block reveal">
-            <a href="#book" class="btn btn-wide" data-book-cta>Book your free digital audit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <div class="proof"><span class="stars" aria-hidden="true">★★★★★</span><span>Trusted by 27 UK businesses</span></div>
-        </div>
-    </div>
-</section>
-
 <!-- Treatments -->
 <section class="section" id="treatments" style="padding-top:0">
     <div class="wrap">
@@ -1109,6 +1226,119 @@
             <div class="fcard no-ic reveal"><h3>Skin boosters</h3><span class="fval">Average course £300 to £900</span><p>Profhilo, polynucleotides and mesotherapy. Course based, so ideal for repeat visits.</p></div>
             <div class="fcard no-ic reveal"><h3>HydraFacial and medical facials</h3><span class="fval">Average treatment £120 to £250</span><p>Quick decisions and a low barrier, a strong first step into higher value treatments.</p></div>
             <div class="fcard no-ic reveal"><h3>Laser and IPL</h3><span class="fval">Average course £400 to £2,500</span><p>Hair removal, pigmentation and resurfacing. Course based and high repeat.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Compliance -->
+<section class="section" id="compliance" style="padding-top:0">
+    <div class="wrap">
+        <div class="head reveal">
+            <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Compliance</span>
+            <h2 class="h2">Ads that stay on the right side of the rules</h2>
+            <p>Aesthetics advertising in England comes with strict rules. We build them into every campaign, so your ads stay live and your reputation stays intact.</p>
+        </div>
+        <div class="feat">
+            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/></svg><h3>No prescription only medicines</h3><p>Botulinum toxin can’t be advertised to the public, so we promote anti wrinkle consultations instead and never name the product.</p></div>
+            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M14 10h4M14 14h4"/></svg><h3>Over 18s only</h3><p>In England it’s illegal to give anti wrinkle injections or fillers to under 18s, and cosmetic ads can’t be aimed at them. Every campaign targets over 18s and every form confirms age.</p></div>
+            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><h3>Honest claims and imagery</h3><p>No promised outcomes, no edited before and after photos, and patient images only with consent.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Why us -->
+<section class="section" id="why" style="padding-top:0">
+    <div class="wrap">
+        <div class="head reveal">
+            <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>The facts</span>
+            <h2 class="h2">Why clinic owners switch to Upscale</h2>
+            <p>Five differences you'll notice from the agencies and lead brokers you've tried before.</p>
+        </div>
+        <div class="compare reveal">
+            <div class="cmp cmp-them">
+                <div class="cmp-h">Typical agencies and lead brokers</div>
+                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></i><div><b>Shared aggregator leads</b><small>The same enquiry sold to several clinics in your area.</small></div></div>
+                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></i><div><b>Ads that break the rules</b><small>Prescription only medicines named in ads, risking rejected ads and ASA complaints.</small></div></div>
+                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></i><div><b>Slow replies</b><small>Enquiries wait hours for a call back and book somewhere else.</small></div></div>
+                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></i><div><b>Empty consultation slots</b><small>No reminders or deposits, so no shows eat into your diary.</small></div></div>
+                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></i><div><b>Support tickets</b><small>Account managers juggling dozens of clients.</small></div></div>
+            </div>
+            <div class="cmp cmp-us">
+                <div class="cmp-h"><span class="logo"><svg width="32" height="32" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="url(#lg)"/><path d="M 18 22 L 18 33 Q 18 39 25 39 L 31 39 Q 38 39 38 33 L 38 20" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M 30 21 L 38 12 L 46 21 Z" fill="#fff"/></svg><span>Up<b>scale</b></span></span></div>
+                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Patients just for you</b><small>Every enquiry comes from your own campaigns and goes only to your clinic.</small></div></div>
+                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Compliant from day one</b><small>Every ad checked against the ASA CAP Code and JCCP guidance before it goes live.</small></div></div>
+                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Replies in under 60 seconds</b><small>Automatic SMS, WhatsApp and email follow up on every enquiry.</small></div></div>
+                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Fewer no shows</b><small>Reminders at 24 hours and 1 hour, plus deposits where you want them.</small></div></div>
+                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>A direct line to the team</b><small>WhatsApp access to the people actually running your campaigns.</small></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- What to expect -->
+<section class="section" id="expect" style="padding-top:0">
+    <div class="wrap">
+        <div class="head reveal">
+            <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>What to expect</span>
+            <h2 class="h2">A full marketing team, <span class="grad-text">working for your clinic</span></h2>
+            <p>Working with Upscale is like having your own marketing department, without the hiring. We run your Facebook, Instagram and Google ads inside your own accounts, and send you patients who are ready to book.</p>
+        </div>
+        <div class="crew reveal">
+            <div><img src="/assets/team/lewis-headshot.webp" alt="Lewis" width="72" height="72" loading="lazy"><b>Lewis</b><span>Strategy and growth</span></div>
+            <div><img src="/assets/team/sofia-headshot.webp" alt="Sofia" width="72" height="72" loading="lazy"><b>Sofia</b><span>Campaign delivery</span></div>
+            <div><img src="/assets/team/nikolas-headshot.webp" alt="Nikolas" width="72" height="72" loading="lazy"><b>Nikolas</b><span>Ads and creative</span></div>
+            <div><img src="/assets/team/juan-headshot.webp" alt="Juan" width="72" height="72" loading="lazy"><b>Juan</b><span>Google Ads</span></div>
+            <div><img src="/assets/team/modesto-headshot.webp" alt="Modesto" width="72" height="72" loading="lazy"><b>Modesto</b><span>Operations</span></div>
+        </div>
+        <div class="split reveal">
+            <div class="split-us">
+                <h3>We handle everything</h3>
+                <ul class="ticks">
+                    <li>Strategy and campaign planning</li>
+                    <li>Ad accounts set up and run in your name</li>
+                    <li>Facebook, Instagram and Google ads</li>
+                    <li>Treatment creative and copy, checked for compliance</li>
+                    <li>A landing page for every treatment</li>
+                    <li>Tracking that shows which ads bring in patients</li>
+                    <li>Instant replies, reminders and deposits</li>
+                    <li>Your CRM, pipeline and reporting</li>
+                    <li>Testing and improving, every week</li>
+                </ul>
+            </div>
+            <div class="split-you">
+                <h3>You do the treatment</h3>
+                <ol>
+                    <li>New enquiries arrive on your phone, already replied to.</li>
+                    <li>Meet the patient at the consultation they booked.</li>
+                    <li>Do what you do best, and tell us which patients were the best fit so we can find more like them.</li>
+                </ol>
+                <p>That’s it. No campaigns to manage, no agencies to chase.</p>
+            </div>
+        </div>
+        <div class="feat is-four">
+            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.78 7.78 5.5 5.5 0 0 1 7.78-7.78zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg><h3>Your accounts, your data</h3><p>We build and run everything inside your own ad accounts. The accounts, the data and the results always belong to your clinic.</p></div>
+            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><h3>Optimised every week</h3><p>New ads and treatment pages are tested against each other, and your budget moves to whatever brings in the best patients.</p></div>
+            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg><h3>Clear numbers</h3><p>A weekly report and a live dashboard show your enquiries, cost per enquiry and booked consultations, with no jargon.</p></div>
+            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg><h3>Ready to scale</h3><p>Once a treatment campaign is working, we put more behind it, so your growth is built on what’s already proven.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Vision -->
+<section class="section" id="vision" style="padding-top:0">
+    <div class="wrap">
+        <div class="vision reveal">
+            <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>The end result</span>
+            <h2 class="h2">From empty slots to a <span class="grad-text">full diary</span></h2>
+            <p class="vision-lead">Picture your clinic a few months from now.</p>
+            <div class="vision-grid">
+                <div><b>Monday morning</b><p>New enquiries are already on your phone, and every one has been replied to within a minute.</p></div>
+                <div><b>Booked weeks ahead</b><p>Your diary fills with consultations from patients who chose your clinic, not the cheapest offer nearby.</p></div>
+                <div><b>Patients who come back</b><p>Reminders cut no shows, and reactivation brings past patients back for their next treatment.</p></div>
+                <div><b>Numbers you can plan around</b><p>You know what each new patient costs, so you can plan staff, stock and treatments with confidence.</p></div>
+            </div>
+            <a href="#book" class="btn" data-book-cta>Book your free digital audit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <p class="vision-more"><a href="#results">See how Fab Clinic did it</a></p>
         </div>
     </div>
 </section>
@@ -1161,51 +1391,6 @@
                     <figcaption class="rev-who"><span class="av" aria-hidden="true">PT</span><span><b>Precise Travel</b><small>Verified Google review</small></span></figcaption>
                 </figure>
             </div>
-        </div>
-    </div>
-</section>
-
-<!-- Why us -->
-<section class="section" id="why" style="padding-top:0">
-    <div class="wrap">
-        <div class="head reveal">
-            <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>The facts</span>
-            <h2 class="h2">Why clinic owners switch to Upscale</h2>
-            <p>Five differences you'll notice from the agencies and lead brokers you've tried before.</p>
-        </div>
-        <div class="compare reveal">
-            <div class="cmp cmp-them">
-                <div class="cmp-h">Typical agencies and lead brokers</div>
-                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></i><div><b>Shared aggregator leads</b><small>The same enquiry sold to several clinics in your area.</small></div></div>
-                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></i><div><b>Ads that break the rules</b><small>Prescription only medicines named in ads, risking rejected ads and ASA complaints.</small></div></div>
-                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></i><div><b>Slow replies</b><small>Enquiries wait hours for a call back and book somewhere else.</small></div></div>
-                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></i><div><b>Empty consultation slots</b><small>No reminders or deposits, so no shows eat into your diary.</small></div></div>
-                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></i><div><b>Support tickets</b><small>Account managers juggling dozens of clients.</small></div></div>
-            </div>
-            <div class="cmp cmp-us">
-                <div class="cmp-h"><span class="logo"><svg width="32" height="32" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="url(#lg)"/><path d="M 18 22 L 18 33 Q 18 39 25 39 L 31 39 Q 38 39 38 33 L 38 20" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M 30 21 L 38 12 L 46 21 Z" fill="#fff"/></svg><span>Up<b>scale</b></span></span></div>
-                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Patients just for you</b><small>Every enquiry comes from your own campaigns and goes only to your clinic.</small></div></div>
-                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Compliant from day one</b><small>Every ad checked against the ASA CAP Code and JCCP guidance before it goes live.</small></div></div>
-                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Replies in under 60 seconds</b><small>Automatic SMS, WhatsApp and email follow up on every enquiry.</small></div></div>
-                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>Fewer no shows</b><small>Reminders at 24 hours and 1 hour, plus deposits where you want them.</small></div></div>
-                <div class="cmp-row"><i><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><div><b>A direct line to the team</b><small>WhatsApp access to the people actually running your campaigns.</small></div></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Compliance -->
-<section class="section" id="compliance" style="padding-top:0">
-    <div class="wrap">
-        <div class="head reveal">
-            <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>Compliance</span>
-            <h2 class="h2">Ads that stay on the right side of the rules</h2>
-            <p>Aesthetics advertising in England comes with strict rules. We build them into every campaign, so your ads stay live and your reputation stays intact.</p>
-        </div>
-        <div class="feat">
-            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/></svg><h3>No prescription only medicines</h3><p>Botulinum toxin can’t be advertised to the public, so we promote anti wrinkle consultations instead and never name the product.</p></div>
-            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M14 10h4M14 14h4"/></svg><h3>Over 18s only</h3><p>In England it’s illegal to give anti wrinkle injections or fillers to under 18s, and cosmetic ads can’t be aimed at them. Every campaign targets over 18s and every form confirms age.</p></div>
-            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><h3>Honest claims and imagery</h3><p>No promised outcomes, no edited before and after photos, and patient images only with consent.</p></div>
         </div>
     </div>
 </section>
@@ -1268,28 +1453,6 @@
                 <h3>A direct line to the team</h3>
                 <p>WhatsApp the people running your campaigns. No tickets, no call centres.</p>
             </div>
-        </div>
-    </div>
-</section>
-
-<!-- What's included -->
-<section class="section" style="padding-top:0">
-    <div class="wrap">
-        <div class="head reveal">
-            <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.9 5.8H20l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8L4 8.8h6.1z"/></svg>What's included</span>
-            <h2 class="h2">Everything your clinic needs to grow, handled for you</h2>
-            <p>Ads, treatment pages, follow up, reminders and reporting, all run by one founder led team.</p>
-        </div>
-        <div class="feat">
-            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg><h3>Meta Ads</h3><p>Facebook and Instagram campaigns for each of your flagship treatments.</p></div>
-            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><h3>Google Ads</h3><p>Search campaigns that catch people looking for a clinic near them.</p></div>
-            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8M8 16h5"/></svg><h3>Treatment landing pages</h3><p>A dedicated, mobile first page for every treatment you want to sell.</p></div>
-            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><h3>Pre qualification</h3><p>Treatment, timing, budget and age confirmed before the consultation.</p></div>
-            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg><h3>Instant follow up</h3><p>SMS, WhatsApp and email replies in under 60 seconds, automatically.</p></div>
-            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg><h3>Online booking and deposits</h3><p>Consultations booked straight into your diary, with deposits where you want them.</p></div>
-            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg><h3>No show reminders</h3><p>Automatic SMS and email reminders 24 hours and 1 hour before.</p></div>
-            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg><h3>Patient reactivation</h3><p>Campaigns that bring past patients back for their next treatment.</p></div>
-            <div class="fcard reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><h3>CRM and weekly reporting</h3><p>Every enquiry and booking in one place, with clear weekly reports.</p></div>
         </div>
     </div>
 </section>
@@ -1382,6 +1545,10 @@
             <details>
                 <summary>Do you work with clinics anywhere in England?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
                 <p>Yes. We’re based in Manchester and work with clinics across England. Each campaign is geofenced to your own catchment, usually 5 to 15 miles around the clinic, and clinics with more than one site get a campaign for each.</p>
+            </details>
+            <details>
+                <summary>Who owns the ad accounts?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+                <p>You do. We set up and run everything inside your own ad accounts, so the accounts, the data and the results stay with your clinic.</p>
             </details>
             <details>
                 <summary>Are the enquiries shared with other clinics?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
