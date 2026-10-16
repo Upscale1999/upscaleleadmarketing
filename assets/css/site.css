@@ -1248,3 +1248,40 @@ section[aria-labelledby="clients-h"] + section[style*="padding-top:0"] { padding
 .calc-teaser-stats b { display: block; margin-top: 4px; color: #fff; font-size: 1.15rem; font-weight: 600; }
 .calc-teaser-stats .is-key b { font-family: var(--display); font-weight: 400; font-size: 2rem; letter-spacing: -0.04em; display: inline; }
 .calc-teaser-stats .is-key span { margin-left: 8px; font-size: 0.9rem; }
+
+/* StoryBrand homepage (test): problem, guide and end result sections */
+@media (min-width: 980px) { .feat.is-four { grid-template-columns: repeat(4, 1fr); } }
+.problem-stakes { max-width: 640px; margin: 30px auto 0; text-align: center; font-weight: 600; color: var(--ink); font-size: 1.04rem; }
+.guide { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 960px) { .guide { grid-template-columns: 1.1fr 0.9fr; gap: 56px; } }
+.guide-text .h2 { margin-top: 18px; }
+.guide-text p { margin-top: 14px; }
+.guide-text .ticks { margin-top: 20px; }
+.guide-quote { margin: 0; border-radius: 26px; border: 1px solid var(--edge); background: linear-gradient(180deg, #faf8ff, #f2edff); padding: 28px; }
+.guide-quote blockquote { margin: 0; font-family: var(--display); font-weight: 400; color: var(--ink); font-size: 1.28rem; line-height: 1.42; letter-spacing: -0.02em; }
+.guide-quote figcaption { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+.guide-quote figcaption img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.guide-quote figcaption b { display: block; color: var(--ink); }
+.guide-quote figcaption small { color: var(--muted); }
+.guide-proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+.guide-proof span { font-size: 0.8rem; color: var(--body); line-height: 1.35; }
+.guide-proof b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.6rem; color: var(--ink); letter-spacing: -0.03em; }
+.vision { position: relative; overflow: hidden; border-radius: 28px; background: var(--dark); color: rgba(255, 255, 255, 0.76); padding: 48px 22px; text-align: center; }
+@media (min-width: 760px) { .vision { padding: 64px 56px; } }
+.vision::before { content: ''; position: absolute; inset: -30% -10% auto; height: 90%; background: radial-gradient(closest-side, rgba(139, 92, 246, 0.42), rgba(217, 70, 239, 0.14) 55%, transparent 80%); pointer-events: none; }
+.vision > * { position: relative; }
+.vision .pill { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); color: #e9d5ff; }
+.vision .h2 { color: #fff; margin: 18px auto 0; max-width: 20ch; }
+.vision-lead { margin-top: 14px; font-size: 1.08rem; }
+.vision-grid { display: grid; gap: 12px; margin-top: 32px; text-align: left; }
+@media (min-width: 760px) { .vision-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+.vision-grid > div { border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.05); border-radius: 18px; padding: 20px 22px; }
+.vision-grid b { display: block; color: #fff; font-size: 1.05rem; font-weight: 600; }
+.vision-grid p { margin-top: 6px; font-size: 0.95rem; }
+.vision-proof { display: grid; gap: 12px; margin-top: 16px; }
+@media (min-width: 760px) { .vision-proof { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+.vision-proof a { display: block; text-align: left; text-decoration: none; border-radius: 18px; padding: 20px 22px; background: rgba(139, 92, 246, 0.18); border: 1px solid rgba(196, 181, 253, 0.4); color: rgba(255, 255, 255, 0.84); transition: background 0.2s; }
+.vision-proof a:hover { background: rgba(139, 92, 246, 0.28); }
+.vision-proof b { display: block; font-family: var(--display); font-weight: 400; font-size: 2rem; color: #fff; letter-spacing: -0.04em; }
+.vision-proof span { font-size: 0.9rem; }
+.vision .btn { margin-top: 32px; }
