@@ -844,6 +844,31 @@
         @keyframes quizIn { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
         @keyframes quizFade { from { opacity: 0; } }
         @media (prefers-reduced-motion: reduce) { .quiz-card, .quiz-backdrop { animation: none; } .quiz-prog i { transition: none; } }
+        /* How it works: summary band and panel */
+        .how-steps { list-style: none; max-width: 760px; margin: 0 auto; padding: 0; display: grid; gap: 10px; }
+        .how-steps button { width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 16px; text-align: left; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 16px; cursor: pointer; transition: border-color 0.2s, transform 0.2s var(--ease), box-shadow 0.2s; }
+        .how-steps button:hover { border-color: var(--edge); transform: translateY(-1px); box-shadow: 0 14px 30px -20px rgba(76, 29, 149, 0.45); }
+        .how-steps b { flex: 1; font-size: 1rem; font-weight: 600; line-height: 1.35; }
+        .how-steps svg { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .how-n { width: 36px; height: 36px; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px; background: var(--tint-2); color: var(--accent); font-size: 0.85rem; font-weight: 700; }
+        .btn.btn-soft { background: #fff; color: var(--accent); border: 1px solid var(--edge); box-shadow: none; cursor: pointer; font-family: var(--sans); }
+        .btn.btn-soft:hover { box-shadow: 0 14px 30px -18px rgba(124, 58, 237, 0.5); }
+        .how-modal { position: fixed; inset: 0; z-index: 850; display: flex; align-items: center; justify-content: center; padding: 24px; }
+        .how-modal[hidden] { display: none; }
+        .how-backdrop { position: absolute; inset: 0; background: rgba(15, 11, 20, 0.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: quizFade 0.3s var(--ease); }
+        .how-card { position: relative; width: 100%; max-width: 1120px; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; background: #fff; border-radius: 28px; box-shadow: 0 40px 90px -30px rgba(40, 20, 70, 0.6); animation: quizIn 0.35s var(--ease); }
+        .how-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px 12px 24px; background: rgba(255, 255, 255, 0.95); border-bottom: 1px solid var(--line); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+        .how-inner { padding: 40px 48px 48px; }
+        .how-inner .head { margin-bottom: 48px; }
+        .how-inner h2:focus { outline: none; }
+        html.how-open { overflow: hidden; }
+        @media (max-width: 599px) {
+            .how-modal { padding: 0; align-items: flex-end; }
+            .how-card { max-height: 94%; border-radius: 24px 24px 0 0; }
+            .how-top { padding-left: 20px; }
+            .how-inner { padding: 24px 20px calc(32px + env(safe-area-inset-bottom, 0px)); }
+            .how-inner .head { margin-bottom: 32px; }
+        }
     </style>
 </head>
 <body>
@@ -865,7 +890,7 @@
             <span>Up<b>scale</b></span>
         </div>
         <nav class="nav-links" aria-label="Page sections">
-            <a href="#how">How it works</a>
+            <a href="#how" data-how-open>How it works</a>
             <a href="#treatments">Treatments</a>
             <a href="#results">Results</a>
             <a href="#compliance">Compliance</a>
@@ -1059,7 +1084,7 @@
     </div>
 </section>
 
-<!-- How it works -->
+<!-- How it works (summary; the full steps open in a panel) -->
 <section class="section" id="how">
     <div class="wrap">
         <div class="head reveal">
@@ -1067,150 +1092,15 @@
             <h2 class="h2">How we fill aesthetics clinic diaries</h2>
             <p>From your first call to live campaigns in 5 days. We build, run and improve everything, then send exclusive patient enquiries straight to you.</p>
         </div>
-
-        <div class="rows">
-            <div class="row">
-                <div class="row-text reveal">
-                    <span class="row-num">01</span>
-                    <h3 class="h3">Ads that reach the right people near your clinic</h3>
-                    <p>Treatment specific campaigns on Facebook and Instagram, with Google Search catching people already looking for a clinic near them.</p>
-                    <p>Every campaign is geofenced to your catchment, usually 5 to 15 miles around the clinic.</p>
-                    <ul class="ticks">
-                        <li>Separate ad sets for each of your flagship treatments.</li>
-                        <li>Lookalike audiences built from your existing patients.</li>
-                        <li>Retargeting for people who looked but didn’t book.</li>
-                    </ul>
-                </div>
-                <div class="row-media reveal">
-                    <div class="panel">
-                        <div class="tiles">
-                            <div class="tile"><span class="logo-sq bg-fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></span><b>Facebook Ads</b><small>Treatment specific lead campaigns</small></div>
-                            <div class="tile"><span class="logo-sq bg-ig"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.849.07 3.259.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.849.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></span><b>Instagram Ads</b><small>Reels and Stories that show your work</small></div>
-                            <div class="tile"><span class="logo-sq bg-g"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></span><b>Google Search</b><small>People searching for treatments near them</small></div>
-                            <div class="tile"><span class="logo-sq bg-yt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span><b>YouTube</b><small>Video that builds trust before a consultation</small></div>
-                            <div class="tile"><span class="logo-sq bg-tt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg></span><b>TikTok</b><small>Short form content, shown to over 18s only</small></div>
-                            <div class="tile"><span class="logo-sq bg-rt"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><b>Retargeting</b><small>Bring back people who looked but didn’t book</small></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row flip">
-                <div class="row-text reveal">
-                    <span class="row-num">02</span>
-                    <h3 class="h3">A landing page for every treatment</h3>
-                    <p>Each flagship treatment gets its own page, so someone who clicks a lip filler ad lands on a lip filler page.</p>
-                    <ul class="ticks">
-                        <li>Transparent pricing and practitioner credentials: GMC, NMC, JCCP or Save Face.</li>
-                        <li>Before and after images only where consented and unedited.</li>
-                        <li>Fast, mobile first pages with one tap booking.</li>
-                    </ul>
-                </div>
-                <div class="row-media reveal">
-                    <div class="panel">
-                        <div class="lps" aria-hidden="true">
-                            <div class="lp"><div class="lp-bar"><i></i><i></i><i></i></div><div class="lp-hero h-aes"><small>3D Lift</small><b>Lift and tighten, no surgery</b><span>Book a consultation</span></div><div class="lp-body"><div class="lp-line"></div><div class="lp-line" style="width:70%"></div><div class="lp-cards"><i></i><i></i><i></i></div><div class="lp-form"><i></i><i></i><i></i></div></div></div>
-                            <div class="lp"><div class="lp-bar"><i></i><i></i><i></i></div><div class="lp-hero h-plum"><small>Lip filler</small><b>Natural looking lips</b><span>Check availability</span></div><div class="lp-body"><div class="lp-line"></div><div class="lp-line" style="width:80%"></div><div class="lp-cards"><i></i><i></i><i></i></div><div class="lp-line" style="width:60%"></div><div class="lp-form"><i></i><i></i><i></i></div></div></div>
-                            <div class="lp"><div class="lp-bar"><i></i><i></i><i></i></div><div class="lp-hero h-sol"><small>Skin boosters</small><b>Hydrated, glowing skin</b><span>Book a consultation</span></div><div class="lp-body"><div class="lp-line"></div><div class="lp-line" style="width:65%"></div><div class="lp-cards"><i></i><i></i><i></i></div><div class="lp-form"><i></i><i></i><i></i></div></div></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="row-text reveal">
-                    <span class="row-num">03</span>
-                    <h3 class="h3">Consultations that are qualified before they’re booked</h3>
-                    <p>Short questions on every page mean your team knows the treatment, timing and budget before the consultation starts.</p>
-                    <ul class="ticks">
-                        <li>Treatment interest, budget range and timing captured upfront.</li>
-                        <li>Age confirmed, so every enquiry is from an over 18.</li>
-                        <li>Answers feed back into targeting, so quality keeps improving.</li>
-                    </ul>
-                </div>
-                <div class="row-media reveal">
-                    <div class="panel">
-                        <div class="qual" aria-hidden="true">
-                            <div class="q-card">
-                                <div class="q-step"><span>Step 1 of 4</span><span>25%</span></div>
-                                <div class="q-prog"><i style="width:25%"></i></div>
-                                <b>Which treatment are you interested in?</b>
-                                <div class="q-opts">
-                                    <span class="q-opt"><i></i>3D Lift</span>
-                                    <span class="q-opt on"><i></i>Lip filler</span>
-                                    <span class="q-opt"><i></i>Skin boosters</span>
-                                    <span class="q-opt"><i></i>Anti wrinkle consultation</span>
-                                </div>
-                                <div class="q-next"><span>Next</span></div>
-                            </div>
-                            <div class="q-mini">
-                                <span><em>Timing:</em> Within a month</span>
-                                <span><em>Postcode:</em> SK9</span>
-                                <span><em>Over 18:</em> Yes</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row flip">
-                <div class="row-text reveal">
-                    <span class="row-num">04</span>
-                    <h3 class="h3">Every enquiry answered in under 60 seconds</h3>
-                    <p>Many clinics take hours to reply. Yours replies by text, WhatsApp and email within a minute, with a link to book the next free slot.</p>
-                    <ul class="ticks">
-                        <li>Instant alerts to you by SMS and email.</li>
-                        <li>Automatic SMS, WhatsApp and email replies.</li>
-                        <li>Every enquiry, message and booking in your own CRM.</li>
-                    </ul>
-                </div>
-                <div class="row-media reveal">
-                    <div class="panel">
-                        <div class="phone-wrap" aria-hidden="true">
-                            <div class="phone"><div class="screen">
-                                <span class="notch"></span>
-                                <div class="lock-time">9:41</div>
-                                <div class="lock-date" id="lock-date">Tuesday 29 September</div>
-                                <div class="notes">
-                                    <div class="note"><i><svg viewBox="0 0 24 24"><path d="M12 2 4 7v10l8 5 8-5V7z"/></svg></i><div><b>New lead <span>now</span></b><small>Lip filler consultation in Didsbury.</small></div></div>
-                                    <div class="note"><i><svg viewBox="0 0 24 24"><path d="M12 2 4 7v10l8 5 8-5V7z"/></svg></i><div><b>New lead <span>4m</span></b><small>3D Lift enquiry in Altrincham.</small></div></div>
-                                    <div class="note"><i><svg viewBox="0 0 24 24"><path d="M12 2 4 7v10l8 5 8-5V7z"/></svg></i><div><b>Consultation booked <span>12m</span></b><small>Thursday 4pm, deposit paid.</small></div></div>
-                                    <div class="note"><i><svg viewBox="0 0 24 24"><path d="M12 2 4 7v10l8 5 8-5V7z"/></svg></i><div><b>New lead <span>25m</span></b><small>Skin booster course in Harrogate.</small></div></div>
-                                </div>
-                            </div></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="row-text reveal">
-                    <span class="row-num">05</span>
-                    <h3 class="h3">Fewer no shows, more repeat patients</h3>
-                    <p>A booked consultation only counts if the patient turns up. Reminders and deposits protect your diary, and reactivation brings past patients back.</p>
-                    <ul class="ticks">
-                        <li>SMS and email reminders 24 hours and 1 hour before.</li>
-                        <li>Deposits taken on higher value consultations.</li>
-                        <li>Reactivation campaigns for past patients and seasonal offers.</li>
-                    </ul>
-                </div>
-                <div class="row-media reveal">
-                    <div class="panel">
-                        <div class="bubbles" aria-hidden="true" style="margin:0 auto">
-                            <div class="bub bub-out">Hi Sarah, a reminder that your 3D Lift consultation is tomorrow at 4pm. Reply YES to confirm.</div>
-                            <span class="bub-meta"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Sent automatically 24 hours before</span>
-                            <div class="bub bub-in">YES, see you then!</div>
-                            <div class="bub bub-out">See you in an hour, Sarah. Just reply if you’re running late.</div>
-                            <span class="bub-meta"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Sent automatically 1 hour before</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+        <ol class="how-steps reveal">
+            <li><button type="button" data-how-open="1"><span class="how-n">01</span><b>Ads that reach the right people near your clinic</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li>
+            <li><button type="button" data-how-open="2"><span class="how-n">02</span><b>A landing page for every treatment</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li>
+            <li><button type="button" data-how-open="3"><span class="how-n">03</span><b>Consultations that are qualified before they’re booked</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li>
+            <li><button type="button" data-how-open="4"><span class="how-n">04</span><b>Every enquiry answered in under 60 seconds</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li>
+            <li><button type="button" data-how-open="5"><span class="how-n">05</span><b>Fewer no shows, more repeat patients</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></li>
+        </ol>
         <div class="cta-block reveal">
-            <a href="#book" class="btn btn-wide" data-book-cta>Book your free digital audit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <div class="proof"><span class="stars" aria-hidden="true">★★★★★</span><span>Rated 5.0 on Google by UK business owners</span></div>
+            <button type="button" class="btn btn-soft" data-how-open>See how it works <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
     </div>
 </section>
@@ -1607,6 +1497,162 @@
     </div>
 </div>
 
+<div class="how-modal" id="how-modal" hidden>
+    <div class="how-backdrop" data-how-close></div>
+    <div class="how-card" role="dialog" aria-modal="true" aria-labelledby="how-title">
+        <div class="how-top"><span>How it works</span><button type="button" class="quiz-close" data-how-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <div class="how-inner">
+            <div class="head">
+                <h2 class="h2" id="how-title" tabindex="-1">How we fill aesthetics clinic diaries</h2>
+                <p>From your first call to live campaigns in 5 days. We build, run and improve everything, then send exclusive patient enquiries straight to you.</p>
+            </div>
+            <div class="rows">
+            <div id="how-step-1" class="row">
+                <div class="row-text">
+                    <span class="row-num">01</span>
+                    <h3 class="h3">Ads that reach the right people near your clinic</h3>
+                    <p>Treatment specific campaigns on Facebook and Instagram, with Google Search catching people already looking for a clinic near them.</p>
+                    <p>Every campaign is geofenced to your catchment, usually 5 to 15 miles around the clinic.</p>
+                    <ul class="ticks">
+                        <li>Separate ad sets for each of your flagship treatments.</li>
+                        <li>Lookalike audiences built from your existing patients.</li>
+                        <li>Retargeting for people who looked but didn’t book.</li>
+                    </ul>
+                </div>
+                <div class="row-media">
+                    <div class="panel">
+                        <div class="tiles">
+                            <div class="tile"><span class="logo-sq bg-fb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></span><b>Facebook Ads</b><small>Treatment specific lead campaigns</small></div>
+                            <div class="tile"><span class="logo-sq bg-ig"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.849.07 3.259.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.849.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></span><b>Instagram Ads</b><small>Reels and Stories that show your work</small></div>
+                            <div class="tile"><span class="logo-sq bg-g"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg></span><b>Google Search</b><small>People searching for treatments near them</small></div>
+                            <div class="tile"><span class="logo-sq bg-yt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span><b>YouTube</b><small>Video that builds trust before a consultation</small></div>
+                            <div class="tile"><span class="logo-sq bg-tt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.84-.1z"/></svg></span><b>TikTok</b><small>Short form content, shown to over 18s only</small></div>
+                            <div class="tile"><span class="logo-sq bg-rt"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><b>Retargeting</b><small>Bring back people who looked but didn’t book</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="how-step-2" class="row flip">
+                <div class="row-text">
+                    <span class="row-num">02</span>
+                    <h3 class="h3">A landing page for every treatment</h3>
+                    <p>Each flagship treatment gets its own page, so someone who clicks a lip filler ad lands on a lip filler page.</p>
+                    <ul class="ticks">
+                        <li>Transparent pricing and practitioner credentials: GMC, NMC, JCCP or Save Face.</li>
+                        <li>Before and after images only where consented and unedited.</li>
+                        <li>Fast, mobile first pages with one tap booking.</li>
+                    </ul>
+                </div>
+                <div class="row-media">
+                    <div class="panel">
+                        <div class="lps" aria-hidden="true">
+                            <div class="lp"><div class="lp-bar"><i></i><i></i><i></i></div><div class="lp-hero h-aes"><small>3D Lift</small><b>Lift and tighten, no surgery</b><span>Book a consultation</span></div><div class="lp-body"><div class="lp-line"></div><div class="lp-line" style="width:70%"></div><div class="lp-cards"><i></i><i></i><i></i></div><div class="lp-form"><i></i><i></i><i></i></div></div></div>
+                            <div class="lp"><div class="lp-bar"><i></i><i></i><i></i></div><div class="lp-hero h-plum"><small>Lip filler</small><b>Natural looking lips</b><span>Check availability</span></div><div class="lp-body"><div class="lp-line"></div><div class="lp-line" style="width:80%"></div><div class="lp-cards"><i></i><i></i><i></i></div><div class="lp-line" style="width:60%"></div><div class="lp-form"><i></i><i></i><i></i></div></div></div>
+                            <div class="lp"><div class="lp-bar"><i></i><i></i><i></i></div><div class="lp-hero h-sol"><small>Skin boosters</small><b>Hydrated, glowing skin</b><span>Book a consultation</span></div><div class="lp-body"><div class="lp-line"></div><div class="lp-line" style="width:65%"></div><div class="lp-cards"><i></i><i></i><i></i></div><div class="lp-form"><i></i><i></i><i></i></div></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="how-step-3" class="row">
+                <div class="row-text">
+                    <span class="row-num">03</span>
+                    <h3 class="h3">Consultations that are qualified before they’re booked</h3>
+                    <p>Short questions on every page mean your team knows the treatment, timing and budget before the consultation starts.</p>
+                    <ul class="ticks">
+                        <li>Treatment interest, budget range and timing captured upfront.</li>
+                        <li>Age confirmed, so every enquiry is from an over 18.</li>
+                        <li>Answers feed back into targeting, so quality keeps improving.</li>
+                    </ul>
+                </div>
+                <div class="row-media">
+                    <div class="panel">
+                        <div class="qual" aria-hidden="true">
+                            <div class="q-card">
+                                <div class="q-step"><span>Step 1 of 4</span><span>25%</span></div>
+                                <div class="q-prog"><i style="width:25%"></i></div>
+                                <b>Which treatment are you interested in?</b>
+                                <div class="q-opts">
+                                    <span class="q-opt"><i></i>3D Lift</span>
+                                    <span class="q-opt on"><i></i>Lip filler</span>
+                                    <span class="q-opt"><i></i>Skin boosters</span>
+                                    <span class="q-opt"><i></i>Anti wrinkle consultation</span>
+                                </div>
+                                <div class="q-next"><span>Next</span></div>
+                            </div>
+                            <div class="q-mini">
+                                <span><em>Timing:</em> Within a month</span>
+                                <span><em>Postcode:</em> SK9</span>
+                                <span><em>Over 18:</em> Yes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="how-step-4" class="row flip">
+                <div class="row-text">
+                    <span class="row-num">04</span>
+                    <h3 class="h3">Every enquiry answered in under 60 seconds</h3>
+                    <p>Many clinics take hours to reply. Yours replies by text, WhatsApp and email within a minute, with a link to book the next free slot.</p>
+                    <ul class="ticks">
+                        <li>Instant alerts to you by SMS and email.</li>
+                        <li>Automatic SMS, WhatsApp and email replies.</li>
+                        <li>Every enquiry, message and booking in your own CRM.</li>
+                    </ul>
+                </div>
+                <div class="row-media">
+                    <div class="panel">
+                        <div class="phone-wrap" aria-hidden="true">
+                            <div class="phone"><div class="screen">
+                                <span class="notch"></span>
+                                <div class="lock-time">9:41</div>
+                                <div class="lock-date" id="lock-date">Tuesday 29 September</div>
+                                <div class="notes">
+                                    <div class="note"><i><svg viewBox="0 0 24 24"><path d="M12 2 4 7v10l8 5 8-5V7z"/></svg></i><div><b>New lead <span>now</span></b><small>Lip filler consultation in Didsbury.</small></div></div>
+                                    <div class="note"><i><svg viewBox="0 0 24 24"><path d="M12 2 4 7v10l8 5 8-5V7z"/></svg></i><div><b>New lead <span>4m</span></b><small>3D Lift enquiry in Altrincham.</small></div></div>
+                                    <div class="note"><i><svg viewBox="0 0 24 24"><path d="M12 2 4 7v10l8 5 8-5V7z"/></svg></i><div><b>Consultation booked <span>12m</span></b><small>Thursday 4pm, deposit paid.</small></div></div>
+                                    <div class="note"><i><svg viewBox="0 0 24 24"><path d="M12 2 4 7v10l8 5 8-5V7z"/></svg></i><div><b>New lead <span>25m</span></b><small>Skin booster course in Harrogate.</small></div></div>
+                                </div>
+                            </div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="how-step-5" class="row">
+                <div class="row-text">
+                    <span class="row-num">05</span>
+                    <h3 class="h3">Fewer no shows, more repeat patients</h3>
+                    <p>A booked consultation only counts if the patient turns up. Reminders and deposits protect your diary, and reactivation brings past patients back.</p>
+                    <ul class="ticks">
+                        <li>SMS and email reminders 24 hours and 1 hour before.</li>
+                        <li>Deposits taken on higher value consultations.</li>
+                        <li>Reactivation campaigns for past patients and seasonal offers.</li>
+                    </ul>
+                </div>
+                <div class="row-media">
+                    <div class="panel">
+                        <div class="bubbles" aria-hidden="true" style="margin:0 auto">
+                            <div class="bub bub-out">Hi Sarah, a reminder that your 3D Lift consultation is tomorrow at 4pm. Reply YES to confirm.</div>
+                            <span class="bub-meta"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Sent automatically 24 hours before</span>
+                            <div class="bub bub-in">YES, see you then!</div>
+                            <div class="bub bub-out">See you in an hour, Sarah. Just reply if you’re running late.</div>
+                            <span class="bub-meta"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Sent automatically 1 hour before</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+            <div class="cta-block">
+            <a href="#book" class="btn btn-wide" data-book-cta>Book your free digital audit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <div class="proof"><span class="stars" aria-hidden="true">★★★★★</span><span>Rated 5.0 on Google by UK business owners</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="float-wrap" id="float-cta"><a href="#book" class="btn" data-book-cta>Book your free digital audit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 
 <script>
@@ -1944,5 +1990,43 @@
 })();
 </script>
 <script src="/cookie-banner.js" defer></script>
+<script>
+/* How it works: the full steps sit in a panel, opened from the summary band or the nav link.
+   A booking button inside the panel closes it first, then behaves like every other booking button. */
+(function () {
+    var modal = document.getElementById('how-modal');
+    if (!modal) return;
+    var card = modal.querySelector('.how-card'), top = modal.querySelector('.how-top'), title = document.getElementById('how-title');
+    var root = document.documentElement, opener = null;
+    function open(btn, n) {
+        opener = btn;
+        modal.hidden = false;
+        root.classList.add('how-open');
+        var step = n ? document.getElementById('how-step-' + n) : null;
+        card.scrollTop = step ? step.offsetTop + parseFloat(getComputedStyle(step).paddingTop) - top.offsetHeight - 16 : 0;
+        title.focus({ preventScroll: true });
+        try { window.gtag('event', 'aes_how_open', { step: n || 'all' }); } catch (e) { /* analytics not loaded */ }
+    }
+    function close(restore) {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        root.classList.remove('how-open');
+        if (restore !== false && opener) opener.focus({ preventScroll: true });
+    }
+    document.querySelectorAll('[data-how-open]').forEach(function (b) {
+        b.addEventListener('click', function (e) { e.preventDefault(); open(b, b.getAttribute('data-how-open')); });
+    });
+    modal.querySelectorAll('[data-how-close]').forEach(function (b) { b.addEventListener('click', function () { close(); }); });
+    modal.addEventListener('click', function (e) { if (e.target.closest('[data-book-cta]')) close(false); }, true);
+    modal.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { close(); return; }
+        if (e.key !== 'Tab') return;
+        var f = [].filter.call(card.querySelectorAll('button, a[href]'), function (x) { return x.offsetParent !== null; });
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+})();
+</script>
 </body>
 </html>
