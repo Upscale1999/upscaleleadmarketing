@@ -1330,3 +1330,34 @@ section[aria-labelledby="clients-h"] + section[style*="padding-top:0"] { padding
 .vision-proof b { display: block; font-family: var(--display); font-weight: 400; font-size: 2rem; color: #fff; letter-spacing: -0.04em; }
 .vision-proof span { font-size: 0.9rem; }
 .vision .btn { margin-top: 32px; }
+
+/* How it works: summary band and panel (any page with #how-modal) */
+.how-steps { list-style: none; max-width: 760px; margin: 0 auto; padding: 0; display: grid; gap: 10px; }
+.how-steps button { width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 16px; text-align: left; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 16px; cursor: pointer; transition: border-color 0.2s, transform 0.2s var(--ease), box-shadow 0.2s; }
+.how-steps button:hover { border-color: var(--edge); transform: translateY(-1px); box-shadow: 0 14px 30px -20px rgba(76, 29, 149, 0.45); }
+.how-steps b { flex: 1; font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.how-steps svg { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: var(--muted); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.how-n { width: 36px; height: 36px; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px; background: var(--tint-2); color: var(--accent); font-size: 0.85rem; font-weight: 700; }
+.btn.btn-soft { background: #fff; color: var(--accent); border: 1px solid var(--edge); box-shadow: none; cursor: pointer; font-family: var(--sans); }
+.btn.btn-soft:hover { box-shadow: 0 14px 30px -18px rgba(124, 58, 237, 0.5); }
+.how-modal { position: fixed; inset: 0; z-index: 850; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.how-modal[hidden] { display: none; }
+.how-backdrop { position: absolute; inset: 0; background: rgba(15, 11, 20, 0.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: howFade 0.3s var(--ease); }
+.how-card { position: relative; width: 100%; max-width: 1120px; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; background: #fff; border-radius: 28px; box-shadow: 0 40px 90px -30px rgba(40, 20, 70, 0.6); animation: howIn 0.35s var(--ease); }
+.how-top { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px 12px 24px; background: rgba(255, 255, 255, 0.95); border-bottom: 1px solid var(--line); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.how-close { width: 38px; height: 38px; flex-shrink: 0; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.how-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.how-inner { padding: 40px 48px 48px; }
+.how-inner .head { margin-bottom: 48px; }
+.how-inner h2:focus { outline: none; }
+html.how-open { overflow: hidden; }
+@keyframes howIn { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@keyframes howFade { from { opacity: 0; } }
+@media (max-width: 599px) {
+    .how-modal { padding: 0; align-items: flex-end; }
+    .how-card { max-height: 94%; border-radius: 24px 24px 0 0; }
+    .how-top { padding-left: 20px; }
+    .how-inner { padding: 24px 20px calc(32px + env(safe-area-inset-bottom, 0px)); }
+    .how-inner .head { margin-bottom: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .how-card, .how-backdrop { animation: none; } }

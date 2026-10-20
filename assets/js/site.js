@@ -146,3 +146,41 @@
         if (book) new IntersectionObserver(function (e) { bookVisible = e[0].isIntersecting; update(); }, { threshold: 0.05 }).observe(book);
     }
 })();
+
+/* How it works panel: the full steps sit in a panel, opened by any [data-how-open] (a step number opens it at that step).
+ * A booking button inside the panel closes it first, then works as normal. */
+(function () {
+    'use strict';
+    var modal = document.getElementById('how-modal');
+    if (!modal) return;
+    var card = modal.querySelector('.how-card'), top = modal.querySelector('.how-top'), title = document.getElementById('how-title');
+    var root = document.documentElement, opener = null;
+    function open(btn, n) {
+        opener = btn;
+        modal.hidden = false;
+        root.classList.add('how-open');
+        var step = n ? document.getElementById('how-step-' + n) : null;
+        card.scrollTop = step ? step.offsetTop + parseFloat(getComputedStyle(step).paddingTop) - top.offsetHeight - 16 : 0;
+        title.focus({ preventScroll: true });
+        try { window.gtag('event', 'how_open', { step: n || 'all' }); } catch (e) { /* analytics not loaded */ }
+    }
+    function close(restore) {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        root.classList.remove('how-open');
+        if (restore !== false && opener) opener.focus({ preventScroll: true });
+    }
+    document.querySelectorAll('[data-how-open]').forEach(function (b) {
+        b.addEventListener('click', function (e) { e.preventDefault(); open(b, b.getAttribute('data-how-open')); });
+    });
+    modal.querySelectorAll('[data-how-close]').forEach(function (b) { b.addEventListener('click', function () { close(); }); });
+    modal.addEventListener('click', function (e) { if (e.target.closest('a[href="#book"]')) close(false); }, true);
+    modal.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { close(); return; }
+        if (e.key !== 'Tab') return;
+        var f = [].filter.call(card.querySelectorAll('button, a[href]'), function (x) { return x.offsetParent !== null; });
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+})();
