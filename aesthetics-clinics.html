@@ -844,6 +844,20 @@
         @keyframes quizIn { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
         @keyframes quizFade { from { opacity: 0; } }
         @media (prefers-reduced-motion: reduce) { .quiz-card, .quiz-backdrop { animation: none; } .quiz-prog i { transition: none; } }
+        /* Second clinic card in the Client spotlight */
+        .spot2-wrap { margin-top: 56px; }
+        .spot2 { display: grid; border-radius: 26px; overflow: hidden; border: 1px solid var(--edge); background: #fff; box-shadow: 0 30px 70px -46px rgba(76, 29, 149, 0.45); }
+        .spot2-logo { display: grid; place-items: center; padding: 32px; min-height: 190px; background: #fef1ec; }
+        .spot2-logo img { width: min(240px, 72%); height: auto; }
+        .spot2-body { padding: 28px 24px 30px; }
+        .spot2-body h3 { margin-top: 10px; font-family: var(--display); font-weight: 400; font-size: clamp(1.35rem, 2.6vw, 1.7rem); line-height: 1.25; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+        .spot2-body p { margin-top: 12px; }
+        .spot2-body .ticks { margin-top: 18px; }
+        @media (min-width: 900px) {
+            .spot2 { grid-template-columns: 0.8fr 1.2fr; }
+            .spot2-logo { padding: 40px; }
+            .spot2-body { padding: 40px 44px; }
+        }
         /* How it works: summary band and panel */
         .how-steps { list-style: none; max-width: 760px; margin: 0 auto; padding: 0; display: grid; gap: 10px; }
         .how-steps button { width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 16px; text-align: left; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 16px; cursor: pointer; transition: border-color 0.2s, transform 0.2s var(--ease), box-shadow 0.2s; }
@@ -1270,6 +1284,22 @@
             <div class="stat reveal"><div class="stat-num" data-count="25" data-suffix="x">25x</div><div class="stat-label">Return on ad spend</div></div>
         </div>
         <p class="stat-note reveal">Fab Clinic, Meta Ads Manager data. The sector average cost per lead for aesthetics is £25 to £40.</p>
+        <div class="spot2-wrap reveal">
+            <p class="strip-label">Another clinic we work with</p>
+            <div class="spot2">
+                <div class="spot2-logo"><img src="/assets/clients/aesthetics-deluxe.webp" alt="Aesthetics Deluxe logo" width="700" height="492" loading="lazy"></div>
+                <div class="spot2-body">
+                    <span class="spot-sector">Aesthetics clinic, Wilmslow</span>
+                    <h3>Helping Aesthetics Deluxe book more appointments</h3>
+                    <p>Aesthetics Deluxe offers non surgical treatments in Wilmslow. We run the clinic’s Meta ads locally and send every enquiry through a landing page that qualifies it first, so the people who book an appointment are the right patients.</p>
+                    <ul class="ticks">
+                        <li>Facebook and Instagram ads shown to people near the clinic.</li>
+                        <li>A wide range of ad creative, so the ads stay fresh and keep reaching new people.</li>
+                        <li>Landing pages that ask a few qualifying questions, then let the right patients book.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
         <div class="reviews-wrap after-stats reveal">
             <p class="strip-label" style="margin-top:8px">What clients say on Google</p>
             <div class="rev-grid" data-carousel>
