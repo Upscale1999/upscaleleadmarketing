@@ -1770,6 +1770,7 @@
             '<button type="submit" class="btn">See available times ' + ARROW + '</button></form>' +
             '<div class="quiz-foot"><button type="button" class="quiz-link" data-back>← Back</button><span></span></div>';
         ga('aes_quiz_qualified', { team_size: answers.team, budget: answers.budget });
+        if (window.aesWarmCalendly) window.aesWarmCalendly();
         focusTitle();
     }
 
@@ -1784,19 +1785,17 @@
             page: location.origin + location.pathname, _gotcha: f._gotcha.value
         };
         ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) { if (qs.get(k)) data[k] = qs.get(k); });
-        var send = fetch(FORM, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).catch(function () { /* still show the calendar */ });
-        var wait = new Promise(function (r) { setTimeout(r, 4000); });
-        Promise.race([send, wait]).then(function () {
-            meta('QualifiedClinic', { content_category: 'aesthetics-quiz', team_size: answers.team, budget: answers.budget });
-            ga('aes_quiz_lead', { team_size: answers.team, budget: answers.budget });
-            store('passed');
-            window.aesQuizPassed = true;
-            root.classList.remove('quiz-locked');
-            close(true);
-            if (window.aesLoadCalendly) window.aesLoadCalendly({ name: data.name, email: data.email });
-            var book = document.getElementById('book');
-            if (book) book.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-        });
+        // The answers send in the background, so the calendar opens straight away instead of waiting for Formspree.
+        fetch(FORM, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(data) }).catch(function () { /* the calendar still opens */ });
+        meta('QualifiedClinic', { content_category: 'aesthetics-quiz', team_size: answers.team, budget: answers.budget });
+        ga('aes_quiz_lead', { team_size: answers.team, budget: answers.budget });
+        store('passed');
+        window.aesQuizPassed = true;
+        root.classList.remove('quiz-locked');
+        close(true);
+        if (window.aesLoadCalendly) window.aesLoadCalendly({ name: data.name, email: data.email });
+        var book = document.getElementById('book');
+        if (book) book.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     }
 
     function open(trigger) {
@@ -1805,6 +1804,7 @@
         quiz.hidden = false;
         root.style.overflow = 'hidden';
         renderStep();
+        if (window.aesPreloadCalendly) window.aesPreloadCalendly();
         ga('aes_quiz_open', { trigger: trigger ? 'button' : 'arrival' });
     }
 
@@ -1880,10 +1880,39 @@
 </script>
 <script>
 (function () {
-    // Calendly loads only when the booking section gets close (or a CTA is tapped),
-    // so the ~500KB widget doesn't slow the first screen for ad traffic.
+    // Calendly never loads with the first screen. Its script loads once the quiz opens; while a qualified
+    // clinic types its details, the booking page loads out of sight so its code is cached; and the real
+    // calendar (with the clinic's name and email filled in) starts the moment the details are sent.
     var el = document.getElementById('cal-embed');
-    var loaded = false;
+    var loaded = false, scriptReady = null, warmFrame = null;
+    function loadScript() {
+        if (scriptReady) return scriptReady;
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'https://assets.calendly.com/assets/external/widget.css';
+        document.head.appendChild(css);
+        scriptReady = new Promise(function (resolve) {
+            var s = document.createElement('script');
+            s.src = 'https://assets.calendly.com/assets/external/widget.js';
+            s.async = true;
+            s.onload = resolve;
+            document.head.appendChild(s);
+        });
+        return scriptReady;
+    }
+    function warmCalendly() {
+        if (warmFrame || loaded) return;
+        loadScript();
+        warmFrame = document.createElement('iframe');
+        warmFrame.src = el.getAttribute('data-url') + '&embed_domain=' + location.hostname + '&embed_type=Inline';
+        warmFrame.title = 'Calendar preload';
+        warmFrame.tabIndex = -1;
+        warmFrame.setAttribute('aria-hidden', 'true');
+        warmFrame.setAttribute('inert', '');
+        warmFrame.setAttribute('loading', 'eager');
+        warmFrame.style.cssText = 'position:absolute;left:-9999px;top:0;width:390px;height:700px;border:0;opacity:0;pointer-events:none';
+        document.body.appendChild(warmFrame);
+    }
     function loadCalendly(prefill) {
         if (loaded || !window.aesQuizPassed) return;
         loaded = true;
@@ -1892,19 +1921,15 @@
         [['utm_source', 'utmSource'], ['utm_medium', 'utmMedium'], ['utm_campaign', 'utmCampaign'], ['utm_content', 'utmContent'], ['utm_term', 'utmTerm']].forEach(function (k) {
             if (p.get(k[0])) utm[k[1]] = p.get(k[0]);
         });
-        // Calendly's stylesheet only loads alongside the widget, so it never delays the first paint.
-        var css = document.createElement('link');
-        css.rel = 'stylesheet';
-        css.href = 'https://assets.calendly.com/assets/external/widget.css';
-        document.head.appendChild(css);
-        var s = document.createElement('script');
-        s.src = 'https://assets.calendly.com/assets/external/widget.js';
-        s.async = true;
-        s.onload = function () {
+        loadScript().then(function () {
             window.Calendly.initInlineWidget({ url: el.getAttribute('data-url'), parentElement: el, utm: utm, prefill: prefill && prefill.email ? prefill : {} });
-        };
-        document.head.appendChild(s);
+            if (warmFrame) { var f = warmFrame; setTimeout(function () { f.remove(); }, 15000); }
+        });
     }
+    // A clinic that qualified earlier gets the script in the background, so its calendar opens faster.
+    if (window.aesQuizPassed) window.addEventListener('load', function () { setTimeout(loadScript, 1500); });
+    window.aesPreloadCalendly = loadScript;
+    window.aesWarmCalendly = warmCalendly;
     window.aesLoadCalendly = loadCalendly;
     document.querySelectorAll('[data-book-cta]').forEach(function (a) { a.addEventListener('click', function () { loadCalendly(); }); });
 
