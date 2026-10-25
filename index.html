@@ -1175,36 +1175,5 @@
 <script src="/cookie-banner.js" defer></script>
 <script src="/mobile-nav.js" defer></script>
 <script src="/assets/js/site.js" defer></script>
-<!-- Live chat (Prospect Connect), loaded after the page has drawn (see the script below).
-     The chat stays hidden until the cookie banner is answered, so it never covers the Accept and Reject buttons. -->
-<style>
-    #cookie-banner:not(.hidden) ~ #chatbot-iframe-container { visibility: hidden !important; pointer-events: none !important; }
-</style>
-<script>
-/* Live chat: the widget is about 1MB, so it loads after the page has drawn,
-   on the first scroll, tap or key press, or 4 seconds after load at the latest. */
-(function () {
-    var started = false, triggers = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
-    function start() {
-        if (started) return;
-        started = true;
-        triggers.forEach(function (e) { window.removeEventListener(e, start); });
-        var s = document.createElement('script');
-        s.src = 'https://platform.osenovo.com/assets/scripts/prospectconnect-integrate-widgets.js';
-        s.onload = function () {
-            // createBot waits for DOMContentLoaded, which has already fired by now, so run that step straight away
-            var add = window.addEventListener;
-            window.addEventListener = function (type, fn, opts) {
-                if (type === 'DOMContentLoaded') { setTimeout(fn, 0); return; }
-                return add.call(window, type, fn, opts);
-            };
-            try { createBot({ botId: '6abe4d3adf49be58be89ef10' }); } finally { window.addEventListener = add; }
-        };
-        document.body.appendChild(s);
-    }
-    triggers.forEach(function (e) { window.addEventListener(e, start, { passive: true }); });
-    window.addEventListener('load', function () { setTimeout(start, 4000); });
-})();
-</script>
 </body>
 </html>
