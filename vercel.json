@@ -6,6 +6,11 @@
       "source": "/b2c-lead-generation",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/blog/upscale-lead-marketing-uk-cost-per-lead-benchmarks",
+      "destination": "/blog/uk-cost-per-lead-benchmarks",
+      "permanent": true
     }
   ]
 }
