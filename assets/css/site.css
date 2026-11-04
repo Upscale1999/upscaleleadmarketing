@@ -399,7 +399,7 @@ a { color: inherit; }
 /* Reviews */
 .reviews-wrap { margin-top: 12px; }
 .rev-grid { display: grid; gap: 16px; }
-@media (min-width: 900px) { .rev-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px) { .rev-grid { grid-template-columns: repeat(2, 1fr); } }
 .rev { border: 1px solid var(--line); border-radius: 20px; padding: 24px; background: #fff; display: flex; flex-direction: column; }
 .rev-top { display: flex; justify-content: space-between; align-items: center; }
 .rev-top .stars { color: #f5b301; letter-spacing: 1px; }
@@ -1361,3 +1361,11 @@ html.how-open { overflow: hidden; }
     .how-inner .head { margin-bottom: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { .how-card, .how-backdrop { animation: none; } }
+
+/* Fitness page proof card; nine industry grid */
+.fit-proof { display: grid; gap: 16px; max-width: 980px; margin: 0 auto; }
+.fit-logo { display: grid; place-items: center; padding: 32px; border-radius: 20px; border: 1px solid var(--line); background: #fff; }
+.fit-logo img { width: min(260px, 70%); height: auto; }
+@media (min-width: 900px) { .fit-proof { grid-template-columns: 0.8fr 1.2fr; } }
+@media (min-width: 760px) { .ind.ind-9 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 759px) { .ind.ind-9 a:last-child { grid-column: span 2; } }
