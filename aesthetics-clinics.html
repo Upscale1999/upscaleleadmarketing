@@ -818,7 +818,7 @@
             .spot2-logo { padding: 40px; }
             .spot2-body { padding: 40px 44px; }
         }
-        /* Cookie choice: centred, Accept and Reject look exactly the same */
+        /* Cookie choice: centred; Accept is the main button, Reject a smaller one underneath */
         .cookie-banner.cookie-modal { top: 0; right: 0; bottom: 0; left: 0; margin: auto; width: min(440px, calc(100% - 32px)); max-width: none; height: fit-content; padding: 26px 26px 24px; border-radius: 22px; background: #fff; border: 1px solid var(--line); box-shadow: 0 0 0 100vmax rgba(15, 11, 20, 0.55), 0 40px 90px -30px rgba(40, 20, 70, 0.6); color: var(--body); font-family: var(--sans); }
         .cookie-banner.cookie-modal.hidden { transform: scale(0.98); }
         .cookie-banner.cookie-modal:focus { outline: none; }
@@ -826,9 +826,11 @@
         .cookie-modal .cookie-banner-text { font-size: 0.95rem; line-height: 1.6; color: var(--body); margin-bottom: 20px; }
         .cookie-modal .cookie-banner-text a { color: var(--accent); }
         .cookie-modal .cookie-banner-text a:hover { color: var(--ink); }
-        .cookie-modal .cookie-banner-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .cookie-modal .cookie-banner-actions button, .cookie-modal .cookie-banner-actions .reject, .cookie-modal .cookie-banner-actions .accept { width: 100%; padding: 14px 16px; border-radius: 14px; font: 600 0.98rem var(--sans); color: #fff; background: var(--ink); border: 1px solid var(--ink); box-shadow: none; }
-        .cookie-modal .cookie-banner-actions button:hover { transform: none; background: #2a2333; border-color: #2a2333; color: #fff; }
+        .cookie-modal .cookie-banner-actions { display: grid; grid-template-columns: 1fr; gap: 8px; }
+        .cookie-modal .cookie-banner-actions .accept { width: 100%; padding: 16px; border: 0; border-radius: 14px; font: 600 1.02rem var(--sans); color: #fff; background: var(--grad); background-size: 200% 100%; box-shadow: 0 16px 34px -14px rgba(139, 92, 246, 0.75); }
+        .cookie-modal .cookie-banner-actions .accept:hover { transform: none; background-position: 100% 0; box-shadow: 0 18px 38px -14px rgba(139, 92, 246, 0.9); }
+        .cookie-modal .cookie-banner-actions .reject { width: 100%; padding: 10px 16px; border-radius: 14px; font: 500 0.9rem var(--sans); color: var(--muted); background: transparent; border: 1px solid var(--line); box-shadow: none; }
+        .cookie-modal .cookie-banner-actions .reject:hover { transform: none; color: var(--ink); border-color: var(--edge); background: transparent; }
         .cookie-modal .cookie-banner-actions button:focus-visible { outline: 3px solid rgba(139, 92, 246, 0.45); outline-offset: 2px; }
         html.cookie-open { overflow: hidden; }
         /* How it works: summary band and panel */
@@ -867,8 +869,8 @@
     <p class="cookie-banner-title" id="cookie-title">Can we use cookies?</p>
     <p class="cookie-banner-text" id="cookie-text">We’d like to use cookies to see how people use this page and to measure our adverts on Facebook and Instagram. Choose Reject and we won’t use them. You can change your mind at any time in our <a href="/legal#cookies">cookie policy</a>.</p>
     <div class="cookie-banner-actions">
-        <button type="button" id="cookie-reject" class="reject">Reject</button>
         <button type="button" id="cookie-accept" class="accept">Accept</button>
+        <button type="button" id="cookie-reject" class="reject">Reject</button>
     </div>
 </div>
 
@@ -1811,7 +1813,7 @@
 </script>
 <script>
 /* Cookie choice: while it is open the page behind is locked (no scrolling, no taps, no keyboard focus),
-   so visitors make a choice. Accept and Reject are equally easy, and Reject gets the page as normal. */
+   so visitors make a choice. Reject stays one tap and gets the page as normal. */
 (function () {
     var b = document.getElementById('cookie-banner');
     if (!b) return;
