@@ -1467,3 +1467,16 @@ html.how-open { overflow: hidden; }
 }
 @media (min-width: 900px) { .work { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 599px) { .qrow span { font-size: 0.86rem; } .serp-biz .acts { display: none; } }
+
+/* Social media page: Instagram results gallery (a swipe carousel on phones) */
+.ig-shots { margin-top: 28px; }
+.ig-wide { display: grid; gap: 16px; margin-top: 16px; }
+.ig-card { display: flex; flex-direction: column; margin: 0; border: 1px solid var(--edge); border-radius: 20px; overflow: hidden; background: #0d0f14; box-shadow: 0 24px 50px -32px rgba(40, 20, 70, 0.6); }
+.ig-card img { display: block; width: 100%; height: auto; }
+.ig-card figcaption { flex: 1; padding: 14px 16px; border-top: 1px solid var(--line); background: #fff; }
+.ig-card b { display: block; color: var(--ink); }
+.ig-card small { color: var(--muted); font-size: 0.86rem; }
+@media (min-width: 760px) {
+    .ig-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .ig-wide { grid-template-columns: 1fr 1fr; }
+}
