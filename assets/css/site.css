@@ -553,6 +553,23 @@ a { color: inherit; }
 .float-wrap .btn { pointer-events: auto; padding: 15px 26px; white-space: nowrap; box-shadow: 0 16px 36px -10px rgba(76, 29, 149, 0.6), 0 0 0 4px rgba(255, 255, 255, 0.9); }
 @media (max-width: 760px) { .float-wrap { display: flex; } }
 
+/* Floating WhatsApp button (homepage). White pill with label on desktop, round green button on mobile.
+   Hidden while the cookie banner is open; on mobile it lifts above the floating booking button when that shows. */
+.wa-float { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 85; display: flex; align-items: center; gap: 10px; padding: 6px 18px 6px 6px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 0.92rem; font-weight: 600; text-decoration: none; box-shadow: 0 14px 34px -12px rgba(15, 11, 20, 0.35), 0 0 0 1px var(--line); transition: transform 0.2s var(--ease), bottom 0.4s var(--ease); }
+.wa-float:hover { transform: translateY(-2px); }
+.wa-float:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+.wa-ico { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #25d366; }
+.wa-ico svg { width: 22px; height: 22px; fill: #fff; stroke: none; }
+#cookie-banner:not(.hidden) ~ .wa-float { visibility: hidden; }
+@media (max-width: 760px) {
+    .wa-float { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); padding: 0; background: none; box-shadow: none; }
+    .wa-ico { width: 56px; height: 56px; box-shadow: 0 12px 28px -8px rgba(18, 140, 74, 0.55), 0 0 0 4px rgba(255, 255, 255, 0.9); }
+    .wa-ico svg { width: 30px; height: 30px; }
+    .wa-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    #float-cta.show ~ .wa-float { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } }
+
 /* Mobile only helpers, hidden on larger screens */
 .dots { display: none; }
 

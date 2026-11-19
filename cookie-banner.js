@@ -225,7 +225,8 @@
         // 1. "Book a call" CTA clicks: in-page [data-book-cta] buttons on landing
         //    pages, or links to /book-a-call. Intent signal only, once per page load.
         // 2. Email link clicks: Meta "Contact", once per page load.
-        var ctaTracked = false, emailTracked = false;
+        // 3. WhatsApp link clicks (wa.me): Meta "Contact", once per page load.
+        var ctaTracked = false, emailTracked = false, whatsappTracked = false;
         document.addEventListener('click', function (evt) {
             var el = evt.target;
             while (el && el !== document.body) {
@@ -241,6 +242,11 @@
                         emailTracked = true;
                         metaEvent('Contact', { content_name: 'email-click' });
                         gaEvent('email_click', { page_location: window.location.href });
+                    } else if (href.indexOf('https://wa.me/') === 0) {
+                        if (whatsappTracked) return;
+                        whatsappTracked = true;
+                        metaEvent('Contact', { content_name: 'whatsapp-click' });
+                        gaEvent('whatsapp_click', { page_location: window.location.href });
                     }
                     return;
                 }
@@ -248,7 +254,7 @@
             }
         }, true);
 
-        // 3. Contact form submit: intent signal only. The confirmed Lead fires on
+        // 4. Contact form submit: intent signal only. The confirmed Lead fires on
         //    the success page below, so a single enquiry is never counted twice.
         var form = document.getElementById('contact-form');
         if (form) {
@@ -263,7 +269,7 @@
             });
         }
 
-        // 4. Contact form success page (Formspree redirects to /contact?sent=1). Confirmed Lead.
+        // 5. Contact form success page (Formspree redirects to /contact?sent=1). Confirmed Lead.
         if (window.location.pathname.indexOf('/contact') === 0 &&
             window.location.search.indexOf('sent=1') !== -1) {
             trackLead('contact-form');
@@ -274,7 +280,7 @@
             trackLead('cost-calculator');
         }
 
-        // 5. Calendly confirmed booking (inline widget posts a message on completion).
+        // 6. Calendly confirmed booking (inline widget posts a message on completion).
         //    Meta "Schedule" + "Lead", GA4 "generate_lead" + "book_discovery_call".
         var bookingTracked = false;
         window.addEventListener('message', function (e) {
