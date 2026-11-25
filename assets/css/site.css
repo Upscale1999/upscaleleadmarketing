@@ -406,6 +406,10 @@ a { color: inherit; }
 .rev-top svg { width: 20px; height: 20px; }
 .rev blockquote { color: var(--ink); margin: 14px 0 20px; flex: 1; font-size: 0.97rem; line-height: 1.6; }
 .rev-who { display: flex; gap: 12px; align-items: center; }
+/* Short review spanning the full width of the 2 column grid, so 5 reviews don't leave one on its own. */
+@media (min-width: 900px) { .rev-wide { grid-column: 1 / -1; } .rev-wide blockquote { font-size: 1.15rem; font-weight: 500; } }
+/* On phones the reviews are a swipe carousel, so the short card goes last rather than opening on a mostly empty card. */
+@media (max-width: 899px) { .rev-wide { order: 1; } }
 .av { width: 38px; height: 38px; border-radius: 50%; background: var(--grad); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; }
 .rev-who b { display: block; color: var(--ink); font-size: 0.92rem; }
 .rev-who small { font-size: 0.78rem; color: var(--muted); }
