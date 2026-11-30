@@ -38,3 +38,7 @@ Thumbs.db
 
 # Scraped lead data (contains phone numbers — keep out of git)
 /leads/
+
+# Python bytecode
+__pycache__/
+*.pyc
