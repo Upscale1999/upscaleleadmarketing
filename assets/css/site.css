@@ -1391,6 +1391,8 @@ html.how-open { overflow: hidden; }
 @media (min-width: 760px) { .ind.ind-9 { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 759px) { .ind.ind-9 a:last-child { grid-column: span 2; } }
 @media (min-width: 1100px) { .ind.ind-10 { grid-template-columns: repeat(5, 1fr); } }
+/* Related trade pages: 6 cards, 3 by 2 on desktop */
+@media (min-width: 760px) { .ind.ind-3 { grid-template-columns: repeat(3, 1fr); } }
 
 /* Service pages (SEO, GEO, website design, social media): mock ups, our work, AI search proof; homepage service strip */
 .stat-note { max-width: 640px; margin: 18px auto 0; text-align: center; font-size: 0.86rem; color: var(--muted); }
