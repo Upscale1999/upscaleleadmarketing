@@ -58,6 +58,11 @@ QUERIES = {
     "plumbers": "Plumbing & heating",
     "boiler installation": "Plumbing & heating",
     "electricians": "Electrical",
+    # Home emergency repairs
+    "emergency plumber": "Emergency plumbing",
+    "emergency electrician": "Emergency electrical",
+    "locksmith": "Locksmith",
+    "boiler repair": "Boiler repair",
 }
 
 
