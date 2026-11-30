@@ -37,6 +37,12 @@ AREAS = [
 ]
 START_CELL_DEG = 0.12   # ~13km start cells
 MIN_CELL_DEG = 0.015    # stop splitting below ~1.5km
+# Split a full cell only if it still turned up this many new businesses. Businesses
+# without a shop front are returned for every cell they serve, so without this a
+# query like "emergency plumber" keeps splitting while finding nothing new.
+MIN_NEW_TO_SPLIT = 15
+# Hard stop on API calls per run (override with MAX_CALLS=...); each call is billed.
+MAX_CALLS = int(os.environ.get("MAX_CALLS", "1200"))
 QUERIES = {
     "builders": "Building",
     "roofers": "Roofing",
@@ -75,6 +81,8 @@ class Scanner:
         headers = {"Content-Type": "application/json", "X-Goog-FieldMask": FIELDS}
         if self.key:
             headers["X-Goog-Api-Key"] = self.key
+        if self.calls >= MAX_CALLS:
+            raise SystemExit(f"Stopped at the {MAX_CALLS}-call limit; re-run to continue.")
         req = urllib.request.Request(ENDPOINT, json.dumps(body).encode(), headers)
         for attempt in range(6):
             try:
@@ -94,7 +102,7 @@ class Scanner:
     def cell(self, q, cat, s, w, n, e):
         body = {"textQuery": q, "pageSize": 20, "regionCode": "GB", "locationRestriction": {
             "rectangle": {"low": {"latitude": s, "longitude": w}, "high": {"latitude": n, "longitude": e}}}}
-        got = 0
+        got = new = 0
         while True:
             data = self.page(body)
             for p in data.get("places", []):
@@ -103,13 +111,14 @@ class Scanner:
                 if old:
                     old["_cats"] = sorted(set(old["_cats"]) | {cat})
                 else:
+                    new += 1
                     p["_cats"] = [cat]
                     self.cache["places"][p["id"]] = p
             tok = data.get("nextPageToken")
             if not tok:
                 break
             body = {**body, "pageToken": tok}
-        if got >= 60 and (n - s) > MIN_CELL_DEG:
+        if got >= 60 and new >= MIN_NEW_TO_SPLIT and (n - s) > MIN_CELL_DEG:
             mlat, mlon = (s + n) / 2, (w + e) / 2
             for box in ((s, w, mlat, mlon), (s, mlon, mlat, e), (mlat, w, n, mlon), (mlat, mlon, n, e)):
                 self.cell(q, cat, *box)
