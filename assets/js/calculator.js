@@ -135,7 +135,7 @@
         $('calc-motor').hidden = sectorKey() !== 'motor';
 
         // Copy the estimate into the enquiry form so we can see what the visitor saw
-        var summary = span(leadsLo, leadsHi, num) + ' ' + label + '; new customers a month: ' + span(leadsLo * rate, leadsHi * rate, num) + ' at ' + Math.round(rate * 100) + '% conversion';
+        var summary = span(leadsLo, leadsHi, num) + ' ' + label + '; new customers a month: ' + span(leadsLo * rate, leadsHi * rate, num) + ' at ' + Math.round(rate * 100) + '% conversion; cost per new customer: ' + span(lo / rate, hi / rate, money);
         $('f-sector').value = s.name;
         $('f-service').value = sv ? sv[0] : (s.services ? s.all : '');
         $('f-budget').value = money(budget) + ' a month';
@@ -163,16 +163,51 @@
         track(); update();
     });
 
-    // Link straight to a sector, e.g. /cost-per-lead-calculator?sector=dentists
-    var qs = new URLSearchParams(location.search), pre = qs.get('sector');
-    if (pre && SECTORS[pre]) { var r = calc.querySelector('input[name="calc_sector"][value="' + pre + '"]'); if (r) r.checked = true; }
-    fillServices(); suggestValue(); update();
-    $('calc-out').removeAttribute('data-loading');
+    // The headline estimate is free. The full breakdown (cost per customer, revenue, platform comparison)
+    // unlocks once the visitor leaves a name and email. Formspree sends them back here with ?sent=1, so the
+    // calculator inputs are kept in sessionStorage across that round trip, and the unlock is remembered in
+    // localStorage for return visits. Storage can be unavailable, so every access is guarded.
+    var STATE_KEY = 'upscale-calc-state', UNLOCK_KEY = 'upscale-calc-unlocked';
+    function getItem(store, k) { try { return window[store].getItem(k); } catch (e) { return null; } }
+    function setItem(store, k, v) { try { window[store].setItem(k, v); } catch (e) { /* private mode */ } }
+    var out = $('calc-out'), gated = $('calc-gated'), form = $('calc-form');
 
-    // Formspree sends people back here with ?sent=1
-    if (qs.get('sent') === '1') {
-        var ok = $('calc-success');
-        ok.style.display = 'block';
-        setTimeout(function () { ok.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
+    function unlock(justSent) {
+        out.classList.add('is-unlocked');
+        gated.removeAttribute('aria-hidden');
+        if (form) form.hidden = true;
+        // Straight back from the form: confirm it. On a later visit there is nothing left to fill in, so hide that section.
+        if (justSent) $('calc-success').style.display = 'block';
+        else if ($('check')) $('check').hidden = true;
     }
+
+    var qs = new URLSearchParams(location.search), pre = qs.get('sector'), sent = qs.get('sent') === '1', saved = null;
+    if (sent) { try { saved = JSON.parse(getItem('sessionStorage', STATE_KEY) || 'null'); } catch (e) { saved = null; } }
+    if (saved && SECTORS[saved.sector]) pre = saved.sector;
+    // Link straight to a sector, e.g. /cost-per-lead-calculator?sector=dentists
+    if (pre && SECTORS[pre]) { var r = calc.querySelector('input[name="calc_sector"][value="' + pre + '"]'); if (r) r.checked = true; }
+    fillServices();
+    if (saved) {
+        serviceSel.value = saved.service || '';
+        budgetIn.value = saved.budget || budgetIn.value;
+        rateIn.value = saved.rate || rateIn.value;
+        valueIn.value = saved.value || '';
+        valueAuto = !!saved.valueAuto;
+    } else {
+        suggestValue();
+    }
+    update();
+    out.removeAttribute('data-loading');
+
+    if (sent) setItem('localStorage', UNLOCK_KEY, '1');
+    if (sent || getItem('localStorage', UNLOCK_KEY) === '1') unlock(sent);
+    else gated.setAttribute('aria-hidden', 'true');
+
+    if (form) form.addEventListener('submit', function () {
+        setItem('sessionStorage', STATE_KEY, JSON.stringify({ sector: sectorKey(), service: serviceSel.value, budget: budgetIn.value,
+            rate: rateIn.value, value: valueIn.value, valueAuto: valueAuto }));
+    });
+
+    // Back from Formspree: show the unlocked results
+    if (sent) setTimeout(function () { window.scrollTo({ top: out.getBoundingClientRect().top + window.scrollY - 96, behavior: 'smooth' }); }, 150);
 })();
