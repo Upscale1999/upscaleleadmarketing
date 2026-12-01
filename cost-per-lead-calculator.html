@@ -248,7 +248,7 @@
             <div class="head reveal">
                 <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free breakdown</span>
                 <h2 class="h2">Unlock your full breakdown, <span class="grad-text">free.</span></h2>
-                <p>Enter your name and email to see your cost per new customer, the revenue it could bring in and how Meta and Google compare for your budget. We’ll also check the numbers for your area and come back to you within one working day. No obligation.</p>
+                <p>Enter your details to see your cost per new customer, the revenue it could bring in and how Meta and Google compare for your budget. We’ll also check the numbers for your area and come back to you within one working day. No obligation.</p>
             </div>
             <div class="form-card reveal">
                 <div id="calc-success" class="form-banner" role="status" aria-live="polite">
@@ -282,14 +282,20 @@
                             <input type="text" id="c-name" name="name" placeholder="Jane Smith" required minlength="2" autocomplete="name">
                         </div>
                         <div>
-                            <label for="c-email">Email <span class="req">*</span></label>
-                            <input type="email" id="c-email" name="email" placeholder="you@company.co.uk" required autocomplete="email">
+                            <label for="c-company">Company name <span class="req">*</span></label>
+                            <input type="text" id="c-company" name="company" placeholder="Acme Roofing" required minlength="2" autocomplete="organization">
                         </div>
                     </div>
 
-                    <div class="form-row">
-                        <label for="c-phone">Phone <span class="opt">optional, if you’d like a call about your numbers</span></label>
-                        <input type="tel" id="c-phone" name="phone" placeholder="07700 900000" autocomplete="tel">
+                    <div class="form-row two-col">
+                        <div>
+                            <label for="c-email">Email <span class="req">*</span></label>
+                            <input type="email" id="c-email" name="email" placeholder="you@company.co.uk" required autocomplete="email">
+                        </div>
+                        <div>
+                            <label for="c-phone">Phone <span class="opt">optional</span></label>
+                            <input type="tel" id="c-phone" name="phone" placeholder="07700 900000" autocomplete="tel">
+                        </div>
                     </div>
 
                     <div class="form-submit">
