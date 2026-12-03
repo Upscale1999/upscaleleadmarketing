@@ -184,3 +184,22 @@
         else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     });
 })();
+
+/* Footer link groups: open on desktop, tap to open on phones. Without JavaScript every group stays open. */
+(function () {
+    'use strict';
+    var groups = document.querySelectorAll('details.foot-col');
+    if (!groups.length || !window.matchMedia) return;
+    var phone = window.matchMedia('(max-width: 760px)');
+    function sync() {
+        for (var i = 0; i < groups.length; i++) {
+            groups[i].open = !phone.matches;
+            groups[i].querySelector('summary').tabIndex = phone.matches ? 0 : -1;
+        }
+    }
+    for (var i = 0; i < groups.length; i++) {
+        groups[i].querySelector('summary').addEventListener('click', function (e) { if (!phone.matches) e.preventDefault(); });
+    }
+    sync();
+    if (phone.addEventListener) phone.addEventListener('change', sync); else if (phone.addListener) phone.addListener(sync);
+})();

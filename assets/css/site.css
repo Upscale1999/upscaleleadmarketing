@@ -1563,3 +1563,30 @@ html, body { overflow-x: clip; }
     .spot-tabs.auto .spot-tab.is-active i { animation: none; }
     .wa-float { transition: none; }
 }
+
+/* Homepage trim (December 2026): service cards swipe on phones, a compact industry list on phones,
+   and footer link groups that open on tap on phones (always open on desktop and without JavaScript). */
+@media (max-width: 759px) {
+    .svc[data-carousel] { display: flex; }
+}
+@media (max-width: 599px) {
+    .ind a { flex-direction: row; align-items: center; gap: 10px; padding: 12px; }
+    .ind svg { flex: none; width: 30px; height: 30px; padding: 6px; border-radius: 9px; }
+    .ind b { font-size: 0.92rem; }
+}
+.foot-col > summary { display: block; list-style: none; }
+.foot-col > summary::-webkit-details-marker { display: none; }
+@media (min-width: 761px) { .foot-col > summary { pointer-events: none; cursor: default; } }
+@media (max-width: 760px) {
+    .foot-grid { row-gap: 0; }
+    .foot-brand { margin-bottom: 28px; }
+    .foot-col { grid-column: 1 / -1; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+    .foot-col:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .foot-col > summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; cursor: pointer; }
+    .foot-col > summary h2 { margin: 0; }
+    .foot-col > summary::after { content: ''; width: 8px; height: 8px; margin-right: 6px; border-right: 2px solid rgba(255, 255, 255, 0.6); border-bottom: 2px solid rgba(255, 255, 255, 0.6); transform: rotate(45deg); transition: transform 0.2s var(--ease); }
+    .foot-col[open] > summary::after { transform: rotate(-135deg); }
+    .foot-col[open] { padding-bottom: 10px; }
+    .foot-bottom { margin-top: 26px; padding-top: 0; border-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .foot-col > summary::after { transition: none; } }
