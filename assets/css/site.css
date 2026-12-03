@@ -193,7 +193,7 @@ a { color: inherit; }
 .kpi { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
 .kpi small { display: block; color: var(--muted); font-size: 11px; }
 .kpi b { display: block; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; }
-.kpi em { font-style: normal; font-size: 10.5px; font-weight: 600; color: #16a34a; background: #ecfdf3; border-radius: 999px; padding: 1px 7px; }
+.kpi em { font-style: normal; font-size: 10.5px; font-weight: 600; color: #15803d; background: #ecfdf3; border-radius: 999px; padding: 1px 7px; }
 .chart { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 12px 6px; }
 .chart-h { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; margin-bottom: 4px; }
 .chart-h b { color: var(--ink); font-weight: 600; }
@@ -648,7 +648,7 @@ a { color: inherit; }
     [data-carousel] > * { flex: 0 0 86%; scroll-snap-align: start; }
     .js [data-carousel] .reveal { opacity: 1; transform: none; }
     .dots { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
-    .dots i { width: 6px; height: 6px; border-radius: 3px; background: #dcd3ea; transition: width 0.3s var(--ease), background 0.3s; }
+    .dots i { width: 6px; height: 6px; border-radius: 3px; background: #dcd3ea; transition: background 0.3s; }
     .dots i.on { width: 20px; background: var(--violet); }
     .rev { padding: 20px; }
     .rev blockquote { font-size: 0.97rem; }
@@ -1520,4 +1520,46 @@ html.how-open { overflow: hidden; }
 @media (min-width: 760px) {
     .ig-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .ig-wide { grid-template-columns: 1fr 1fr; }
+}
+
+/* UI polish (December 2026): a clear ring for keyboard users, links big enough for a fingertip on phones,
+   smoother motion, readable phone heroes, and the WhatsApp button kept clear of the hero. Looks the same with a mouse. */
+
+/* Keyboard focus: shown at once on anything you can tab to; white on the dark panels */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+:where(.site-footer, .tier.is-core, .cta-band, .calc-out, .calc-teaser, .split-you, .vision, .dash-side) :focus-visible { outline-color: #fff; }
+
+/* Clip sideways overflow without turning the page into its own scroll box */
+html, body { overflow-x: clip; }
+
+/* Text links get a larger tap area without moving anything */
+.text-link, .spot-link { position: relative; }
+.text-link::after, .spot-link::after { content: ''; position: absolute; inset: -12px -8px; }
+
+@media (max-width: 760px) {
+    /* Finger sized links in the footer and the hero's industry buttons */
+    .foot-col a { display: flex; align-items: center; min-height: 44px; padding: 0; }
+    .foot-legal a { display: inline-flex; align-items: center; min-height: 44px; }
+    .foot-social a { width: 44px; height: 44px; }
+    .hero-sectors a { display: inline-flex; align-items: center; min-height: 44px; }
+
+    /* WhatsApp waits until the hero buttons have scrolled away, then sits above the booking button */
+    .wa-float { transition: transform 0.4s var(--ease), opacity 0.3s, visibility 0.3s; }
+    #float-cta ~ .wa-float { opacity: 0; visibility: hidden; transform: translateY(12px); }
+    #float-cta.show ~ .wa-float { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); opacity: 1; visibility: visible; transform: translateY(-72px); }
+}
+
+/* Phone heroes read from the left, like the rest of the page */
+@media (max-width: 599px) {
+    .hero, .hero-split { text-align: left; }
+    .h1 > .pill { margin-left: 0; }
+    .hero .h1, .hero .hero-sub, .hero-split .h1, .hero-split .hero-sub { margin-left: 0; margin-right: 0; }
+    .hero .cta-block, .hero-split .cta-block { align-items: stretch; }
+    .hero .hero-sectors, .hero .hero-points, .hero .chips, .hero .proof { justify-content: flex-start; }
+    .hero .hero-sectors-label { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spot-tabs.auto .spot-tab.is-active i { animation: none; }
+    .wa-float { transition: none; }
 }
