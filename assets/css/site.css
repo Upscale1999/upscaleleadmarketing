@@ -1590,3 +1590,13 @@ html, body { overflow-x: clip; }
     .foot-bottom { margin-top: 26px; padding-top: 0; border-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .foot-col > summary::after { transition: none; } }
+
+/* Phone menu groups open on tap, like the footer. The group holding the current page starts open. */
+.mobile-nav-section + .mobile-nav-section { margin-top: 0; }
+.mobile-nav-section > summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; list-style: none; cursor: pointer; border-bottom: 1px solid var(--line); }
+.mobile-nav-section > summary::-webkit-details-marker { display: none; }
+.mobile-nav-section > summary h2 { margin: 0; }
+.mobile-nav-section > summary::after { content: ''; width: 8px; height: 8px; margin-right: 6px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); transition: transform 0.2s var(--ease); }
+.mobile-nav-section[open] > summary::after { transform: rotate(-135deg); }
+.mobile-nav-section[open] { padding-bottom: 12px; }
+@media (prefers-reduced-motion: reduce) { .mobile-nav-section > summary::after { transition: none; } }
