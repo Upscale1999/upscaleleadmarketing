@@ -136,6 +136,16 @@
 
         // Copy the estimate into the enquiry form so we can see what the visitor saw
         var summary = span(leadsLo, leadsHi, num) + ' ' + label + '; new customers a month: ' + span(leadsLo * rate, leadsHi * rate, num) + ' at ' + Math.round(rate * 100) + '% conversion';
+        var preBench = $('calc-pre-bench');
+        if (preBench) {
+            var pb = [];
+            if (s.meta) pb.push('Meta ' + money(s.meta));
+            if (s.google) pb.push('Google ' + money(s.google));
+            preBench.innerHTML = pb.length
+                ? '<strong>' + s.name + ' market average:</strong> ' + pb.join(', ')
+                  + ' per lead. <span>WordStream by LocaliQ, 2026.</span>'
+                : '';
+        }
         $('f-sector').value = s.name;
         $('f-service').value = sv ? sv[0] : (s.all || s.name);
         $('f-budget').value = money(budget) + ' a month';
@@ -239,6 +249,11 @@
         '.calc-pre{display:flex;flex-direction:column;justify-content:center;min-height:320px;gap:14px}',
         '.calc-pre h3{margin:0;font-family:Poppins,sans-serif;font-weight:500;letter-spacing:-.04em;font-size:1.9rem;line-height:1.15}',
         '.calc-pre p{margin:0;font-size:.98rem;opacity:.8;max-width:34em}',
+        '.calc-pre-bench{margin:10px 0 2px;padding:9px 12px;border-radius:12px;background:#F8F5FF;border:1px solid #ECE7F3;font-size:.9rem;line-height:1.4;color:#4B4553}',
+        '.calc-pre-bench:empty{display:none}',
+        '.calc-pre-bench strong{color:#0F0B14}',
+        '.calc-go-inline{margin-top:18px;width:100%;justify-content:center}',
+        '.calc-pre-bench span{color:#8A8391}',
         /* Step 2: the dialog. */
         /* [hidden] must beat display:flex, or the invisible overlay keeps covering
            the page and swallowing every click. */
@@ -257,7 +272,15 @@
         '.calc-modal-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border:0;border-radius:10px;background:#F1EBFF;color:#4B4553;font-size:20px;line-height:1;cursor:pointer}',
         '.calc-modal-x:hover{background:#ECE7F3}',
         'body.calc-modal-open{overflow:hidden}',
-        '@media (prefers-reduced-motion:reduce){.calc-modal,.calc-modal-card{transition:none}}'
+        '@media (prefers-reduced-motion:reduce){.calc-modal,.calc-modal-card{transition:none}}',
+        /* Mobile: get the sector picker into the first screen. Added December 2026. */
+        '@media (max-width:640px){',
+        '  .hero{padding-top:16px;padding-bottom:4px}',
+        '  .hero .h1{font-size:2.05rem;line-height:1.08;margin-bottom:8px}',
+        '  .hero .pill{margin-bottom:10px}',
+        '  .hero-sub{font-size:1rem;line-height:1.45}',
+        '  .calc-in>fieldset:first-child{margin-top:0}',
+        '}'
     ].join('');
     document.head.appendChild(css);
 
@@ -273,7 +296,11 @@
     goBtn.className = 'btn';
     goBtn.id = 'calc-go';
     goBtn.textContent = 'Calculate my numbers';
-    pre.appendChild(goBtn);
+    // The button belongs with the inputs, not under the results panel: on a phone
+    // that saved about a screen and a half of scrolling. December 2026.
+    var inCard = calc.querySelector('.calc-in');
+    if (inCard) { goBtn.classList.add('calc-go-inline'); inCard.appendChild(goBtn); }
+    else { pre.appendChild(goBtn); }
 
     out.classList.add('is-precalc');
     out.appendChild(pre);
