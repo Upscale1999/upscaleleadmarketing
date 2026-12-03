@@ -1600,3 +1600,7 @@ html, body { overflow-x: clip; }
 .mobile-nav-section[open] > summary::after { transform: rotate(-135deg); }
 .mobile-nav-section[open] { padding-bottom: 12px; }
 @media (prefers-reduced-motion: reduce) { .mobile-nav-section > summary::after { transition: none; } }
+
+/* Phone menu: Case studies is its own row, styled like the group labels, with an arrow that says it opens a page */
+.mobile-nav-link { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid var(--line); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
+.mobile-nav-link::after { content: ''; width: 8px; height: 8px; margin-right: 8px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); transform: rotate(45deg); }
