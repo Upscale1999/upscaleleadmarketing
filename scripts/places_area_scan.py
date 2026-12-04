@@ -132,7 +132,10 @@ class Scanner:
             while lat < n:
                 lon = w
                 while lon < e:
-                    self.cell(q, cat, lat, lon, min(lat + START_CELL_DEG, n), min(lon + START_CELL_DEG * 1.6, e))
+                    key = f"{q}|{lat:.3f}|{lon:.3f}"
+                    if key not in self.cache.setdefault("cells", []):
+                        self.cell(q, cat, lat, lon, min(lat + START_CELL_DEG, n), min(lon + START_CELL_DEG * 1.6, e))
+                        self.cache["cells"].append(key)  # resume point if the call limit stops the run
                     lon += START_CELL_DEG * 1.6
                 lat += START_CELL_DEG
         self.cache["done"].append(q)
