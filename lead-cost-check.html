@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>What Should Your Leads Cost? | Upscale</title>
+    <meta name="description" content="Free tool. Pick your trade and your monthly ad budget and see what a lead should cost you, using 2026 UK benchmarks.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:site_name" content="Upscale Lead Marketing">
+    <meta property="og:url" content="https://upscaleleadmarketing.co.uk/lead-cost-check">
+    <meta property="og:title" content="What should your leads cost you?">
+    <meta property="og:description" content="See how many leads your ad budget should buy in your sector, what each customer costs and how well built campaigns compare. Free, using 2026 UK benchmarks.">
+    <meta property="og:image" content="https://upscaleleadmarketing.co.uk/assets/og/cost-per-lead-calculator.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="What should your leads cost you? | Upscale Lead Marketing">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://upscaleleadmarketing.co.uk/assets/og/cost-per-lead-calculator.jpg">
+    <meta name="theme-color" content="#ffffff">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/poppins-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/cookie-banner.css">
+    <link rel="stylesheet" href="/assets/css/site.min.css">
+
+    
+
+</head>
+<body>
+
+<div id="cookie-banner" data-nosnippet class="cookie-banner hidden" role="dialog" aria-label="Cookie consent" aria-live="polite">
+    <p class="cookie-banner-title">Cookies on this site</p>
+    <p class="cookie-banner-text">We use cookies to understand how the site is used and improve it. Reject and no cookies will be stored. We'll only collect anonymous, aggregated stats. See our <a href="/legal#cookies">Cookies Policy</a> for details.</p>
+    <div class="cookie-banner-actions">
+        <button type="button" id="cookie-reject" class="reject">Reject</button>
+        <button type="button" id="cookie-accept" class="accept">Accept</button>
+    </div>
+</div>
+
+<header class="nav site-nav" id="nav">
+    <div class="wrap">
+        <span class="logo" aria-label="Upscale Lead Marketing"><svg width="34" height="34" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#d946ef"/><stop offset="50%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs><circle cx="28" cy="28" r="26" fill="url(#lg)"/><path d="M 18 22 L 18 33 Q 18 39 25 39 L 31 39 Q 38 39 38 33 L 38 20" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M 30 21 L 38 12 L 46 21 Z" fill="#fff"/></svg><span>Up<b>scale</b></span></span>
+    </div>
+</header>
+
+<main>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="wrap">
+        <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/></svg>Free tool</span>
+        <h1 class="h1">What should your leads <span class="grad-text">cost you?</span></h1>
+        <p class="hero-sub">Free to use. Pick your trade and your monthly ad budget, and see what a lead should cost you.</p>
+    </div>
+</section>
+
+<!-- Calculator -->
+<section class="section" style="padding-top:48px" aria-labelledby="calc-h">
+    <div class="wrap">
+        <h2 class="visually-hidden" id="calc-h">Cost per lead calculator</h2>
+        <div class="calc" id="calc">
+            <div class="form-card calc-in">
+                <fieldset>
+                    <legend>Your sector</legend>
+                    <div class="calc-choices">
+                        <label><input type="radio" name="calc_sector" value="plumbing" checked><span>Plumbing and heating</span></label>
+                        <label><input type="radio" name="calc_sector" value="roofing"><span>Roofing</span></label>
+                        <label><input type="radio" name="calc_sector" value="solar"><span>Solar and battery</span></label>
+                        <label><input type="radio" name="calc_sector" value="aesthetics"><span>Aesthetics clinic</span></label>
+                        <label><input type="radio" name="calc_sector" value="dentists"><span>Dental practice</span></label>
+                        <label><input type="radio" name="calc_sector" value="accountants"><span>Accountancy</span></label>
+                        <label><input type="radio" name="calc_sector" value="solicitors"><span>Law firm</span></label>
+                        <label><input type="radio" name="calc_sector" value="motor"><span>Motor dealer</span></label>
+                        <label><input type="radio" name="calc_sector" value="other"><span>Something else</span></label>
+                    </div>
+                </fieldset>
+                <div id="calc-pre-bench" class="calc-pre-bench"></div>
+                <div id="calc-service-row">
+                    <label class="calc-label" for="calc-service">What you want more of</label>
+                    <select id="calc-service" aria-describedby="calc-service-help"><option value="">All plumbing and heating work</option></select>
+                    <p class="calc-help" id="calc-service-help">Pick a service for a tighter estimate.</p>
+                </div>
+                <div>
+                    <div class="calc-range-top"><label class="calc-label" for="calc-budget">Monthly ad budget</label><output id="calc-budget-out" for="calc-budget">£1,500</output></div>
+                    <input type="range" id="calc-budget" min="250" max="10000" step="250" value="1500">
+                    <div class="calc-scale" aria-hidden="true"><span>£250</span><span>£10,000</span></div>
+                </div>
+                <div>
+                    <div class="calc-range-top"><label class="calc-label" for="calc-rate">Enquiries that become customers</label><output id="calc-rate-out" for="calc-rate">15%</output></div>
+                    <input type="range" id="calc-rate" min="5" max="50" step="1" value="15" aria-describedby="calc-rate-help">
+                    <p class="calc-help" id="calc-rate-help">Not sure? Start with 15%, then change it to your own figure.</p>
+                </div>
+                <div>
+                    <label class="calc-label" for="calc-value">Average value of a new customer <span class="opt">optional</span></label>
+                    <div class="calc-money"><span aria-hidden="true">£</span><input type="text" inputmode="decimal" id="calc-value" placeholder="2,500" autocomplete="off" aria-describedby="calc-value-help"></div>
+                    <p class="calc-help" id="calc-value-help">What a typical new customer spends with you. Leave it blank if you only want lead numbers.</p>
+                </div>
+            </div>
+
+            <div class="calc-out" id="calc-out" data-loading>
+                <p class="calc-kicker" id="calc-kicker">Well built Meta campaign</p>
+                <p class="calc-big" id="calc-big">38 to 188</p>
+                <p class="calc-big-sub" id="calc-big-sub">leads a month at £8 to £40 per lead</p>
+                <noscript><p class="calc-note">Turn on JavaScript to see your estimate, or <a href="/book-a-call">book a call</a> and we'll work it out with you.</p></noscript>
+                <div class="calc-kpis">
+                    <div class="calc-kpi"><small>New customers a month</small><b id="calc-customers">5.6 to 28</b></div>
+                    <div class="calc-kpi"><small>Cost per customer</small><b id="calc-cpc">£53 to £267</b></div>
+                    <div class="calc-kpi is-wide"><small>Revenue from new customers a month</small><b id="calc-revenue" class="is-muted">Add a customer value</b></div>
+                    <div class="calc-kpi is-wide"><small>Revenue for every £1 on ads</small><b id="calc-return" class="is-muted">Add a customer value</b></div>
+                </div>
+                <div class="calc-cmp">
+                    <h3>Same budget, different cost per lead</h3>
+                    <div id="calc-bars">
+                        <div class="calc-bar"><span>Well built Meta campaign</span><b>38 to 188 leads</b><div class="calc-track"><div class="calc-fill is-hi" style="width:100%"></div><div class="calc-fill is-lo" style="width:20%"></div></div></div>
+                        <div class="calc-bar"><span>Meta ads, market average</span><b>45 leads</b><div class="calc-track"><div class="calc-fill" style="width:24.2%"></div></div></div>
+                        <div class="calc-bar"><span>Google ads, market average</span><b>21 leads</b><div class="calc-track"><div class="calc-fill" style="width:11.4%"></div></div></div>
+                    </div>
+                </div>
+                <p class="calc-note" id="calc-motor" hidden>We don't publish a typical range for motor dealers, but our <a href="/case-studies/northern-motor">Northern Motor Group campaign</a> brought van enquiries in at £2.70 each.</p>
+                <p class="calc-note">Estimates only, not a promise. See <a href="#how">where the numbers come from</a>.</p>
+                <a class="btn" href="#check">Get these numbers checked <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                <p class="visually-hidden" aria-live="polite" id="calc-live"></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Enquiry -->
+<section class="section" style="padding-top:24px" id="check">
+    <div class="wrap">
+        <div class="calc-lead">
+            <div class="head reveal">
+                <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free check</span>
+                <h2 class="h2">Want these numbers checked <span class="grad-text">for your business?</span></h2>
+                <p>Leave your details and we'll come back within one working day with a realistic cost per lead for your area and services. No obligation.</p>
+            </div>
+            <div class="form-card reveal">
+                <div id="calc-success" class="form-banner" role="status" aria-live="polite">
+                    <strong>Thanks, we've got your details.</strong>
+                    We'll reply from <a href="mailto:hello@upscaleleadmarketing.co.uk" style="color: inherit; text-decoration: underline;">hello@upscaleleadmarketing.co.uk</a> within one working day.
+                </div>
+                <form id="calc-form" class="contact-form" action="https://formspree.io/f/mzdnzdjj" method="POST">
+
+                    <!-- Formspree config -->
+                    <input type="hidden" name="_subject" value="Cost per lead calculator enquiry">
+                    <input type="hidden" name="_next" value="https://upscaleleadmarketing.co.uk/cost-per-lead-calculator?sent=1">
+                    <input type="hidden" name="source" value="Cost per lead calculator">
+
+                    <!-- What the visitor saw in the calculator (filled in by calculator.js) -->
+                    <input type="hidden" name="sector" id="f-sector">
+                    <input type="hidden" name="service" id="f-service">
+                    <input type="hidden" name="monthly_budget" id="f-budget">
+                    <input type="hidden" name="close_rate" id="f-rate">
+                    <input type="hidden" name="customer_value" id="f-value">
+                    <input type="hidden" name="estimate" id="f-estimate">
+
+                    <!-- Honeypot (Formspree uses _gotcha) -->
+                    <div class="form-honeypot" aria-hidden="true">
+                        <label for="calc-website">Leave this field blank</label>
+                        <input type="text" id="calc-website" name="_gotcha" tabindex="-1" autocomplete="off">
+                    </div>
+
+                    <div class="form-row two-col">
+                        <div>
+                            <label for="c-name">Your name <span class="req">*</span></label>
+                            <input type="text" id="c-name" name="name" placeholder="Jane Smith" required minlength="2" autocomplete="name">
+                        </div>
+                        <div>
+                            <label for="c-company">Company name <span class="req">*</span></label>
+                            <input type="text" id="c-company" name="company" placeholder="Acme Roofing" required minlength="2" autocomplete="organization">
+                        </div>
+                    </div>
+
+                    <div class="form-row two-col">
+                        <div>
+                            <label for="c-email">Email <span class="req">*</span></label>
+                            <input type="email" id="c-email" name="email" placeholder="you@company.co.uk" required autocomplete="email">
+                        </div>
+                        <div>
+                            <label for="c-phone">Phone <span class="opt">optional</span></label>
+                            <input type="tel" id="c-phone" name="phone" placeholder="07700 900000" autocomplete="tel">
+                        </div>
+                    </div>
+
+                    <div class="form-submit">
+                        <button type="submit" class="btn">Show my free estimate <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                        <span class="form-submit-note">We reply within one working day. Read our <a href="/legal#privacy">privacy policy</a>.</span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How it works -->
+<section class="section" id="how" style="padding-top:24px">
+    <div class="wrap">
+        <div class="head reveal">
+            <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>How it works</span>
+            <h2 class="h2">Where the numbers <span class="grad-text">come from</span></h2>
+            <p>Three sets of figures go into every estimate. The full tables are in our <a href="/blog/uk-cost-per-lead-benchmarks" target="_blank" rel="noopener">UK cost per lead benchmarks</a> guide.</p>
+        </div>
+        <div class="feat">
+            <div class="fcard no-ic reveal"><h3>Market averages</h3><p>What advertisers pay on average for a lead on Meta and Google, from WordStream by LocaliQ's 2026 benchmarks. The data comes from US advertisers, so we convert it to pounds at roughly 77p to the dollar.</p></div>
+            <div class="fcard no-ic reveal"><h3>Well built campaigns</h3><p>The typical cost per lead across our own client campaigns in 2026: exclusive leads from Meta ads, 30 to 45 days in, outside London. Where a sector has very different services, we break it down by service.</p></div>
+            <div class="fcard no-ic reveal"><h3>Your numbers</h3><p>Your close rate and customer value turn leads into customers and revenue. Where we publish a typical value for a service, we fill in the lower end so the estimate stays cautious.</p></div>
+        </div>
+        <p class="calc-sources reveal">Sources: WordStream by LocaliQ (2026), <a href="https://localiq.com/blog/facebook-advertising-benchmarks/" target="_blank" rel="noopener">Facebook advertising benchmarks</a> and <a href="https://localiq.com/blog/search-advertising-benchmarks/" target="_blank" rel="noopener">Search advertising benchmarks</a>.</p>
+    </div>
+</section>
+
+</main></main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <div class="foot-bottom" data-nosnippet><div class="foot-bottom" data-nosnippet>
+            <p>Upscale Lead Marketing Ltd is registered in England and Wales, company number 17139581.</p>
+            <p>Results shown are from specific Upscale client campaigns. Outcomes vary by industry, location, budget and offer, and past results are not a guarantee of future performance. Dashboard and notification images are examples of the Upscale platform.</p>
+            <div class="foot-bottom-row">
+                <p>&copy; <span class="footer-year">2026</span> Upscale Lead Marketing Ltd. All rights reserved.</p>
+                <div class="foot-legal"><a href="/legal#privacy">Privacy</a><a href="/legal#cookies">Cookies</a><a href="/legal#terms">Terms</a></div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>document.querySelectorAll('.footer-year').forEach(function (el) { el.textContent = new Date().getFullYear(); });</script>
+<script src="/cookie-banner.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/calculator.js" defer></script>
+</body>
+</html>
