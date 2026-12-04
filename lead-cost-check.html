@@ -31,6 +31,17 @@
 
     
 
+<style>
+/* Landing page only: the shared banner is a 241px card on a phone and it lands
+   on top of the sector picker. Same markup, same wording, tighter box. */
+@media (max-width: 520px) {
+    .cookie-banner { bottom: 0; left: 0; right: 0; border-radius: 14px 14px 0 0; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); }
+    .cookie-banner-title { font-size: .85rem; margin-bottom: 2px; }
+    .cookie-banner-text { font-size: .76rem; line-height: 1.35; margin: 0; }
+    .cookie-banner-actions { margin-top: 9px; gap: 8px; }
+    .cookie-banner-actions button { padding: 8px 14px; font-size: .82rem; }
+}
+</style>
 </head>
 <body>
 
