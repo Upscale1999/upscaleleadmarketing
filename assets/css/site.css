@@ -1604,3 +1604,26 @@ html, body { overflow-x: clip; }
 /* Phone menu: Case studies is its own row, styled like the group labels, with an arrow that says it opens a page */
 .mobile-nav-link { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border-bottom: 1px solid var(--line); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
 .mobile-nav-link::after { content: ''; width: 8px; height: 8px; margin-right: 8px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); transform: rotate(45deg); }
+
+/* Team photos (December 2026): Lewis's photo set large at the top of the "Why we exist" card, and the bring your dog to work day photo under the team */
+.guide-quote figcaption { gap: 20px; margin: 0 0 22px; }
+.guide-quote figcaption img { width: 132px; height: 132px; flex: none; background: #eceef2; box-shadow: 0 0 0 5px #fff, 0 0 0 6px var(--edge), 0 22px 36px -22px rgba(40, 20, 70, 0.55); }
+.guide-quote figcaption b { font-family: var(--display); font-weight: 500; font-size: 1.4rem; letter-spacing: -0.02em; }
+.guide-quote figcaption small { display: block; margin-top: 2px; font-size: 0.92rem; }
+@media (min-width: 960px) { .guide-quote figcaption img { width: 164px; height: 164px; } }
+@media (max-width: 759px) {
+    .guide-quote figcaption { flex-direction: column; gap: 14px; margin: 4px 0 18px; text-align: center; }
+    .guide-quote figcaption img { width: 152px; height: 152px; }
+}
+.team-life { display: grid; max-width: 880px; margin: 48px auto 0; border: 1px solid var(--edge); border-radius: 26px; background: linear-gradient(180deg, #faf8ff, #f2edff); overflow: hidden; }
+.team-life img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #eceef2; }
+.team-life figcaption { padding: 22px 22px 24px; text-align: center; }
+.team-life figcaption b { display: block; font-family: var(--display); font-weight: 500; font-size: 1.35rem; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+.team-life figcaption span { display: block; margin-top: 8px; color: var(--body); line-height: 1.55; }
+@media (min-width: 760px) {
+    .team-life { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); align-items: center; }
+    .team-life figcaption { padding: 36px 44px; text-align: left; }
+    .team-life figcaption b { font-size: 1.75rem; }
+    .team-life figcaption span { font-size: 1.05rem; }
+}
+@media (max-width: 759px) { .team-life { margin-top: 36px; border-radius: 22px; } }
