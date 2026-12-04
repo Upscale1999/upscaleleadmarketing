@@ -22,7 +22,9 @@ SKIP_HOSTS = ("facebook.", "instagram.", "fresha.", "treatwell.", "booksy.", "li
               "tiktok.", "phorest.", "setmore.", "square.site", "wa.me", "google.")
 BAD_EMAIL = re.compile(
     r"(\.(png|jpe?g|gif|webp|svg|css|js)$|example\.|sentry|wixpress|domain\.com|yourdomain|"
-    r"email\.com$|@sentry|godaddy|squarespace|wordpress|@2x|u00|noreply|no-reply)", re.I)
+    r"email\.com$|@sentry|godaddy|squarespace|wordpress|@2x|u00|noreply|no-reply|"
+    r"@(mysite|domainname|website|sample)\.|gserviceaccount|^(example|sample|user|admin|hello|info|test)@mail\.com$|"
+    r"\.-|^.{41,}@)", re.I)
 
 
 def cf_decode(h):
