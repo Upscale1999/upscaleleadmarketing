@@ -312,12 +312,11 @@
     modal.id = 'calc-modal';
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
-    modal.setAttribute('aria-labelledby', 'calc-modal-title');
+    modal.setAttribute('aria-label', 'Get your cost per lead figure');
     modal.hidden = true;
     modal.innerHTML =
         '<div class="calc-modal-card">' +
         '<button type="button" class="calc-modal-x" id="calc-modal-x" aria-label="Close">&times;</button>' +
-        '<h3 id="calc-modal-title">Your number is ready</h3>' +
         '<p>The calculator is free. Tell us where to send it and your figure appears on screen straight away.</p>' +
         '<p class="calc-modal-foot">We will email you the full range for your trade. No call unless you ask for one.</p>' +
         '</div>';
