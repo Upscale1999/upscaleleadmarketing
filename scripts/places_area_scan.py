@@ -103,8 +103,10 @@ class Scanner:
         body = {"textQuery": q, "pageSize": 20, "regionCode": "GB", "locationRestriction": {
             "rectangle": {"low": {"latitude": s, "longitude": w}, "high": {"latitude": n, "longitude": e}}}}
         got = new = 0
-        while True:
+        for _ in range(3):  # Text Search serves at most 3 pages (60 results)
             data = self.page(body)
+            if not data.get("places"):
+                break  # Google can keep sending a page token after the results run out
             for p in data.get("places", []):
                 got += 1
                 old = self.cache["places"].get(p["id"])
