@@ -318,7 +318,7 @@
         '<div class="calc-modal-card">' +
         '<button type="button" class="calc-modal-x" id="calc-modal-x" aria-label="Close">&times;</button>' +
         '<p>The calculator is free. Tell us where to send it and your figure appears on screen straight away.</p>' +
-        '<p class="calc-modal-foot">We will email you the full range for your trade. No call unless you ask for one.</p>' +
+        '<p class="calc-modal-foot">Our team emails your full numbers the same day. No call unless you ask for one.</p>' +
         '</div>';
     document.body.appendChild(modal);
     var card = modal.querySelector('.calc-modal-card');
