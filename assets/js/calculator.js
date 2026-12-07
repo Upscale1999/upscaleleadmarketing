@@ -263,7 +263,8 @@
         '.calc-modal-card{position:relative;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:30px;border-radius:20px;background:#fff;color:#0F0B14;box-shadow:0 30px 70px rgba(0,0,0,.45);transform:translateY(10px);transition:transform .18s ease}',
         '.calc-modal.is-open .calc-modal-card{transform:none}',
         '.calc-modal-card h3{margin:0 0 8px;color:#0F0B14;font-family:Poppins,sans-serif;font-weight:500;letter-spacing:-.035em;font-size:1.6rem}',
-        '.calc-modal-card>p{margin:0 0 20px;color:#4B4553;font-size:.95rem}',
+        '.calc-modal-card>p{margin:0 0 20px;padding-right:44px;color:#4B4553;font-size:.95rem}',
+        '.calc-modal-card>p.calc-modal-foot{padding-right:0}',
         /* The form was built for a light surface, so the card stays light. */
         '.calc-modal-card label,.calc-modal-card .calc-label{color:#4B4553}',
         '.calc-modal-card .opt,.calc-modal-card .form-note{color:#8A8391}',
@@ -318,7 +319,7 @@
         '<div class="calc-modal-card">' +
         '<button type="button" class="calc-modal-x" id="calc-modal-x" aria-label="Close">&times;</button>' +
         '<p>The calculator is free. Tell us where to send it and your figure appears on screen straight away.</p>' +
-        '<p class="calc-modal-foot">Our team emails your full numbers the same day. No call unless you ask for one.</p>' +
+        '<p class="calc-modal-foot">No call unless you ask for one.</p>' +
         '</div>';
     document.body.appendChild(modal);
     var card = modal.querySelector('.calc-modal-card');
