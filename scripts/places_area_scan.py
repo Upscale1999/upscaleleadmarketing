@@ -28,13 +28,25 @@ FIELDS = ",".join("places." + f for f in [
     "primaryTypeDisplayName", "types",
 ]) + ",nextPageToken"
 
-TARGET_COUNTIES = {"Greater Manchester", "Lancashire", "Blackpool", "Blackburn with Darwen"}
-# (south, west, north, east): north block = Lancashire, south block = Greater Manchester
-# plus south/west Lancashire. Places outside the counties are filtered by address.
-AREAS = [
-    (53.69, -3.10, 54.25, -2.04),
-    (53.33, -3.00, 53.69, -1.90),
-]
+# Regions: search rectangles (south, west, north, east) plus the Google county names
+# (administrative_area_level_2) kept in the results. Pick one with REGION=...
+REGIONS = {
+    "lancs_gm": {
+        # north block = Lancashire, south block = Greater Manchester + south/west Lancashire
+        "areas": [(53.69, -3.10, 54.25, -2.04), (53.33, -3.00, 53.69, -1.90)],
+        "counties": {"Greater Manchester", "Lancashire", "Blackpool", "Blackburn with Darwen"},
+    },
+    "yorkshire": {
+        # Yorkshire and the Humber
+        "areas": [(53.30, -2.57, 54.56, 0.15)],
+        "counties": {"North Yorkshire", "West Yorkshire", "South Yorkshire", "East Riding of Yorkshire",
+                     "York", "City of York", "Kingston upon Hull", "City of Kingston upon Hull",
+                     "North Lincolnshire", "North East Lincolnshire"},
+    },
+}
+REGION = os.environ.get("REGION", "lancs_gm")
+AREAS = REGIONS[REGION]["areas"]
+TARGET_COUNTIES = REGIONS[REGION]["counties"]
 START_CELL_DEG = 0.12   # ~13km start cells
 MIN_CELL_DEG = 0.015    # stop splitting below ~1.5km
 # Split a full cell only if it still turned up this many new businesses. Businesses
@@ -69,6 +81,7 @@ QUERIES = {
     "emergency electrician": "Emergency electrical",
     "locksmith": "Locksmith",
     "boiler repair": "Boiler repair",
+    "plumber": "Plumbing",
 }
 
 
@@ -172,7 +185,7 @@ def main():
             continue
         rows.append({
             "name": p.get("displayName", {}).get("text", ""),
-            "county": "Lancashire" if cty != "Greater Manchester" else cty,
+            "county": cty,
             "trade": "; ".join(p["_cats"]),
             "google_category": p.get("primaryTypeDisplayName", {}).get("text", ""),
             "rating": p.get("rating", ""),
