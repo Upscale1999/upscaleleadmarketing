@@ -82,7 +82,9 @@ img{max-width:100%;height:auto;display:block}
 
 /* trust */
 .trust{background:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:#fff}
-.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:26px 24px;text-align:center}
+.trust .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding:26px 24px;text-align:center}
+.trust a{text-decoration:none;border-radius:8px}
+.trust a span{text-decoration:underline;text-decoration-color:rgba(185,174,198,.4);text-underline-offset:3px}
 .trust strong{display:block;font:800 28px var(--display);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .trust span{font-size:14px;color:var(--muted)}
 
@@ -230,7 +232,7 @@ html.modal-open{overflow:hidden}
 .cookie-modal .cookie-banner-actions button:focus-visible{outline:3px solid rgba(139,92,246,.45);outline-offset:2px}
 html.cookie-open{overflow:hidden}
 
-@media(max-width:900px){.calc{grid-template-columns:1fr 1fr}.trust .wrap{grid-template-columns:repeat(2,1fr)}.pains{grid-template-columns:1fr 1fr}.pains div:last-child{grid-column:1/-1}.steps,.proof{grid-template-columns:minmax(0,1fr)}.offer,.fit{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.calc{grid-template-columns:1fr 1fr}.trust .wrap{grid-template-columns:repeat(2,1fr)}.trust .wrap > :last-child{grid-column:1/-1}.pains{grid-template-columns:1fr 1fr}.pains div:last-child{grid-column:1/-1}.steps,.proof{grid-template-columns:minmax(0,1fr)}.offer,.fit{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){
   body{font-size:16px}.wrap{padding:0 18px}section.sec{padding:60px 0}
   .calc{grid-template-columns:1fr}.pains{grid-template-columns:1fr}
@@ -278,6 +280,7 @@ html.cookie-open{overflow:hidden}
 
 <div class="trust"><div class="wrap">
   <div><strong>5 in 14</strong><span>Our target: booked quote visits within 14 days of going live</span></div>
+  <a href="https://www.google.com/maps?cid=15338491787051738000" target="_blank" rel="noopener"><strong>5.0★</strong><span>Rated 5.0 on Google</span></a>
   <div><strong>5 days</strong><span>To get your campaigns live (working days)</span></div>
   <div><strong>27</strong><span>UK businesses trust Upscale</span></div>
   <div><strong>100%</strong><span>Exclusive: enquiries never shared or resold</span></div>
