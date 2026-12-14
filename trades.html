@@ -533,6 +533,13 @@ html.cookie-open{overflow:hidden}
     });
   }
 
+  // After a booking, go to the thank you page. The booking is tracked first (Lead and Schedule in /cookie-banner.js),
+  // and if Calendly is ever set to redirect with the booking details, its redirect takes over before this fires.
+  addEventListener('message', function (e) {
+    if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.event_scheduled') return;
+    setTimeout(function () { location.href = '/trades/thank-you'; }, 2000);
+  });
+
   // Booking modal: four questions, then the calendar
   var modal = document.getElementById('modal'), qform = document.getElementById('qform'), err = document.getElementById('err');
   var root = document.documentElement, lastFocus = null;
