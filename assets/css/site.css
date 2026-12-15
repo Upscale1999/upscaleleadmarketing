@@ -697,7 +697,7 @@ a { color: inherit; }
 .nav-drop > button svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s var(--ease); }
 .nav-drop:hover > button svg, .nav-drop:focus-within > button svg { transform: rotate(180deg); }
 .nav-menu { position: absolute; top: 100%; left: -18px; min-width: 320px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 30px 60px -28px rgba(40, 20, 70, 0.45); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.2s, transform 0.2s var(--ease), visibility 0.2s; z-index: 5; }
-.nav-menu.is-wide { min-width: 520px; display: grid; grid-template-columns: 1fr 1fr; }
+.nav-menu.is-wide { min-width: 520px; display: grid; grid-template-columns: 1fr 1fr; max-height: calc(100vh - 76px); overflow-y: auto; overscroll-behavior: contain; }
 .nav-drop:hover .nav-menu, .nav-drop:focus-within .nav-menu { opacity: 1; visibility: visible; transform: none; }
 .nav-menu a { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; text-decoration: none; transition: background 0.2s; }
 .nav-menu a:hover, .nav-menu a.is-current { background: var(--tint); }
@@ -915,6 +915,7 @@ body.mobile-nav-open { overflow: hidden; }
 .fcard.no-ic h3 { margin-top: 0; }
 .fval { display: inline-block; margin-top: 10px; font-size: 0.78rem; font-weight: 700; color: var(--accent); background: var(--tint-2); border-radius: 999px; padding: 3px 10px; }
 .fcard.is-problem svg { stroke: #b4adbd; width: 24px; height: 24px; }
+@media (max-width: 759px) { .fcard.is-problem svg { width: 40px; height: 40px; } }
 .ncard-num { display: block; width: fit-content; font-family: var(--display); font-weight: 500; font-size: 2.3rem; line-height: 1; letter-spacing: -0.05em; background: var(--grad-h); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .fcard.ncard h3 { margin-top: 18px; }
 @media (min-width: 1100px) { .feat.four { grid-template-columns: repeat(4, 1fr); } }
@@ -1716,3 +1717,21 @@ html, body { overflow-x: clip; }
 .mobile-nav-call svg, .aside-call svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .aside-call { display: flex; width: fit-content; margin-top: 10px; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .nav-call-ic { transition: none; } }
+
+/* Service pages: comparison tables that stack into cards on phones (December 2026) */
+.svc-table { max-width: 1000px; margin: 0 auto; border: 1px solid var(--edge); border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -44px rgba(76, 29, 149, 0.45); }
+.svc-table table { width: 100%; border-collapse: collapse; font-size: 0.98rem; line-height: 1.5; }
+.svc-table thead th, .svc-table thead td { background: var(--tint); color: var(--ink); text-align: left; font-weight: 600; padding: 18px 22px; }
+.svc-table tbody th { width: 24%; text-align: left; font-weight: 600; color: var(--ink); }
+.svc-table tbody th, .svc-table tbody td { padding: 16px 22px; border-top: 1px solid var(--line); vertical-align: top; }
+.svc-note { max-width: 640px; margin: 22px auto 0; text-align: center; font-size: 0.95rem; }
+@media (max-width: 700px) {
+    .svc-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .svc-table table, .svc-table tbody, .svc-table tr, .svc-table tbody th, .svc-table tbody td { display: block; width: auto; }
+    .svc-table tr { padding: 18px 20px; border-top: 1px solid var(--line); }
+    .svc-table tbody tr:first-child { border-top: none; }
+    .svc-table tbody th, .svc-table tbody td { padding: 0; border: none; }
+    .svc-table tbody th { font-size: 1.05rem; }
+    .svc-table tbody td { margin-top: 10px; }
+    .svc-table tbody td::before { content: attr(data-label); display: block; font-size: 0.8rem; font-weight: 600; color: var(--accent); }
+}
