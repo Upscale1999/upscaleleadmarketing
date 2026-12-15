@@ -557,22 +557,6 @@ a { color: inherit; }
 .float-wrap .btn { pointer-events: auto; padding: 15px 26px; white-space: nowrap; box-shadow: 0 16px 36px -10px rgba(76, 29, 149, 0.6), 0 0 0 4px rgba(255, 255, 255, 0.9); }
 @media (max-width: 760px) { .float-wrap { display: flex; } }
 
-/* Floating WhatsApp button (homepage). White pill with label on desktop, round green button on mobile.
-   Hidden while the cookie banner is open; on mobile it lifts above the floating booking button when that shows. */
-.wa-float { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 85; display: flex; align-items: center; gap: 10px; padding: 6px 18px 6px 6px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 0.92rem; font-weight: 600; text-decoration: none; box-shadow: 0 14px 34px -12px rgba(15, 11, 20, 0.35), 0 0 0 1px var(--line); transition: transform 0.2s var(--ease), bottom 0.4s var(--ease); }
-.wa-float:hover { transform: translateY(-2px); }
-.wa-float:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
-.wa-ico { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #25d366; }
-.wa-ico svg { width: 22px; height: 22px; fill: #fff; stroke: none; }
-#cookie-banner:not(.hidden) ~ .wa-float { visibility: hidden; }
-@media (max-width: 760px) {
-    .wa-float { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); padding: 0; background: none; box-shadow: none; }
-    .wa-ico { width: 56px; height: 56px; box-shadow: 0 12px 28px -8px rgba(18, 140, 74, 0.55), 0 0 0 4px rgba(255, 255, 255, 0.9); }
-    .wa-ico svg { width: 30px; height: 30px; }
-    .wa-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    #float-cta.show ~ .wa-float { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
-}
-@media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } }
 
 /* Mobile only helpers, hidden on larger screens */
 .dots { display: none; }
@@ -1523,7 +1507,7 @@ html.how-open { overflow: hidden; }
 }
 
 /* UI polish (December 2026): a clear ring for keyboard users, links big enough for a fingertip on phones,
-   smoother motion, readable phone heroes, and the WhatsApp button kept clear of the hero. Looks the same with a mouse. */
+   smoother motion and readable phone heroes. Looks the same with a mouse. */
 
 /* Keyboard focus: shown at once on anything you can tab to; white on the dark panels */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
@@ -1543,10 +1527,6 @@ html, body { overflow-x: clip; }
     .foot-social a { width: 44px; height: 44px; }
     .hero-sectors a { display: inline-flex; align-items: center; min-height: 44px; }
 
-    /* WhatsApp waits until the hero buttons have scrolled away, then sits above the booking button */
-    .wa-float { transition: transform 0.4s var(--ease), opacity 0.3s, visibility 0.3s; }
-    #float-cta ~ .wa-float { opacity: 0; visibility: hidden; transform: translateY(12px); }
-    #float-cta.show ~ .wa-float { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); opacity: 1; visibility: visible; transform: translateY(-72px); }
 }
 
 /* Phone heroes read from the left, like the rest of the page */
@@ -1561,7 +1541,6 @@ html, body { overflow-x: clip; }
 
 @media (prefers-reduced-motion: reduce) {
     .spot-tabs.auto .spot-tab.is-active i { animation: none; }
-    .wa-float { transition: none; }
 }
 
 /* Homepage trim (December 2026): service cards swipe on phones, a compact industry list on phones,
@@ -1705,3 +1684,35 @@ html, body { overflow-x: clip; }
 /* QwickFix case study: a Google review in the quote card, labelled like the review cards (Google's logo, no green check) */
 .quote-card .verified.is-google { color: var(--muted); }
 .quote-card .verified.is-google svg { width: 15px; height: 15px; stroke: none; }
+
+/* Call us (December 2026): the mobile number in the header of every main page, in the phone menu,
+   beside the booking calendars and on the contact page, so calling feels as easy as booking. */
+.nav-call { display: inline-flex; align-items: center; gap: 10px; flex: none; color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.nav-call-ic { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--tint-2); color: var(--accent); transition: background 0.2s, color 0.2s; }
+.nav-call svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nav-call-txt { display: flex; flex-direction: column; font: 700 0.95rem/1.15 var(--sans); white-space: nowrap; }
+.nav-call-txt small { font-size: 0.72rem; font-weight: 500; color: var(--muted); }
+.nav-call-short { display: none; }
+.nav-call:hover .nav-call-ic { background: var(--accent); color: #fff; }
+/* Phones and tablets: a filled "Call us" button beside the menu button, always in view */
+@media (max-width: 959px) {
+    .site-nav .nav-call { margin-left: auto; gap: 7px; height: 44px; padding: 0 16px 0 13px; border-radius: 12px; background: var(--grad); color: #fff; font-weight: 700; font-size: 0.92rem; box-shadow: 0 10px 22px -12px rgba(139, 92, 246, 0.8); }
+    .site-nav .nav-call-ic { width: auto; height: auto; background: none; color: #fff; }
+    .site-nav .nav-call:hover .nav-call-ic { background: none; color: #fff; }
+    .site-nav .nav-call-txt { display: none; }
+    .site-nav .nav-call-short { display: inline; }
+    .site-nav .mobile-nav-toggle { margin-left: -10px; }
+}
+/* Narrow desktops: the round icon only and a tighter menu, so nothing wraps onto two lines */
+.site-nav .nav-links > a, .site-nav .nav-drop > button, .site-nav .nav-cta { white-space: nowrap; }
+@media (min-width: 960px) and (max-width: 1179px) {
+    .nav-call-txt { display: none; }
+    .site-nav .wrap { gap: 14px; }
+    .site-nav .nav-links { gap: 14px; margin-left: 16px; }
+}
+.mobile-nav-callbox { margin-top: 26px; text-align: center; }
+.mobile-nav-callbox small { display: block; margin-top: 10px; color: var(--muted); font-size: 0.8rem; }
+#mobile-drawer .mobile-nav-call { margin-top: 0; }
+.mobile-nav-call svg, .aside-call svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.aside-call { display: flex; width: fit-content; margin-top: 10px; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .nav-call-ic { transition: none; } }

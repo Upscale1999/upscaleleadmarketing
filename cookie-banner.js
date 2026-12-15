@@ -225,10 +225,9 @@
         // 1. "Book a call" CTA clicks: in-page [data-book-cta] buttons on landing
         //    pages, or links to /book-a-call. Intent signal only, once per page load.
         // 2. Email link clicks: Meta "Contact", once per page load.
-        // 3. WhatsApp link clicks (wa.me): Meta "Contact", once per page load.
-        // 4. Phone link clicks (tel:): Meta "Contact", once per page load.
-        // 5. Links into the cost per lead calculator: intent signal only, once per page load.
-        var ctaTracked = false, emailTracked = false, whatsappTracked = false, phoneTracked = false, calcTracked = false;
+        // 3. Phone link clicks (tel:): Meta "Contact", once per page load.
+        // 4. Links into the cost per lead calculator: intent signal only, once per page load.
+        var ctaTracked = false, emailTracked = false, phoneTracked = false, calcTracked = false;
         document.addEventListener('click', function (evt) {
             var el = evt.target;
             while (el && el !== document.body) {
@@ -244,11 +243,6 @@
                         emailTracked = true;
                         metaEvent('Contact', { content_name: 'email-click' });
                         gaEvent('email_click', { page_location: window.location.href });
-                    } else if (href.indexOf('https://wa.me/') === 0) {
-                        if (whatsappTracked) return;
-                        whatsappTracked = true;
-                        metaEvent('Contact', { content_name: 'whatsapp-click' });
-                        gaEvent('whatsapp_click', { page_location: window.location.href });
                     } else if (href.indexOf('tel:') === 0) {
                         if (phoneTracked) return;
                         phoneTracked = true;
