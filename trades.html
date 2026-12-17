@@ -256,7 +256,7 @@ html.cookie-open{overflow:hidden}
 
 <div id="cookie-banner" data-nosnippet class="cookie-banner cookie-modal hidden" role="dialog" aria-modal="true" aria-labelledby="cookie-title" aria-describedby="cookie-text" tabindex="-1">
     <p class="cookie-banner-title" id="cookie-title">Can we use cookies?</p>
-    <p class="cookie-banner-text" id="cookie-text">We’d like to use cookies to see how people use this page and to measure our adverts on Google, Facebook and Instagram. Choose Reject and we won’t use them. You can change your mind at any time in our <a href="/legal#cookies">cookie policy</a>.</p>
+    <p class="cookie-banner-text" id="cookie-text">We’d like to use cookies to see how people use this page, including where they tap and scroll, and to measure our adverts on Google, Facebook and Instagram. Choose Reject and we won’t use them. You can change your mind at any time in our <a href="/legal#cookies">cookie policy</a>.</p>
     <div class="cookie-banner-actions">
         <button type="button" id="cookie-accept" class="accept">Accept</button>
         <button type="button" id="cookie-reject" class="reject">Reject</button>
@@ -462,7 +462,10 @@ html.cookie-open{overflow:hidden}
 <script>
 (function () {
   var CAL_URL = 'https://calendly.com/hello-upscaleleadmarketing/free-trades-call?hide_event_type_details=1&hide_gdpr_banner=1&primary_color=8b5cf6';
-  function ga(name, params) { try { window.gtag('event', name, params || {}); } catch (e) { /* analytics not loaded */ } }
+  function ga(name, params) {
+    try { window.gtag('event', name, params || {}); } catch (e) { /* analytics not loaded */ }
+    if (window.clarity) { try { window.clarity('event', name === 'video_progress' ? name + '_' + params.video_percent : name); } catch (e) { /* noop */ } }
+  }
   function meta(name, params) { if (!window.fbq) return; try { window.fbq('trackCustom', name, params || {}); } catch (e) { /* noop */ } }
 
   // What a fuller diary could be worth
@@ -561,6 +564,7 @@ html.cookie-open{overflow:hidden}
     err.style.display = 'none';
     stickyCheck();
     loadScript();
+    ga('trades_form_open');
     document.getElementById('q1').focus();
   }
   function closeModal() {
@@ -634,6 +638,6 @@ html.cookie-open{overflow:hidden}
     sync();
 })();
 </script>
-<script src="/cookie-banner.js" defer></script>
+<script src="/cookie-banner.js" data-clarity="" defer></script>
 </body>
 </html>

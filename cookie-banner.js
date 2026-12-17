@@ -11,6 +11,11 @@
  * and no _fbp cookie is set. This is the strict UK-GDPR / PECR compliant path
  * for third-party marketing tags.
  *
+ * Microsoft Clarity (heat maps and session recordings) loads only on pages whose
+ * script tag carries a project ID: <script src="/cookie-banner.js" data-clarity="ID" defer>.
+ * Like the Meta Pixel it is never injected before Accept. Visitors who accepted before
+ * Clarity was added are asked again on those pages, as /legal#cookies promises.
+ *
  * On Reject (or no choice) NO cookies are stored — only Google's cookieless
  * modelling pings — which keeps the setup UK-GDPR / PECR compliant.
  */
@@ -20,6 +25,9 @@
     var STORAGE_KEY = 'upscale-cookie-consent';
     var GA4_ID = 'G-JEHSHTGVQW';
     var META_PIXEL_ID = '1267081185544536';
+    var HEATMAP_KEY = 'upscale-cookie-consent-heatmap';
+    var CLARITY_ID = (document.currentScript && document.currentScript.getAttribute('data-clarity') || '').trim();
+    if (!/^[a-z0-9]{6,20}$/i.test(CLARITY_ID)) CLARITY_ID = '';
 
     // -- gtag bootstrap (runs IMMEDIATELY, before consent UI / before any user choice) --
     window.dataLayer = window.dataLayer || [];
@@ -76,7 +84,24 @@
         try { localStorage.setItem(STORAGE_KEY, value); } catch (e) {}
     }
     function safeRemove() {
-        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(HEATMAP_KEY); } catch (e) {}
+    }
+    // Clarity's own first party cookies, removed when someone rejects or resets their choice.
+    function clearClarityCookies() {
+        ['_clck', '_clsk'].forEach(function (n) {
+            ['', '; domain=.' + window.location.hostname.replace(/^www\./, '')].forEach(function (d) {
+                document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+            });
+        });
+    }
+    // On heat map pages, an Accept only counts if it was given after the heat map was added.
+    function safeSetChoice(value) {
+        safeSet(value);
+        if (value === 'accept' && CLARITY_ID) { try { localStorage.setItem(HEATMAP_KEY, '1'); } catch (e) {} }
+    }
+    function needsReask() {
+        if (!CLARITY_ID) return false;
+        try { return localStorage.getItem(STORAGE_KEY) === 'accept' && localStorage.getItem(HEATMAP_KEY) !== '1'; } catch (e) { return false; }
     }
 
     // -- Consent transitions --
@@ -129,6 +154,17 @@
             window.fbq('track', 'PageView');
             window.__metaPixelLoaded = true;
         }
+
+        // Load Microsoft Clarity on heat map pages. Analytics only: its advertising storage stays denied.
+        if (CLARITY_ID && !window.__clarityLoaded) {
+            window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+            window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+            var s4 = document.createElement('script');
+            s4.async = true;
+            s4.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
+            document.head.appendChild(s4);
+            window.__clarityLoaded = true;
+        }
     }
 
     function denyConsent() {
@@ -145,6 +181,10 @@
         if (window.fbq) {
             try { window.fbq('consent', 'revoke'); } catch (e) {}
         }
+        if (window.clarity) {
+            try { window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); window.clarity('stop'); } catch (e) {}
+        }
+        clearClarityCookies();
     }
 
     // -- Banner UI --
@@ -154,7 +194,7 @@
 
     function init() {
         var banner = document.getElementById('cookie-banner');
-        var consent = safeGet();
+        var consent = needsReask() ? null : safeGet();
 
         // Already accepted: load Vercel analytics, hide banner.
         // (GA4 consent was already upgraded in the bootstrap above.)
@@ -178,7 +218,7 @@
 
         if (acceptBtn) {
             acceptBtn.addEventListener('click', function () {
-                safeSet('accept');
+                safeSetChoice('accept');
                 hideBanner(banner);
                 grantConsent();
             });
@@ -215,6 +255,8 @@
     }
     function gaEvent(name, params) {
         try { window.gtag('event', name, params || {}); } catch (e) { /* noop */ }
+        // The same event marks the visit in Clarity, so heat maps can be filtered by it.
+        if (window.clarity) { try { window.clarity('event', name); } catch (e) { /* noop */ } }
     }
     function trackLead(source) {
         metaEvent('Lead', { content_name: source, content_category: 'discovery-call' });
@@ -309,8 +351,8 @@
     // Public API so /legal#cookies can let users change their mind.
     window.UpscaleCookies = {
         currentConsent: function () { return safeGet(); },
-        accept: function () { safeSet('accept'); grantConsent(); },
+        accept: function () { safeSetChoice('accept'); grantConsent(); },
         reject: function () { safeSet('reject'); denyConsent(); },
-        reset: function () { safeRemove(); window.location.reload(); }
+        reset: function () { safeRemove(); clearClarityCookies(); window.location.reload(); }
     };
 })();
