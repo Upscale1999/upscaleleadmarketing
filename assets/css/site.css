@@ -1491,7 +1491,7 @@ html.how-open { overflow: hidden; }
     .wd-phone .in { height: 24px; margin-top: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--tint); }
     .wd-phone .go { display: grid; place-items: center; height: 30px; margin-top: 10px; border-radius: 8px; background: var(--grad); color: #fff; font-size: 0.75rem; font-weight: 700; }
 }
-@media (min-width: 900px) { .work { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 900px) { .work { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 599px) { .qrow span { font-size: 0.86rem; } .serp-biz .acts { display: none; } }
 
 /* Social media page: Instagram results gallery (a swipe carousel on phones) */
